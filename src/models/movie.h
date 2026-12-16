@@ -12,6 +12,7 @@
 #include "src/viewmodels/countrieslistmodel.h"
 #include "src/viewmodels/languageslistmodel.h"
 #include "src/viewmodels/medialistmodel.h"
+#include "src/listmodels/watchproviderslist.h"
 
 class Movie : public QObject
 {
@@ -46,6 +47,7 @@ class Movie : public QObject
     Q_PROPERTY(VideosList* videos READ getVideos CONSTANT)
     Q_PROPERTY(MediaListModel* recommendations READ getRecommendations CONSTANT)
     Q_PROPERTY(MediaListModel* similar READ getSimilar CONSTANT)
+    Q_PROPERTY(WatchProvidersList* watchProviders READ getWatchProviders CONSTANT)
 
 public:
     Movie(QObject *parent = nullptr);
@@ -132,6 +134,8 @@ public:
 
     MediaListModel *getSimilar() const;
 
+    WatchProvidersList *getWatchProviders() const;
+
 private:
     int id;
     QString backdropPath;
@@ -163,6 +167,7 @@ private:
     VideosList *videos;
     MediaListModel *recommendations;
     MediaListModel *similar;
+    WatchProvidersList *watchProviders;
 
 signals:
     void idChanged();

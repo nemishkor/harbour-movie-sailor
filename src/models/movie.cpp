@@ -16,7 +16,8 @@ Movie::Movie(QObject *parent) :
     credits(new Credits(this)),
     videos(new VideosList(this)),
     recommendations(new MediaListModel(this)),
-    similar(new MediaListModel(this))
+    similar(new MediaListModel(this)),
+    watchProviders(new WatchProvidersList(this))
 {
 
 }
@@ -345,4 +346,9 @@ MediaListModel *Movie::getRecommendations() const
 MediaListModel *Movie::getSimilar() const
 {
     return similar;
+}
+
+WatchProvidersList *Movie::getWatchProviders() const
+{
+    return watchProviders;
 }

@@ -577,6 +577,48 @@ It will be saved here</source>
     </message>
 </context>
 <context>
+    <name>HomePage</name>
+    <message>
+        <source>Friends Requests</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Friends Recommendations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Requests</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recommendations</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>JustWatchCoutryCodeDialog</name>
+    <message>
+        <source>Account&apos;s country</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>JustWatch country code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>streaming/rental/purchase</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>KeywordsDialog</name>
     <message>
         <source>Filter by keywords</source>
@@ -752,6 +794,26 @@ votes</source>
     </message>
     <message>
         <source>Similar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Where to watch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data provided by JustWatch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Streaming</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Buy</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -991,21 +1053,7 @@ votes</source>
     </message>
 </context>
 <context>
-    <name>SearchMenuPage</name>
-    <message>
-        <source></source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>SearchMoviePage</name>
-    <message>
-        <source></source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>SearchPage</name>
+    <name>SearchColumn</name>
     <message>
         <source>Search</source>
         <translation type="unfinished"></translation>
@@ -1028,6 +1076,10 @@ votes</source>
     </message>
     <message>
         <source>People</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search history</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1055,12 +1107,29 @@ votes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Search history</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Discovery</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>SearchMenuPage</name>
+    <message>
+        <source></source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>SearchMoviePage</name>
+    <message>
+        <source></source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>SearchPage</name>
+    <message>
+        <source></source>
+        <translation></translation>
     </message>
 </context>
 <context>
@@ -1178,6 +1247,18 @@ votes</source>
     </message>
     <message>
         <source>Save search history locally</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preferences</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>JustWatch country code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>streaming/rental/purchase</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

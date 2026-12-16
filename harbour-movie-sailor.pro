@@ -31,6 +31,7 @@ SOURCES += src/harbour-movie-sailor.cpp \
     src/listmodels/providerslist.cpp \
     src/listmodels/tvnetworkslist.cpp \
     src/listmodels/videoslist.cpp \
+    src/listmodels/watchproviderslist.cpp \
     src/logger.cpp \
     src/models/account.cpp \
     src/models/accountmoviesform.cpp \
@@ -78,6 +79,7 @@ SOURCES += src/harbour-movie-sailor.cpp \
     src/models/tvtype.cpp \
     src/models/videolistitem.cpp \
     src/models/watchmonetizationtype.cpp \
+    src/models/watchproviderrecord.cpp \
     src/services/accountmedialistservice.cpp \
     src/services/accountservice.cpp \
     src/services/companiesservice.cpp \
@@ -117,6 +119,7 @@ SOURCES += src/harbour-movie-sailor.cpp \
     src/viewmodels/seasonslistmodel.cpp
 
 DISTFILES += qml/harbour-movie-sailor.qml \
+    .gitignore \
     qml/Menu.qml \
     qml/components/AccountPanelButton.qml \
     qml/components/AccountPanelButtonSmall.qml \
@@ -139,6 +142,7 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/components/FullscreenImageModal.qml \
     qml/components/GlassSpacer.qml \
     qml/components/ImagesModal.qml \
+    qml/components/JustWatchCoutryCodeDialog.qml \
     qml/components/KeyValue.qml \
     qml/components/LabelBackgroundItem.qml \
     qml/components/LanguageDialog.qml \
@@ -159,6 +163,7 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/components/RatingCircle.qml \
     qml/components/RatingModal.qml \
     qml/components/RemovableListItem.qml \
+    qml/components/SearchColumn.qml \
     qml/components/Spacer.qml \
     qml/components/Tag.qml \
     qml/components/TexturedBackground.qml \
@@ -196,6 +201,7 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/pages/DiscoverTvPage.qml \
     qml/pages/DiscoverTvResultsPage.qml \
     qml/pages/HistoryPage.qml \
+    qml/pages/HomePage.qml \
     qml/pages/ListsPage.qml \
     qml/pages/LoginPage.qml \
     qml/pages/MoviePage.qml \
@@ -237,6 +243,7 @@ HEADERS += \
     src/listmodels/providerslist.h \
     src/listmodels/tvnetworkslist.h \
     src/listmodels/videoslist.h \
+    src/listmodels/watchproviderslist.h \
     src/logger.h \
     src/models/account.h \
     src/models/accountmoviesform.h \
@@ -286,6 +293,7 @@ HEADERS += \
     src/models/tvtype.h \
     src/models/videolistitem.h \
     src/models/watchmonetizationtype.h \
+    src/models/watchproviderrecord.h \
     src/models/workernames.h \
     src/services/accountmedialistservice.h \
     src/services/accountservice.h \

@@ -579,6 +579,48 @@ Verrà salvata qui</translation>
     </message>
 </context>
 <context>
+    <name>HomePage</name>
+    <message>
+        <source>Friends Requests</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Friends Recommendations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Requests</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recommendations</source>
+        <translation type="unfinished">Raccomandazioni</translation>
+    </message>
+</context>
+<context>
+    <name>JustWatchCoutryCodeDialog</name>
+    <message>
+        <source>Account&apos;s country</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>JustWatch country code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>streaming/rental/purchase</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>KeywordsDialog</name>
     <message>
         <source>Filter by keywords</source>
@@ -756,6 +798,26 @@ voti</translation>
     <message>
         <source>Similar</source>
         <translation>Simili</translation>
+    </message>
+    <message>
+        <source>Where to watch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data provided by JustWatch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Streaming</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Buy</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -994,6 +1056,65 @@ voti</translation>
     </message>
 </context>
 <context>
+    <name>SearchColumn</name>
+    <message>
+        <source>Search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Media type</source>
+        <translation type="unfinished">Tipo di contenuto</translation>
+    </message>
+    <message>
+        <source>Movies, TV shows and people</source>
+        <translation type="unfinished">Film, serie televisive e persone</translation>
+    </message>
+    <message>
+        <source>Movies</source>
+        <translation type="unfinished">Film</translation>
+    </message>
+    <message>
+        <source>TV shows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation type="unfinished">Persone</translation>
+    </message>
+    <message>
+        <source>Search history</source>
+        <translation type="unfinished">Cronologia ricerche</translation>
+    </message>
+    <message>
+        <source>Primary release year</source>
+        <translation type="unfinished">Data di uscita originale</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation type="unfinished">Anno</translation>
+    </message>
+    <message>
+        <source>Select a country</source>
+        <translation type="unfinished">Scegli una nazione</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation type="unfinished">Regione</translation>
+    </message>
+    <message>
+        <source></source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>First air date year</source>
+        <translation type="unfinished">Anno di messa in onda iniziale</translation>
+    </message>
+    <message>
+        <source>Discovery</source>
+        <translation type="unfinished">Scopri</translation>
+    </message>
+</context>
+<context>
     <name>SearchMenuPage</name>
     <message>
         <source></source>
@@ -1010,60 +1131,8 @@ voti</translation>
 <context>
     <name>SearchPage</name>
     <message>
-        <source>Search</source>
-        <translation>Cerca</translation>
-    </message>
-    <message>
-        <source>Media type</source>
-        <translation>Tipo di contenuto</translation>
-    </message>
-    <message>
-        <source>Movies, TV shows and people</source>
-        <translation>Film, serie televisive e persone</translation>
-    </message>
-    <message>
-        <source>Movies</source>
-        <translation>Film</translation>
-    </message>
-    <message>
-        <source>TV shows</source>
-        <translation>Serie televisive</translation>
-    </message>
-    <message>
-        <source>People</source>
-        <translation>Persone</translation>
-    </message>
-    <message>
-        <source>Primary release year</source>
-        <translation>Data di uscita originale</translation>
-    </message>
-    <message>
-        <source>Year</source>
-        <translation>Anno</translation>
-    </message>
-    <message>
-        <source>Select a country</source>
-        <translation>Scegli una nazione</translation>
-    </message>
-    <message>
-        <source>Region</source>
-        <translation>Regione</translation>
-    </message>
-    <message>
         <source></source>
         <translation></translation>
-    </message>
-    <message>
-        <source>First air date year</source>
-        <translation>Anno di messa in onda iniziale</translation>
-    </message>
-    <message>
-        <source>Search history</source>
-        <translation>Cronologia ricerche</translation>
-    </message>
-    <message>
-        <source>Discovery</source>
-        <translation>Scopri</translation>
     </message>
 </context>
 <context>
@@ -1182,6 +1251,18 @@ voti</translation>
     <message>
         <source>Save search history locally</source>
         <translation>Salva cronologia ricerche localmente</translation>
+    </message>
+    <message>
+        <source>Preferences</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>JustWatch country code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>streaming/rental/purchase</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

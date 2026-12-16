@@ -1,8 +1,10 @@
 #include "movieservice.h"
 
-MovieService::MovieService(Api &api, System &system, HistoryService &historyService, GenresListModel *genresListModel, QObject *parent) :
+MovieService::MovieService(Api &api, Settings *settings, Account *account, System &system, HistoryService &historyService, GenresListModel *genresListModel, QObject *parent) :
     QObject(parent),
     api(api),
+    settings(settings),
+    account(account),
     system(system),
     historyService(historyService),
     genresListModel(genresListModel),
@@ -233,6 +235,87 @@ void MovieService::apiRequestDone(const QByteArray &data)
             model->getSimilar()->add(genresListModel->getItems(), item, MediaListItem::MediaType::MovieType);
 
             similarIndex++;
+        }
+    }
+
+    QJsonArray::const_iterator watchIt;
+    QJsonArray watchItems;
+    QJsonObject watchItem;
+
+    qDebug() << "MovieService: set watch providers";
+    if (obj.contains("watch/providers")) {
+        if (obj["watch/providers"].isObject()) {
+            const QJsonObject watchProviders = obj["watch/providers"].toObject();
+            if (watchProviders.contains("results")) {
+                if (watchProviders["results"].isObject()) {
+                    const QJsonObject watchProvidersResults = watchProviders["results"].toObject();
+                    QString countryCode;
+                    if (account != nullptr && account->getCountry().length() == 2) {
+                        countryCode = account->getCountry();
+                    }
+                    if (!settings->getJustWatchCustomCountryCode().isEmpty()) {
+                        countryCode = settings->getJustWatchCustomCountryCode();
+                    }
+                    if (
+                        !countryCode.isEmpty() &&
+                        watchProvidersResults.contains(countryCode) &&
+                        watchProvidersResults[countryCode].isObject()
+                    ) {
+                        const QJsonObject watch = watchProvidersResults[countryCode].toObject();
+                        if (watch.contains("buy")) {
+                            watchItems = watch["buy"].toArray();
+                            for (watchIt = watchItems.constBegin(); watchIt != watchItems.constEnd(); watchIt++) {
+                                watchItem = watchIt->toObject();
+                                model->getWatchProviders()->add(
+                                    WatchProviderRecord(
+                                        WatchProviderRecord::Buy,
+                                        watchItem["logo_path"].toString(),
+                                        watchItem["provider_id"].toInt(),
+                                        watchItem["provider_name"].toString(),
+                                        watchItem["display_priority"].toInt()
+                                    )
+                                );
+                            }
+                        }
+                        if (watch.contains("flatrate")) {
+                            watchItems = watch["flatrate"].toArray();
+                            for (watchIt = watchItems.constBegin(); watchIt != watchItems.constEnd(); watchIt++) {
+                                watchItem = watchIt->toObject();
+                                model->getWatchProviders()->add(
+                                    WatchProviderRecord(
+                                        WatchProviderRecord::Flatrate,
+                                        watchItem["logo_path"].toString(),
+                                        watchItem["provider_id"].toInt(),
+                                        watchItem["provider_name"].toString(),
+                                        watchItem["display_priority"].toInt()
+                                    )
+                                );
+                            }
+                        }
+                        if (watch.contains("rent")) {
+                            watchItems = watch["rent"].toArray();
+                            for (watchIt = watchItems.constBegin(); watchIt != watchItems.constEnd(); watchIt++) {
+                                watchItem = watchIt->toObject();
+                                model->getWatchProviders()->add(
+                                    WatchProviderRecord(
+                                        WatchProviderRecord::Rent,
+                                        watchItem["logo_path"].toString(),
+                                        watchItem["provider_id"].toInt(),
+                                        watchItem["provider_name"].toString(),
+                                        watchItem["display_priority"].toInt()
+                                    )
+                                );
+                            }
+                        }
+                    }
+                } else {
+                    qWarning() << "'watch/providers'.'results' is not an object";
+                }
+            } else {
+                qWarning() << "'watch/providers' does not contain 'results' field";
+            }
+        } else {
+            qWarning() << "'watch/providers' is not an object";
         }
     }
 

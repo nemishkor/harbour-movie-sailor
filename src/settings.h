@@ -18,6 +18,7 @@ class Settings : public QObject
     Q_PROPERTY(bool viewedMediaHistoryEnabled READ getViewedMediaHistoryEnabled WRITE setViewedMediaHistoryEnabled NOTIFY viewedMediaHistoryEnabledChanged)
     Q_PROPERTY(quint8 viewedMediaHistoryDaysLimit READ getViewedMediaHistoryDaysLimit WRITE setViewedMediaHistoryDaysLimit NOTIFY viewedMediaHistoryDaysLimitChanged)
     Q_PROPERTY(bool mediaSearchHistoryEnabled READ getMediaSearchHistoryEnabled WRITE setMediaSearchHistoryEnabled NOTIFY mediaSearchHistoryEnabledChanged)
+    Q_PROPERTY(QString justWatchCustomCountryCode READ getJustWatchCustomCountryCode WRITE setJustWatchCustomCountryCode NOTIFY justWatchCustomCountryCodeChanged)
 
 public:
     Settings(System &system, QObject *parent);
@@ -43,6 +44,9 @@ public:
     bool getMediaSearchHistoryEnabled() const;
     void setMediaSearchHistoryEnabled(bool newMediaSearchHistoryEnabled);
 
+    const QString &getJustWatchCustomCountryCode() const;
+    void setJustWatchCustomCountryCode(const QString &newJustWatchCustomCountryCode);
+
 private:
     QSettings *settings;
     QString language;
@@ -51,6 +55,7 @@ private:
     bool viewedMediaHistoryEnabled;
     quint8 viewedMediaHistoryDaysLimit;
     bool mediaSearchHistoryEnabled;
+    QString justWatchCustomCountryCode;
 
 signals:
     void languageChanged();
@@ -59,6 +64,7 @@ signals:
     void viewedMediaHistoryEnabledChanged();
     void viewedMediaHistoryDaysLimitChanged();
     void mediaSearchHistoryEnabledChanged();
+    void justWatchCustomCountryCodeChanged();
 };
 
 #endif // SETTINGS_H

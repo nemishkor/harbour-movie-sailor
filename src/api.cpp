@@ -10,7 +10,7 @@ Api::Api(class Account *account, Settings &settings, QObject *parent) :
     baseUrl = "https://api.themoviedb.org/3/";
     #if defined(TMDB_API_TOKEN)
         token = QString(TMDB_API_TOKEN);
-        qDebug() << "Api: token is defined";
+        qDebug() << "Api: token is defined " << token.length();
     #else
         qCritical() << "TMDB API token is not defined";
     #endif
@@ -70,6 +70,11 @@ void Api::loadMovie(int id)
     if (!settings.getSessionId().isEmpty()) {
         query.addQueryItem("session_id", settings.getSessionId());
         appendToResponse.append(",account_states");
+    }
+
+    if (account != nullptr && account->getCountry().length() == 2) {
+        // JustWatch API returns results for 2 letters country codes
+        appendToResponse.append(",watch/providers");
     }
 
     query.addQueryItem("append_to_response", appendToResponse);

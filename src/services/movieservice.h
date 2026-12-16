@@ -8,6 +8,7 @@
 
 #include "src/api.h"
 #include "src/system.h"
+#include "src/models/account.h"
 #include "src/models/movie.h"
 #include "src/models/medialistitem.h"
 #include "src/services/historyservice.h"
@@ -19,7 +20,7 @@ class MovieService : public QObject
     Q_PROPERTY(RequestInfo* request READ getRequest CONSTANT)
 
 public:
-    MovieService(Api &api, System &system, HistoryService &historyService, GenresListModel *genresListModel, QObject *parent);
+    MovieService(Api &api, Settings *settings, Account *account, System &system, HistoryService &historyService, GenresListModel *genresListModel, QObject *parent);
 
     Q_INVOKABLE void toggleFavorite();
     Q_INVOKABLE void toggleWatchlist();
@@ -34,6 +35,8 @@ public:
 
 private:
     Api &api;
+    Settings *settings;
+    Account *account;
     System &system;
     HistoryService &historyService;
     GenresListModel *genresListModel;

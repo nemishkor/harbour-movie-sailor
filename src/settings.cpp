@@ -15,6 +15,7 @@ Settings::Settings(System &system, QObject *parent) :
     viewedMediaHistoryEnabled = settings->value("viewedMediaHistoryEnabled", true).toBool();
     viewedMediaHistoryDaysLimit = settings->value("viewedMediaHistoryDaysLimit", 14).toUInt();
     mediaSearchHistoryEnabled = settings->value("mediaSearchHistoryEnabled", true).toBool();
+    justWatchCustomCountryCode = settings->value("justWatchCustomCountryCode", "").toString();
 }
 
 const QString &Settings::getLanguage() const
@@ -101,5 +102,24 @@ void Settings::setMediaSearchHistoryEnabled(bool newMediaSearchHistoryEnabled)
     mediaSearchHistoryEnabled = newMediaSearchHistoryEnabled;
     settings->setValue("mediaSearchHistoryEnabled", viewedMediaHistoryDaysLimit);
     emit mediaSearchHistoryEnabledChanged();
+}
+
+const QString &Settings::getJustWatchCustomCountryCode() const
+{
+    qDebug() << "Get justWatchCustomCountryCode" << justWatchCustomCountryCode;
+    return justWatchCustomCountryCode;
+}
+
+void Settings::setJustWatchCustomCountryCode(const QString &newJustWatchCustomCountryCode)
+{
+    qDebug() << "Set justWatchCustomCountryCode" << justWatchCustomCountryCode;
+    if (justWatchCustomCountryCode == newJustWatchCustomCountryCode)
+        return;
+    justWatchCustomCountryCode = newJustWatchCustomCountryCode;
+    if (justWatchCustomCountryCode.length() != 2) {
+        justWatchCustomCountryCode = "";
+    }
+    settings->setValue("justWatchCustomCountryCode", justWatchCustomCountryCode);
+    emit justWatchCustomCountryCodeChanged();
 }
 

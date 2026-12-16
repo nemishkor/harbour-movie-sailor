@@ -406,6 +406,82 @@ BasePage {
                 model: movie.videos
             }
 
+            SectionHeader {
+                text: qsTr("Where to watch") + "\n" + qsTr("Data provided by JustWatch")
+                visible: movie.watchProviders.count > 0
+            }
+
+            Item {
+                width: parent.width - 2 * Theme.horizontalPageMargin
+                height: providersGridView.height
+                x: Theme.horizontalPageMargin
+                visible: movie.watchProviders.count > 0
+
+                GridView {
+                    id: providersGridView
+
+                    width: parent.width
+                    height: childrenRect.height
+                    model: movie.watchProviders
+                    cellWidth: parent.width / 2
+                    cellHeight: Theme.itemSizeExtraLarge - Theme.paddingMedium
+                    delegate: Item {
+                        id: provider
+
+                        width: providersGridView.cellWidth - Theme.paddingMedium
+                        height: providersGridView.cellHeight - Theme.paddingMedium
+
+                        Image {
+                            id: providerLogo
+
+                            source: app.config.model.imagesSecureBaseUrl + app.config.model.logoSize + model.logoPath
+                            anchors.verticalCenter: parent.verticalCenter
+                            anchors.left: parent.left
+                            fillMode: Image.PreserveAspectFit
+                            width: Theme.itemSizeExtraLarge - 2 * Theme.paddingMedium
+                            height: width
+
+                            BusyIndicator {
+                                visible: providerLogo.status == Image.Loading
+                                running: true
+                                size: BusyIndicatorSize.Small
+                                anchors.centerIn: parent
+                            }
+                        }
+
+                        Column {
+                            anchors {
+                                left: providerLogo.right
+                                leftMargin: Theme.paddingMedium
+                                top: parent.top
+                                bottom: parent.bottom
+                            }
+
+                            Label {
+                                text: {
+                                    if (model.type === 0) {
+                                        return qsTr("Streaming")
+                                    }
+                                    if (model.type === 1) {
+                                        return qsTr("Rent")
+                                    }
+                                    if (model.type === 2) {
+                                        return qsTr("Buy")
+                                    }
+                                }
+
+                                color: Theme.primaryColor
+                            }
+
+                            Label {
+                                text: model.providerName
+                                color: Theme.secondaryColor
+                            }
+                        }
+                    }
+                }
+            }
+
             MediaProductionCompaniesList { model: movie.productionCompanies }
             MediaProductionCountries { model: movie.productionCountries }
             MediaSpokenLanguagesList { model: movie.spokenLanguages }

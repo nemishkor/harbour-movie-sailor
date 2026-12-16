@@ -74,6 +74,7 @@ void ApiWorker::error(QNetworkReply::NetworkError code)
 {
     qWarning() << "ApiWorker: failed request";
     if (code == QNetworkReply::OperationCanceledError) {
+        qInfo() << "ApiWorker: operation canceled";
         requestInfo.setState(RequestInfo::StandBy);
         return;
     }
@@ -104,6 +105,8 @@ void ApiWorker::finished()
 {
     if (reply->error() != QNetworkReply::NoError) {
         qWarning() << "ApiWorker: finished request with error";
+        QByteArray data(reply->readAll());
+        qDebug() << data;
         return;
     }
 

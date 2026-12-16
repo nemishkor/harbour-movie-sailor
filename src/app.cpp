@@ -10,7 +10,7 @@ App::App(QQmlContext *context) :
     genresService(api, *cache, *settings, this),
     configurationDetailsManager(new ConfigurationDetailsManager(api, *cache, this)),
     historyService(new HistoryService(genresService.getModel()->getItems(), *settings, this)),
-    movieService(new MovieService(api, system, *historyService, genresService.getModel(), this)),
+    movieService(new MovieService(api, settings, account, system, *historyService, genresService.getModel(), this)),
     tvService(api, *historyService, genresService.getModel(), this),
     personService(new PersonService(api, genresService.getModel(), *historyService, this)),
     countriesListService(system, api, *cache, this),

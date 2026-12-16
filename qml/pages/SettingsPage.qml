@@ -177,6 +177,27 @@ BasePage {
                 }
             }
 
+            SectionHeader { text: qsTr("Preferences") }
+
+            ValueButton {
+                function openJustWatchCoutryCodeDialog() {
+                    var obj = pageStack.animatorPush("../components/JustWatchCoutryCodeDialog.qml",
+                                                     { key: app.settings.justWatchCustomCountryCode })
+
+                    obj.pageCompleted.connect(function(page) {
+                        page.accepted.connect(function() {
+                            value = page.key
+                            app.settings.justWatchCustomCountryCode = page.key
+                        })
+                    })
+                }
+
+                label: qsTr("JustWatch country code")
+                description: qsTr("streaming/rental/purchase")
+                value: app.settings.justWatchCustomCountryCode
+                onClicked: openJustWatchCoutryCodeDialog()
+            }
+
             SectionHeader { text: qsTr("Cache") }
 
             KeyValue {

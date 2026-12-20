@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 
 Modal {
     id: root
@@ -34,7 +35,7 @@ Modal {
             width: ListView.view.width
             height: ListView.view.height
             fillMode: Image.PreserveAspectFit
-            source: app.config.model.imagesSecureBaseUrl + "original" + modelData
+            source: App.config.model.imagesSecureBaseUrl + "original" + modelData
 
             BusyIndicator {
                 visible: image.status == Image.Loading
@@ -54,7 +55,8 @@ Modal {
         height: label.height + 2 * Theme.paddingSmall
         width: label.width + 2 * Theme.paddingSmall
         radius: 5 * Theme.pixelRatio
-        color: Theme.rgba(Theme.secondaryHighlightColor, Theme.highlightBackgroundOpacity)
+        color: Theme.rgba(Theme.secondaryHighlightColor,
+                          Theme.highlightBackgroundOpacity)
 
         Label {
             id: label

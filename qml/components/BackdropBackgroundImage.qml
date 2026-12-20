@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import QtGraphicalEffects 1.0
+import nemishkor.MovieSailor 1.0
 
 Item {
     id: root
@@ -12,13 +13,16 @@ Item {
     opacity: image.status == Image.Ready ? 1.0 : 0.0
 
     Behavior on opacity {
-        NumberAnimation { duration: 2000 }
+        NumberAnimation {
+            duration: 2000
+        }
     }
 
     Image {
         id: image
 
-        source: root.path === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.backdropSize + root.path)
+        source: root.path === "" ? "" : (App.config.model.imagesSecureBaseUrl
+                                         + App.config.model.backdropSize + root.path)
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
     }

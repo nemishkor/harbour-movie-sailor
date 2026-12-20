@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import QtGraphicalEffects 1.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 import "../components"
 
 BasePage {
@@ -8,7 +9,7 @@ BasePage {
 
     onStatusChanged: {
         if (status === PageStatus.Activating) {
-            app.historyService.loadLastHistoryItem()
+            App.historyService.loadLastHistoryItem()
         }
     }
 
@@ -23,21 +24,22 @@ BasePage {
             spacing: Theme.paddingMedium
 
             PageHeader {
-                visible: app.settings.sessionId === "" || app.account.id === 0
+                visible: App.settings.sessionId === "" || App.account.id === 0
                 title: qsTr("Account")
             }
 
             Item {
                 width: parent.width
                 height: Theme.paddingLarge
-                visible: app.account.gavatar !== ""
+                visible: App.account.gavatar !== ""
             }
 
             Image {
                 id: avatar
 
-                visible: app.account.gavatar !== ""
-                source: "https://www.gravatar.com/avatar/" + app.account.gavatar + "?s=" + Theme.itemSizeMedium
+                visible: App.account.gavatar !== ""
+                source: "https://www.gravatar.com/avatar/" + App.account.gavatar
+                        + "?s=" + Theme.itemSizeMedium
                 width: Theme.itemSizeMedium
                 height: Theme.itemSizeMedium
                 anchors.right: parent.right
@@ -65,8 +67,9 @@ BasePage {
             }
 
             Label {
-                visible: app.settings.sessionId !== "" && app.account.id !== 0
-                text: qsTr("Hello") + ", " + (app.account.name || app.account.username) + "!"
+                visible: App.settings.sessionId !== "" && App.account.id !== 0
+                text: qsTr("Hello") + ", " + (App.account.name
+                                              || App.account.username) + "!"
                 font.pixelSize: Theme.fontSizeLarge
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 x: Theme.horizontalPageMargin
@@ -77,19 +80,21 @@ BasePage {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 height: Theme.itemSizeHuge
-                visible: app.settings.sessionId !== "" && (app.accountService.request.state === 1 || app.accountService.request.state === 3)
+                visible: App.settings.sessionId !== ""
+                         && (App.accountService.request.state === 1
+                             || App.accountService.request.state === 3)
 
                 BusyIndicator {
                     id: busyIndicator
-                    visible: app.accountService.request.state === 1
+                    visible: App.accountService.request.state === 1
                     running: true
                     size: BusyIndicatorSize.Medium
                     anchors.centerIn: parent
                 }
 
                 Label {
-                    visible: app.accountService.request.state === 3
-                    text: qsTr("Could not login.") + " " + app.accountService.request.error
+                    visible: App.accountService.request.state === 3
+                    text: qsTr("Could not login.") + " " + App.accountService.request.error
                     color: Theme.secondaryColor
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.verticalCenter: parent.verticalCenter
@@ -102,7 +107,7 @@ BasePage {
             Label {
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 x: Theme.horizontalPageMargin
-                visible: app.settings.sessionId === ""
+                visible: App.settings.sessionId === ""
                 text: qsTr("Please go to Settings page and login")
                 horizontalAlignment: "AlignHCenter"
                 wrapMode: Text.WordWrap
@@ -111,14 +116,14 @@ BasePage {
             Label {
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 x: Theme.horizontalPageMargin
-                visible: app.settings.sessionId === ""
+                visible: App.settings.sessionId === ""
                 text: qsTr("Your favorites, rated movies and TV shows, watchlist will be here")
                 horizontalAlignment: "AlignHCenter"
                 wrapMode: Text.WordWrap
             }
 
             Item {
-                visible: app.settings.sessionId !== "" && app.account.id !== 0
+                visible: App.settings.sessionId !== "" && App.account.id !== 0
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 height: Theme.itemSizeHuge
@@ -131,10 +136,13 @@ BasePage {
                     icon: "image://theme/icon-m-outline-like"
                     typeLabelText: qsTr("Rated")
                     title: qsTr("Movies")
-                    onClicked: function() {
+                    onClicked: function () {
                         pageStack.animatorPush("./AccountMediaListPage.qml", {
-                            service: app.accountService.ratedMovies,
-                            title: qsTr("Rated movies"), targetPage: "./MoviePage.qml"})
+                                                   "service": App.accountService.ratedMovies,
+                                                   "title": qsTr(
+                                                                "Rated movies"),
+                                                   "targetPage": "./MoviePage.qml"
+                                               })
                     }
                 }
 
@@ -146,10 +154,12 @@ BasePage {
                     icon: "image://theme/icon-m-outline-like"
                     typeLabelText: qsTr("Rated")
                     title: qsTr("TV series")
-                    onClicked: function() {
+                    onClicked: function () {
                         pageStack.animatorPush("./AccountMediaListPage.qml", {
-                            service: app.accountService.ratedTv,
-                            title: qsTr("Rated TV series"), targetPage: "./TvPage.qml"})
+                                                   "service": App.accountService.ratedTv,
+                                                   "title": qsTr("Rated TV series"),
+                                                   "targetPage": "./TvPage.qml"
+                                               })
                     }
                 }
 
@@ -161,14 +171,12 @@ BasePage {
                     icon: "image://theme/icon-m-outline-like"
                     typeLabelText: qsTr("Rated")
                     title: qsTr("TV episodes")
-                    onClicked: function() {
-
-                    }
+                    onClicked: function () {}
                 }
             }
 
             Item {
-                visible: app.settings.sessionId !== "" && app.account.id !== 0
+                visible: App.settings.sessionId !== "" && App.account.id !== 0
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 height: Theme.itemSizeHuge
@@ -181,10 +189,12 @@ BasePage {
                     icon: "image://theme/icon-m-favorite-selected"
                     typeLabelText: qsTr("Favorite")
                     title: qsTr("Movies")
-                    onClicked: function() {
+                    onClicked: function () {
                         pageStack.animatorPush("./AccountMediaListPage.qml", {
-                            service: app.accountService.favoriteMovies,
-                            title: qsTr("Favorite movies"), targetPage: "./MoviePage.qml"})
+                                                   "service": App.accountService.favoriteMovies,
+                                                   "title": qsTr("Favorite movies"),
+                                                   "targetPage": "./MoviePage.qml"
+                                               })
                     }
                 }
 
@@ -196,16 +206,18 @@ BasePage {
                     icon: "image://theme/icon-m-favorite-selected"
                     typeLabelText: qsTr("Favorite")
                     title: qsTr("TV series")
-                    onClicked: function() {
+                    onClicked: function () {
                         pageStack.animatorPush("./AccountMediaListPage.qml", {
-                        service: app.accountService.favoriteTv,
-                        title: qsTr("Favorite TV series"), targetPage: "./TvPage.qml"})
+                                                   "service": App.accountService.favoriteTv,
+                                                   "title": qsTr("Favorite TV series"),
+                                                   "targetPage": "./TvPage.qml"
+                                               })
                     }
                 }
             }
 
             Item {
-                visible: app.settings.sessionId !== "" && app.account.id !== 0
+                visible: App.settings.sessionId !== "" && App.account.id !== 0
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 height: Theme.itemSizeHuge
@@ -218,10 +230,12 @@ BasePage {
                     icon: "image://theme/icon-m-media"
                     typeLabelText: qsTr("Watchlist")
                     title: qsTr("Movies")
-                    onClicked: function() {
+                    onClicked: function () {
                         pageStack.animatorPush("./AccountMediaListPage.qml", {
-                            service: app.accountService.watchlistMovies,
-                            title: qsTr("Watchlist movies"), targetPage: "./MoviePage.qml"})
+                                                   "service": App.accountService.watchlistMovies,
+                                                   "title": qsTr("Watchlist movies"),
+                                                   "targetPage": "./MoviePage.qml"
+                                               })
                     }
                 }
 
@@ -233,16 +247,18 @@ BasePage {
                     icon: "image://theme/icon-m-media"
                     typeLabelText: qsTr("Watchlist")
                     title: qsTr("TV series")
-                    onClicked: function() {
+                    onClicked: function () {
                         pageStack.animatorPush("./AccountMediaListPage.qml", {
-                        service: app.accountService.watchlistTv,
-                        title: qsTr("Watchlist TV series"), targetPage: "./TvPage.qml"})
+                                                   "service": App.accountService.watchlistTv,
+                                                   "title": qsTr("Watchlist TV series"),
+                                                   "targetPage": "./TvPage.qml"
+                                               })
                     }
                 }
             }
 
             Item {
-                visible: app.settings.sessionId !== "" && app.account.id !== 0
+                visible: App.settings.sessionId !== "" && App.account.id !== 0
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 height: Theme.itemSizeLarge
@@ -253,14 +269,14 @@ BasePage {
                     color: "#406E8E"
                     icon: "image://theme/icon-m-note"
                     typeLabelText: qsTr("Lists")
-                    onClicked: function() {
+                    onClicked: function () {
                         pageStack.animatorPush("./ListsPage.qml")
                     }
                 }
             }
 
             Item {
-                visible: app.settings.viewedMediaHistoryEnabled
+                visible: App.settings.viewedMediaHistoryEnabled
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 height: historyPanelColumn.height
@@ -281,7 +297,7 @@ BasePage {
                         height: Theme.itemSizeLarge
                         _showPress: false
 
-                        onClicked: function() {
+                        onClicked: function () {
                             pageStack.animatorPush("./HistoryPage.qml")
                         }
 
@@ -333,41 +349,51 @@ BasePage {
                         x: Theme.paddingMedium
                         height: lastHistoryItem.height + Theme.paddingMedium
                         _showPress: false
-                        visible: app.historyService.lastHistoryItem.id !== 0
+                        visible: App.historyService.lastHistoryItem.id !== 0
 
                         onClicked: {
-                            if (app.historyService.lastHistoryItem.mediaType === 1) {
+                            if (App.historyService.lastHistoryItem.mediaType === 1) {
                                 var params = {
-                                    movieId: app.historyService.lastHistoryItem.id,
-                                    posterPath: app.historyService.lastHistoryItem.imagePath,
-                                    title: app.historyService.lastHistoryItem.name,
+                                    "movieId": App.historyService.lastHistoryItem.id,
+                                    "posterPath": App.historyService.lastHistoryItem.imagePath,
+                                    "title": App.historyService.lastHistoryItem.name
                                 }
-                                pageStack.animatorPush("./MoviePage.qml", params)
-                                return;
+                                pageStack.animatorPush("./MoviePage.qml",
+                                                       params)
+                                return
                             }
-                            if (app.historyService.lastHistoryItem.mediaType === 2) {
-                                pageStack.animatorPush("./TvPage.qml", { tvId: app.historyService.lastHistoryItem.id })
-                                return;
+                            if (App.historyService.lastHistoryItem.mediaType === 2) {
+                                pageStack.animatorPush("./TvPage.qml", {
+                                                           "tvId": App.historyService.lastHistoryItem.id
+                                                       })
+                                return
                             }
-                            if (app.historyService.lastHistoryItem.mediaType === 3) {
-                                pageStack.animatorPush("./PersonPage.qml", { personId: app.historyService.lastHistoryItem.id })
-                                return;
+                            if (App.historyService.lastHistoryItem.mediaType === 3) {
+                                pageStack.animatorPush("./PersonPage.qml", {
+                                                           "personId": App.historyService.lastHistoryItem.id
+                                                       })
+                                return
                             }
-                            console.warn("Unknown media type");
+                            console.warn("Unknown media type")
                         }
 
                         Item {
                             id: lastHistoryItem
 
                             width: parent.width
-                            height: Math.max(lastHistoryItemName.height + Theme.itemSizeMedium, lastHistoryItemPoster.height)
+                            height: Math.max(
+                                        lastHistoryItemName.height + Theme.itemSizeMedium,
+                                        lastHistoryItemPoster.height)
 
                             Image {
                                 id: lastHistoryItemPoster
                                 clip: true
-                                width: Math.max(parent.width / 3, lastHistoryItemPoster.sourceSize.width)
+                                width: Math.max(
+                                           parent.width / 3,
+                                           lastHistoryItemPoster.sourceSize.width)
                                 fillMode: Image.PreserveAspectFit
-                                source: app.historyService.lastHistoryItem.imagePath === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.posterSize + app.historyService.lastHistoryItem.imagePath)
+                                source: App.historyService.lastHistoryItem.imagePath
+                                        === "" ? "" : (App.config.model.imagesSecureBaseUrl + App.config.model.posterSize + App.historyService.lastHistoryItem.imagePath)
 
                                 Rectangle {
                                     visible: lastHistoryItemPanel.highlighted
@@ -387,7 +413,8 @@ BasePage {
                                 id: lastHistoryItemName
 
                                 x: lastHistoryItemPoster.width + Theme.paddingMedium
-                                width: parent.width - lastHistoryItemPoster.width - Theme.paddingMedium
+                                width: parent.width - lastHistoryItemPoster.width
+                                       - Theme.paddingMedium
 
                                 Label {
                                     text: qsTr("Last viewed media")
@@ -396,12 +423,14 @@ BasePage {
 
                                 Label {
                                     text: {
-                                        console.error("app.historyService.lastHistoryItem.mediaType", app.historyService.lastHistoryItem.mediaType);
-                                        if (app.historyService.lastHistoryItem.mediaType === 1)
+                                        console.error(
+                                                    "App.historyService.lastHistoryItem.mediaType",
+                                                    App.historyService.lastHistoryItem.mediaType)
+                                        if (App.historyService.lastHistoryItem.mediaType === 1)
                                             return qsTr("Movie")
-                                        if (app.historyService.lastHistoryItem.mediaType === 2)
+                                        if (App.historyService.lastHistoryItem.mediaType === 2)
                                             return qsTr("TV show")
-                                        if (app.historyService.lastHistoryItem.mediaType === 3)
+                                        if (App.historyService.lastHistoryItem.mediaType === 3)
                                             return qsTr("Person")
                                         else
                                             return ""
@@ -413,7 +442,7 @@ BasePage {
 
                                     Label {
                                         visible: !!text
-                                        text: app.historyService.lastHistoryItem.historyDateTime
+                                        text: App.historyService.lastHistoryItem.historyDateTime
                                         anchors.right: parent.right
                                         color: lastHistoryItemPanel.highlighted ? Theme.highlightColor : Theme.primaryColor
                                         wrapMode: "WordWrap"
@@ -421,7 +450,7 @@ BasePage {
                                 }
 
                                 Label {
-                                    text: app.historyService.lastHistoryItem.name
+                                    text: App.historyService.lastHistoryItem.name
                                     color: lastHistoryItemPanel.highlighted ? Theme.highlightColor : Theme.primaryColor
                                     wrapMode: "WordWrap"
                                     font.pixelSize: Theme.fontSizeLarge

@@ -1,12 +1,15 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 
 ListView {
     visible: count > 0
     width: parent.width
     interactive: false
     height: contentHeight
-    header: SectionHeader { text: qsTr("Production companies") }
+    header: SectionHeader {
+        text: qsTr("Production companies")
+    }
     delegate: Item {
         width: column.width
         height: Theme.itemSizeSmall
@@ -14,18 +17,21 @@ ListView {
         Rectangle {
             id: companyLogo
 
-            property string logoUrl: model.logo === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.profileSize + model.logo)
+            property string logoUrl: model.logo
+                                     === "" ? "" : (App.config.model.imagesSecureBaseUrl
+                                                    + App.config.model.profileSize + model.logo)
 
             anchors.verticalCenter: parent.verticalCenter
             anchors.left: parent.left
             anchors.leftMargin: Theme.horizontalPageMargin
             height: Theme.itemSizeSmall - 2 * Theme.paddingSmall
             width: Theme.itemSizeSmall - 2 * Theme.paddingSmall
-            color: companyLogo.logoUrl ? Qt.rgba(255,255,255,0.7) : "transparent"
+            color: companyLogo.logoUrl ? Qt.rgba(255, 255, 255,
+                                                 0.7) : "transparent"
             radius: 5 * Theme.pixelRatio
 
             Image {
-                visible: app.config.initialized
+                visible: App.config.initialized
                 anchors.centerIn: parent
                 source: companyLogo.logoUrl
                 fillMode: Image.PreserveAspectFit

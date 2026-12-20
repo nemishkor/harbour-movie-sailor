@@ -1,12 +1,13 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 import "../components"
 import "../components/filters"
 
 BaseDialog {
     id: root
 
-    property var service: app.tvNetworksService
+    property var service: App.tvNetworksService
     property int entityId: -1
     property string entityName: ""
 

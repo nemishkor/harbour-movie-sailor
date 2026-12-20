@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 
 Modal {
     id: root
@@ -45,7 +46,8 @@ Modal {
                 source: "image://theme/icon-s-like"
                 anchors {
                     right: parent.left
-                    rightMargin: -Math.round(Screen.width/8) + Theme.paddingMedium
+                    rightMargin: -Math.round(
+                                     Screen.width / 8) + Theme.paddingMedium
                     verticalCenter: parent.verticalCenter
                 }
                 transform: Scale {
@@ -63,7 +65,8 @@ Modal {
                 source: "image://theme/icon-s-like"
                 anchors {
                     left: parent.right
-                    leftMargin: -Math.round(Screen.width/8) + Theme.paddingMedium
+                    leftMargin: -Math.round(
+                                    Screen.width / 8) + Theme.paddingMedium
                     verticalCenter: parent.verticalCenter
                 }
             }
@@ -89,29 +92,29 @@ Modal {
         Spacer {}
 
         Label {
-            visible: !app.settings.doNotShowRatingReminder
+            visible: !App.settings.doNotShowRatingReminder
             width: parent.width
             wrapMode: "WordWrap"
             horizontalAlignment: "AlignHCenter"
             textFormat: Text.RichText
             onLinkActivated: Qt.openUrlExternally(link)
             text: '
-            <html>
-                <head><style>
-                    a { color: ' + Theme.highlightColor + '; }
-                </style></head>
-                <body>
-                    ' + qsTr("By default, we will remove a rated item from your watchlist if it's present. This keeps your \"watched\" and and \"want to watch\" lists tidy and in sync. You can edit this behaviour <a href=\"https://www.themoviedb.org/settings/sharing\">here</a>.") + '
-                </body>
-            </html>
-        '
+<html>
+<head><style>
+a { color: ' + Theme.highlightColor + '; }
+</style></head>
+<body>
+' + qsTr("By default, we will remove a rated item from your watchlist if it's present. This keeps your \"watched\" and and \"want to watch\" lists tidy and in sync. You can edit this behaviour <a href=\"https://www.themoviedb.org/settings/sharing\">here</a>.") + '
+</body>
+</html>
+'
         }
 
-        Button {
-            visible: !app.settings.doNotShowRatingReminder
-            text: qsTr("Do not remind again")
-            onClicked: app.settings.doNotShowRatingReminder = true
-            anchors.horizontalCenter: parent.horizontalCenter
+            Button {
+                visible: !App.settings.doNotShowRatingReminder
+                text: qsTr("Do not remind again")
+                onClicked: App.settings.doNotShowRatingReminder = true
+                anchors.horizontalCenter: parent.horizontalCenter
+            }
         }
     }
-}

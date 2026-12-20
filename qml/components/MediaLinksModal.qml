@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 
 Modal {
     id: root
@@ -28,7 +29,8 @@ Modal {
             delay: 100
             visible: root.visible
             text: "TMDB"
-            onClicked: Qt.openUrlExternally("https://www.themoviedb.org/movie/" + root.tmdbId)
+            onClicked: Qt.openUrlExternally(
+                           "https://www.themoviedb.org/movie/" + root.tmdbId)
         }
 
         ModalButton {
@@ -36,7 +38,8 @@ Modal {
             visible: root.visible
             text: "IMDB"
             enabled: root.imdbId !== ""
-            onClicked: Qt.openUrlExternally("https://www.imdb.com/title/" + root.imdbId)
+            onClicked: Qt.openUrlExternally(
+                           "https://www.imdb.com/title/" + root.imdbId)
         }
 
         ModalButton {
@@ -49,7 +52,7 @@ Modal {
 
         Label {
             width: parent.width
-            visible: root.homepage === "" && app.settings.language !== "en-US"
+            visible: root.homepage === "" && App.settings.language !== "en-US"
             horizontalAlignment: "AlignHCenter"
             font.pixelSize: Theme.fontSizeSmall
             font.italic: true

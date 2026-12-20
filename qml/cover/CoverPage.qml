@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import QtGraphicalEffects 1.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 
 CoverBackground {
 
@@ -24,7 +25,9 @@ CoverBackground {
         source: movie2
         color: Theme.primaryColor
         opacity: 0.2
-        transform: Rotation { angle: 17 }
+        transform: Rotation {
+            angle: 17
+        }
     }
 
     Image {
@@ -47,7 +50,9 @@ CoverBackground {
         source: movie
         color: Theme.primaryColor
         opacity: 0.2
-        transform: Rotation { angle: -15 }
+        transform: Rotation {
+            angle: -15
+        }
     }
 
     Image {
@@ -76,12 +81,14 @@ CoverBackground {
         anchors.fill: parent
         fillMode: Image.PreserveAspectCrop
         source: {
-            if (app.coverPosterImage !== "") {
-                return app.config.model.imagesSecureBaseUrl + app.config.model.posterSize + app.coverPosterImage
+            if (App.coverPosterImage !== "") {
+                return App.config.model.imagesSecureBaseUrl
+                        + App.config.model.posterSize + App.coverPosterImage
             }
 
-            if (app.coverProfileImage !== "") {
-                return app.config.model.imagesSecureBaseUrl + app.config.model.posterSize + app.coverProfileImage
+            if (App.coverProfileImage !== "") {
+                return App.config.model.imagesSecureBaseUrl
+                        + App.config.model.posterSize + App.coverProfileImage
             }
 
             return ""

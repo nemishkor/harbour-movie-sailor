@@ -2,6 +2,7 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 import "../components"
 import "../components/filters"
+import nemishkor.MovieSailor 1.0
 
 BaseDialog {
     id: root
@@ -27,14 +28,18 @@ BaseDialog {
                 }
             }
 
-            DialogHeader { title: qsTr("Filter by a company") }
+            DialogHeader {
+                title: qsTr("Filter by a company")
+            }
 
             SectionHeader {
                 text: qsTr("Selected companies")
                 visible: viewList.count > 0
             }
 
-            CombineModeComboBox { model: root.listModel }
+            CombineModeComboBox {
+                model: root.listModel
+            }
 
             ListView {
                 id: viewList
@@ -45,13 +50,19 @@ BaseDialog {
                 height: childrenRect.height
                 interactive: false
                 displaced: Transition {
-                    PropertyAction { property: "opacity"; value: 1 }
+                    PropertyAction {
+                        property: "opacity"
+                        value: 1
+                    }
                 }
                 delegate: AndOrListItem {
                     isLast: index < (viewList.count - 1)
-                    imageSource: model.logo === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.profileSize + model.logo)
+                    imageSource: model.logo
+                                 === "" ? "" : (App.config.model.imagesSecureBaseUrl
+                                                + App.config.model.profileSize + model.logo)
                     title: model.name
-                    description: model.country === "" ? "" : (qsTr("Origin country") + ": " + model.country)
+                    description: model.country === "" ? "" : (qsTr("Origin country") + ": "
+                                                              + model.country)
                     button.onClicked: {
                         console.log("remove company", model.id)
                         companiesModel.removeOneById(model.id)
@@ -60,8 +71,12 @@ BaseDialog {
                 }
             }
 
-            GlassSpacer { visible: viewList.count > 0 }
-            Spacer { visible: viewList.count > 0 }
+            GlassSpacer {
+                visible: viewList.count > 0
+            }
+            Spacer {
+                visible: viewList.count > 0
+            }
 
             SearchField {
                 id: searchField
@@ -76,7 +91,7 @@ BaseDialog {
                     id: timer
 
                     repeat: false
-                    onTriggered: function() {
+                    onTriggered: function () {
                         root.service.form.query = searchField.text
                         root.service.form.page = 1
                         root.service.search()
@@ -91,9 +106,12 @@ BaseDialog {
                 height: childrenRect.height
                 interactive: false
                 delegate: FilterSearchResultItem {
-                    imageSource: model.logo === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.profileSize + model.logo)
+                    imageSource: model.logo
+                                 === "" ? "" : (App.config.model.imagesSecureBaseUrl
+                                                + App.config.model.profileSize + model.logo)
                     text: model.name
-                    description: model.country === "" ? "" : (qsTr("Origin country") + ": " + model.country)
+                    description: model.country === "" ? "" : (qsTr("Origin country") + ": "
+                                                              + model.country)
                     button.onClicked: {
                         discoverMovieService.addCompanyFromSearch(model.id)
                     }
@@ -104,5 +122,7 @@ BaseDialog {
         VerticalScrollDecorator {}
     }
 
-    FullPageRequestProgress { requestInfo: root.service.request }
+    FullPageRequestProgress {
+        requestInfo: root.service.request
+    }
 }

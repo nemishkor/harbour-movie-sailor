@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import QtGraphicalEffects 1.0
+import nemishkor.MovieSailor 1.0
 
 ListView {
     id: root
@@ -9,11 +10,15 @@ ListView {
     width: parent.width
     interactive: false
     height: contentHeight
-    header: SectionHeader { text: qsTr("Created by") }
+    header: SectionHeader {
+        text: qsTr("Created by")
+    }
     delegate: BackgroundItem {
         width: column.width
         height: Theme.itemSizeSmall + 2 * Theme.paddingSmall
-        onClicked: pageStack.animatorPush("../pages/PersonPage.qml", { personId: model.id })
+        onClicked: pageStack.animatorPush("../pages/PersonPage.qml", {
+                                              "personId": model.id
+                                          })
 
         Rectangle {
             id: imageContainer
@@ -28,10 +33,10 @@ ListView {
             Image {
                 id: image
 
-                property string logoUrl: model.profilePath === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.profileSize + model.profilePath)
+                property string logoUrl: model.profilePath === "" ? "" : (App.config.model.imagesSecureBaseUrl + App.config.model.profileSize + model.profilePath)
 
                 anchors.fill: parent
-                visible: app.config.initialized
+                visible: App.config.initialized
                 source: logoUrl
                 fillMode: Image.PreserveAspectCrop
                 layer.enabled: true

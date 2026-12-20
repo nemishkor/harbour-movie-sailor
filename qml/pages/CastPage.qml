@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import QtGraphicalEffects 1.0
+import nemishkor.MovieSailor 1.0
 
 BasePage {
     id: root
@@ -31,8 +32,8 @@ BasePage {
                 Image {
                     id: image
 
-                    visible: app.config.initialized
-                    source: model.profilePath === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.profileSize + model.profilePath)
+                    visible: App.config.initialized
+                    source: model.profilePath === "" ? "" : (App.config.model.imagesSecureBaseUrl + App.config.model.profileSize + model.profilePath)
                     height: Math.min(sourceSize.height, 278)
                     width: Math.min(sourceSize.width, 185)
                     fillMode: Image.PreserveAspectCrop

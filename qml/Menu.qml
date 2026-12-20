@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 
 Rectangle {
     id: dock
@@ -44,34 +45,43 @@ Rectangle {
                 }
             }
             delegate: Rectangle {
-                property bool isCurrent: index === app.menu
+                property bool isCurrent: index === App.menu
 
                 height: parent.height
                 width: dock.width / buttons.count
                 color: isCurrent ? Theme.secondaryHighlightColor : (listMouseArea.pressed ? Theme.highlightDimmerColor : "transparent")
 
                 Behavior on color {
-                    ColorAnimation { duration: 200 }
+                    ColorAnimation {
+                        duration: 200
+                    }
                 }
 
                 Image {
                     anchors.centerIn: parent
-                    source: "image://theme/" + model.icon + "?" + (!isCurrent && listMouseArea.pressed ? Theme.highlightColor : Theme.primaryColor)
-                    transform: Rotation { origin.x: 50; origin.y: 50; angle: orientation === Orientation.Portrait ? 0 : 90 }
+                    source: "image://theme/" + model.icon + "?"
+                            + (!isCurrent
+                               && listMouseArea.pressed ? Theme.highlightColor : Theme.primaryColor)
+                    transform: Rotation {
+                        origin.x: 50
+                        origin.y: 50
+                        angle: orientation === Orientation.Portrait ? 0 : 90
+                    }
                 }
 
                 MouseArea {
                     id: listMouseArea
                     anchors.fill: parent
                     onClicked: {
-                        if(isCurrent)
+                        if (isCurrent)
                             return
-                        app.menu = index
-                        pageStack.replaceAbove(null, Qt.resolvedUrl(model.page), {}, PageStackAction.Immediate)
+                        App.menu = index
+                        pageStack.replaceAbove(null,
+                                               Qt.resolvedUrl(model.page), {},
+                                               PageStackAction.Immediate)
                     }
                 }
             }
         }
     }
-
 }

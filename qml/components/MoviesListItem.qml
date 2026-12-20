@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import QtGraphicalEffects 1.0
+import nemishkor.MovieSailor 1.0
 
 ListItem {
     id: root
@@ -22,7 +23,8 @@ ListItem {
     property string firstAirDate
     property string historyDateTime
 
-    contentHeight: Math.max(container.height + 2 * Theme.paddingMedium, Theme.itemSizeLarge)
+    contentHeight: Math.max(container.height + 2 * Theme.paddingMedium,
+                            Theme.itemSizeLarge)
 
     BackdropBackgroundImage {
         path: root.backdropPath
@@ -48,7 +50,9 @@ ListItem {
                 clip: true
                 width: parent.width
                 fillMode: Image.PreserveAspectFit
-                source: root.imagePath === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.posterSize + root.imagePath)
+                source: root.imagePath
+                        === "" ? "" : (App.config.model.imagesSecureBaseUrl
+                                       + App.config.model.posterSize + root.imagePath)
 
                 Rectangle {
                     visible: root.highlighted
@@ -81,10 +85,13 @@ ListItem {
                 Column {
                     anchors.verticalCenter: parent.verticalCenter
 
-                    Label { text: root.voteCount }
+                    Label {
+                        text: root.voteCount
+                    }
 
                     Label {
-                        text: root.voteCount === 1 ? qsTr("vote") : qsTr("votes")
+                        text: root.voteCount === 1 ? qsTr(
+                                                         "vote") : qsTr("votes")
                         font.pixelSize: Theme.fontSizeSmall
                         color: Theme.secondaryColor
                     }
@@ -162,7 +169,8 @@ ListItem {
                         height: label.height + 2 * Theme.paddingSmall
                         width: label.width + 2 * Theme.paddingSmall
                         radius: 5 * Theme.pixelRatio
-                        color: Theme.rgba(Theme.highlightBackgroundColor, Theme.highlightBackgroundOpacity)
+                        color: Theme.rgba(Theme.highlightBackgroundColor,
+                                          Theme.highlightBackgroundOpacity)
 
                         Label {
                             id: label

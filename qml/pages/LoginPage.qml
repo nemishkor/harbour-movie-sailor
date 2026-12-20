@@ -6,14 +6,13 @@ import "../components"
 BasePage {
     id: root
 
-    property int accountId: app.account.id
+    property int accountId: App.account.id
 
     onAccountIdChanged: {
         if (accountId !== 0) {
             pageStack.pop()
         }
     }
-
 
     Column {
         id: column
@@ -25,7 +24,9 @@ BasePage {
             right: parent.right
         }
 
-        PageHeader { title: qsTr("Login") }
+        PageHeader {
+            title: qsTr("Login")
+        }
     }
 
     WebView {
@@ -33,7 +34,7 @@ BasePage {
 
         property bool requestSession: false
 
-        visible: app.accountService.requestToken.valid && !requestSession
+        visible: App.accountService.requestToken.valid && !requestSession
         anchors {
             top: column.bottom
             left: parent.left
@@ -41,25 +42,28 @@ BasePage {
             bottom: parent.bottom
         }
 
-        url: "https://www.themoviedb.org/authenticate/" + app.accountService.requestToken.requestToken
+        url: "https://www.themoviedb.org/authenticate/"
+             + App.accountService.requestToken.requestToken
         onUrlChanged: {
-            console.log("new url", url);
-            var _url = webView.url + "";
-            var suffix = "/allow";
+            console.log("new url", url)
+            var _url = webView.url + ""
+            var suffix = "/allow"
             if (_url.indexOf(suffix, this.length - suffix.length) !== -1) {
                 webView.requestSession = true
-                app.accountService.createSessionId()
+                App.accountService.createSessionId()
             }
         }
     }
 
     Item {
-        visible: app.settings.sessionId === "" && !app.accountService.requestToken.valid
+        visible: App.settings.sessionId === ""
+                 && !App.accountService.requestToken.valid
         anchors.fill: parent
 
         FullPageRequestProgress {
             id: requestProgress
-            visible: requestRefreshTokenRequestInfo.state === 1 || requestRefreshTokenRequestInfo.state === 3
+            visible: requestRefreshTokenRequestInfo.state === 1
+                     || requestRefreshTokenRequestInfo.state === 3
             requestInfo: requestRefreshTokenRequestInfo
         }
 
@@ -77,9 +81,12 @@ BasePage {
     }
 
     Item {
-        visible: app.settings.sessionId === "" && app.accountService.requestToken.valid
+        visible: App.settings.sessionId === ""
+                 && App.accountService.requestToken.valid
         anchors.fill: parent
 
-        FullPageRequestProgress { requestInfo: createSessionRequestInfo }
+        FullPageRequestProgress {
+            requestInfo: createSessionRequestInfo
+        }
     }
 }

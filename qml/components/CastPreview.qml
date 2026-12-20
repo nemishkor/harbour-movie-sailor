@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import QtGraphicalEffects 1.0
+import nemishkor.MovieSailor 1.0
 
 Item {
     id: root
@@ -29,8 +30,10 @@ Item {
                     width: 185 * Theme.pixelRatio
 
                     Image {
-                        visible: app.config.initialized
-                        source: model.profilePath === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.profileSize + model.profilePath)
+                        visible: App.config.initialized
+                        source: model.profilePath
+                                === "" ? "" : (App.config.model.imagesSecureBaseUrl
+                                               + App.config.model.profileSize + model.profilePath)
                         height: 278 * Theme.pixelRatio
                         width: 185 * Theme.pixelRatio
                         fillMode: Image.PreserveAspectCrop
@@ -76,8 +79,8 @@ Item {
         anchors.fill: parent
         onClicked: {
             var params = {
-                model: root.model,
-                pageDescription: '"' + root.mediaName + '"'
+                "model": root.model,
+                "pageDescription": '"' + root.mediaName + '"'
             }
             pageStack.animatorPush("../pages/CastPage.qml", params)
         }

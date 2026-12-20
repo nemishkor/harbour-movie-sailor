@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 
 ListView {
     id: root
@@ -15,29 +16,33 @@ ListView {
         onClicked: {
             if (model.mediaType === 1) {
                 var params = {
-                    movieId: model.id,
-                    backdropPath: model.backdropPath,
-                    genres: model.genres,
-                    originalTitle: model.originalName,
-                    overview: model.overview,
-                    posterPath: model.imagePath,
-                    title: model.name,
-                    voteAvarage: model.voteAvarage,
-                    voteCount: model.voteCount,
-                    firstAirDate: model.firstAirDate,
+                    "movieId": model.id,
+                    "backdropPath": model.backdropPath,
+                    "genres": model.genres,
+                    "originalTitle": model.originalName,
+                    "overview": model.overview,
+                    "posterPath": model.imagePath,
+                    "title": model.name,
+                    "voteAvarage": model.voteAvarage,
+                    "voteCount": model.voteCount,
+                    "firstAirDate": model.firstAirDate
                 }
                 pageStack.animatorPush("../pages/MoviePage.qml", params)
-                return;
+                return
             }
             if (model.mediaType === 2) {
-                pageStack.animatorPush("../pages/TvPage.qml", { tvId: model.id })
-                return;
+                pageStack.animatorPush("../pages/TvPage.qml", {
+                                           "tvId": model.id
+                                       })
+                return
             }
             if (model.mediaType === 3) {
-                pageStack.animatorPush("../pages/PersonPage.qml", { personId: model.id })
-                return;
+                pageStack.animatorPush("../pages/PersonPage.qml", {
+                                           "personId": model.id
+                                       })
+                return
             }
-            console.warn("Unknown media type");
+            console.warn("Unknown media type")
         }
 
         Item {
@@ -57,7 +62,7 @@ ListView {
             Image {
                 visible: model.imagePath !== ""
                 anchors.fill: parent
-                source: app.config.model.imagesSecureBaseUrl + "w92" + model.imagePath
+                source: App.config.model.imagesSecureBaseUrl + "w92" + model.imagePath
                 fillMode: Image.PreserveAspectCrop
             }
 

@@ -1,11 +1,12 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 import "../components"
 
 BasePage {
     id: root
 
-    property var service: app.discoverTvService
+    property var service: App.discoverTvService
 
     FullPageRequestProgress { requestInfo: root.service.request }
 

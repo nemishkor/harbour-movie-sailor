@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import "../components/filters"
+import nemishkor.MovieSailor 1.0
 
 Column {
     id: root
@@ -17,8 +18,15 @@ Column {
         return h
     }
 
-    Behavior on height { NumberAnimation { duration: 400 } }
-    CombineModeComboBox { id: modeSelect; model: root.listModel }
+    Behavior on height {
+        NumberAnimation {
+            duration: 400
+        }
+    }
+    CombineModeComboBox {
+        id: modeSelect
+        model: root.listModel
+    }
 
     Item {
         visible: root.listModel.count > 1
@@ -54,11 +62,18 @@ Column {
             }
         }
         remove: Transition {
-            NumberAnimation { property: "opacity"; from: 1.0; to: 0; duration: 400 }
+            NumberAnimation {
+                property: "opacity"
+                from: 1.0
+                to: 0
+                duration: 400
+            }
         }
         delegate: AndOrListItem {
             isLast: index < (root.listModel.count - 1)
-            imageSource: model.profilePath === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.profileSize + model.profilePath)
+            imageSource: model.profilePath
+                         === "" ? "" : (App.config.model.imagesSecureBaseUrl
+                                        + App.config.model.profileSize + model.profilePath)
             title: model.name
             description: model.knownForDepartment
             button.onClicked: {

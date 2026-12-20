@@ -23,15 +23,19 @@ BasePage {
             width: parent.width
             spacing: Theme.paddingMedium
 
-            DiscoverPageHeader { title: qsTr("TV shows") }
+            DiscoverPageHeader {
+                title: qsTr("TV shows")
+            }
 
             ValueButton {
                 function openSortByDialog() {
-                    var obj = pageStack.animatorPush("../dialogs/SortingDialog.qml",
-                                                     { sorting: tvDiscovery.sorting })
+                    var obj = pageStack.animatorPush(
+                                "../dialogs/SortingDialog.qml", {
+                                    "sorting": tvDiscovery.sorting
+                                })
 
-                    obj.pageCompleted.connect(function(page) {
-                        page.accepted.connect(function() {
+                    obj.pageCompleted.connect(function (page) {
+                        page.accepted.connect(function () {
                             tvDiscovery.sorting = page.sorting
                         })
                     })
@@ -80,15 +84,18 @@ BasePage {
                         ValueButton {
                             width: parent.width / 2
                             label: qsTr("Air date from")
-                            value: tvDiscovery.airDateGte.valueOf()
-                                   ? tvDiscovery.airDateGte.toLocaleDateString(undefined, Locale.ShortFormat)
-                                   : qsTr("Select")
+                            value: tvDiscovery.airDateGte.valueOf(
+                                       ) ? tvDiscovery.airDateGte.toLocaleDateString(
+                                               undefined,
+                                               Locale.ShortFormat) : qsTr(
+                                               "Select")
                             onClicked: pageStack.animatorPush(airDateGteDialog)
 
                             DatePickerDialog {
                                 id: airDateGteDialog
-                                date: tvDiscovery.airDateGte || airDateGteDialog.date
-                                onAccepted: function() {
+                                date: tvDiscovery.airDateGte
+                                      || airDateGteDialog.date
+                                onAccepted: function () {
                                     tvDiscovery.airDateGte = airDateGteDialog.date
                                 }
                             }
@@ -97,15 +104,18 @@ BasePage {
                         ValueButton {
                             width: parent.width / 2
                             label: qsTr("Air date to")
-                            value: tvDiscovery.airDateLte.valueOf()
-                                   ? tvDiscovery.airDateLte.toLocaleDateString(undefined, Locale.ShortFormat)
-                                   : qsTr("Select")
+                            value: tvDiscovery.airDateLte.valueOf(
+                                       ) ? tvDiscovery.airDateLte.toLocaleDateString(
+                                               undefined,
+                                               Locale.ShortFormat) : qsTr(
+                                               "Select")
                             onClicked: pageStack.animatorPush(airDateLteDialog)
 
                             DatePickerDialog {
                                 id: airDateLteDialog
-                                date: tvDiscovery.airDateLte || airDateLteDialog.date
-                                onAccepted: function() {
+                                date: tvDiscovery.airDateLte
+                                      || airDateLteDialog.date
+                                onAccepted: function () {
                                     tvDiscovery.airDateLte = airDateLteDialog.date
                                 }
                             }
@@ -115,14 +125,14 @@ BasePage {
                     ValueButton {
                         width: parent.width
                         label: qsTr("First air year")
-                        value: tvDiscovery.firstAirDateYear === 0
-                               ? qsTr("Select")
-                               : tvDiscovery.firstAirDateYear
-                        onClicked: function() {
-                            var obj = pageStack.animatorPush("../components/YearDialog.qml")
-                            obj.pageCompleted.connect(function(page) {
+                        value: tvDiscovery.firstAirDateYear
+                               === 0 ? qsTr("Select") : tvDiscovery.firstAirDateYear
+                        onClicked: function () {
+                            var obj = pageStack.animatorPush(
+                                        "../components/YearDialog.qml")
+                            obj.pageCompleted.connect(function (page) {
                                 page.year = tvDiscovery.firstAirDateYear
-                                page.accepted.connect(function() {
+                                page.accepted.connect(function () {
                                     tvDiscovery.firstAirDateYear = page.year
                                 })
                             })
@@ -135,15 +145,19 @@ BasePage {
                         ValueButton {
                             width: parent.width / 2
                             label: qsTr("First air date from")
-                            value: tvDiscovery.firstAirDateGte.valueOf()
-                                   ? tvDiscovery.firstAirDateGte.toLocaleDateString(undefined, Locale.ShortFormat)
-                                   : qsTr("Select")
-                            onClicked: pageStack.animatorPush(firstAirDateGteDialog)
+                            value: tvDiscovery.firstAirDateGte.valueOf(
+                                       ) ? tvDiscovery.firstAirDateGte.toLocaleDateString(
+                                               undefined,
+                                               Locale.ShortFormat) : qsTr(
+                                               "Select")
+                            onClicked: pageStack.animatorPush(
+                                           firstAirDateGteDialog)
 
                             DatePickerDialog {
                                 id: firstAirDateGteDialog
-                                date: tvDiscovery.firstAirDateGte || firstAirDateGteDialog.date
-                                onAccepted: function() {
+                                date: tvDiscovery.firstAirDateGte
+                                      || firstAirDateGteDialog.date
+                                onAccepted: function () {
                                     tvDiscovery.firstAirDateGte = firstAirDateGteDialog.date
                                 }
                             }
@@ -152,15 +166,19 @@ BasePage {
                         ValueButton {
                             width: parent.width / 2
                             label: qsTr("First air date to")
-                            value: tvDiscovery.firstAirDateLte.valueOf()
-                                   ? tvDiscovery.firstAirDateLte.toLocaleDateString(undefined, Locale.ShortFormat)
-                                   : qsTr("Select")
-                            onClicked: pageStack.animatorPush(firstAirDateLteDialog)
+                            value: tvDiscovery.firstAirDateLte.valueOf(
+                                       ) ? tvDiscovery.firstAirDateLte.toLocaleDateString(
+                                               undefined,
+                                               Locale.ShortFormat) : qsTr(
+                                               "Select")
+                            onClicked: pageStack.animatorPush(
+                                           firstAirDateLteDialog)
 
                             DatePickerDialog {
                                 id: firstAirDateLteDialog
-                                date: tvDiscovery.firstAirDateLte || firstAirDateLteDialog.date
-                                onAccepted: function() {
+                                date: tvDiscovery.firstAirDateLte
+                                      || firstAirDateLteDialog.date
+                                onAccepted: function () {
                                     tvDiscovery.firstAirDateLte = firstAirDateLteDialog.date
                                 }
                             }
@@ -193,29 +211,35 @@ BasePage {
                         property bool hasRegion: tvDiscovery.watchRegion.id !== ""
 
                         function openCountriesDialog() {
-                            app.initializeCountries(false)
+                            App.initializeCountries(false)
                             var params = {
-                                "entityId": tvDiscovery.watchRegion.id,
-                            };
-                            var obj = pageStack.animatorPush("../dialogs/CountriesDialog.qml", params)
+                                "entityId": tvDiscovery.watchRegion.id
+                            }
+                            var obj = pageStack.animatorPush(
+                                        "../dialogs/CountriesDialog.qml",
+                                        params)
 
-                            obj.pageCompleted.connect(function(page) {
-                                page.accepted.connect(function() {
+                            obj.pageCompleted.connect(function (page) {
+                                page.accepted.connect(function () {
                                     tvDiscovery.watchRegion.id = page.entityId
                                     tvDiscovery.watchRegion.name = page.entityLabel
-                                    app.discoverTvService.loadWatchProviders(tvDiscovery);
+                                    App.discoverTvService.loadWatchProviders(
+                                                tvDiscovery)
                                 })
                             })
                         }
 
                         label: qsTr("Country")
-                        value: tvDiscovery.watchRegion.name === "" ? qsTr("Select") : tvDiscovery.watchRegion.name
-                        description: qsTr("Choose a country to select providers")
+                        value: tvDiscovery.watchRegion.name
+                               === "" ? qsTr("Select") : tvDiscovery.watchRegion.name
+                        description: qsTr(
+                                         "Choose a country to select providers")
                         onClicked: openCountriesDialog()
                     }
 
                     Item {
-                        visible: app.config.request.state === 1 || movieProvidersRequestInfo.state === 1
+                        visible: App.config.request.state === 1
+                                 || movieProvidersRequestInfo.state === 1
                         width: parent.width
                         height: Theme.itemSizeMedium
 
@@ -228,8 +252,8 @@ BasePage {
                     }
 
                     FailedRequestInColumn {
-                        state: app.config.request.state
-                        error: app.config.request.error
+                        state: App.config.request.state
+                        error: App.config.request.error
                     }
 
                     FailedRequestInColumn {
@@ -242,8 +266,14 @@ BasePage {
                         label: qsTr("With providers mode")
                         currentIndex: tvDiscovery.withWatchProvidersCombinationMode
                         menu: ContextMenu {
-                            MenuItem { text: qsTr("All of them together"); onClicked: tvDiscovery.withWatchProvidersCombinationMode = 0 }
-                            MenuItem { text: qsTr("At least one"); onClicked: tvDiscovery.withWatchProvidersCombinationMode = 1 }
+                            MenuItem {
+                                text: qsTr("All of them together")
+                                onClicked: tvDiscovery.withWatchProvidersCombinationMode = 0
+                            }
+                            MenuItem {
+                                text: qsTr("At least one")
+                                onClicked: tvDiscovery.withWatchProvidersCombinationMode = 1
+                            }
                         }
                     }
 
@@ -270,8 +300,14 @@ BasePage {
                         label: qsTr("Without providers mode")
                         currentIndex: tvDiscovery.withoutWatchProvidersCombinationMode
                         menu: ContextMenu {
-                            MenuItem { text: qsTr("All of them together"); onClicked: tvDiscovery.withoutWatchProvidersCombinationMode = 0 }
-                            MenuItem { text: qsTr("At least one"); onClicked: tvDiscovery.withoutWatchProvidersCombinationMode = 1 }
+                            MenuItem {
+                                text: qsTr("All of them together")
+                                onClicked: tvDiscovery.withoutWatchProvidersCombinationMode = 0
+                            }
+                            MenuItem {
+                                text: qsTr("At least one")
+                                onClicked: tvDiscovery.withoutWatchProvidersCombinationMode = 1
+                            }
                         }
                     }
 
@@ -294,16 +330,16 @@ BasePage {
                     }
 
                     BusyIndicator {
-                        visible: app.discoverTvService.watchProvidersRequestInfo.state === 1
+                        visible: App.discoverTvService.watchProvidersRequestInfo.state === 1
                         running: true
                         size: BusyIndicatorSize.Small
                         anchors.horizontalCenter: parent.horizontalCenter
                     }
 
                     Label {
-                        visible: app.discoverTvService.watchProvidersRequestInfo.state === 3
-                        text: qsTr("Request has failed") + ": " +
-                              app.discoverTvService.watchProvidersRequestInfo.error
+                        visible: App.discoverTvService.watchProvidersRequestInfo.state === 3
+                        text: qsTr("Request has failed") + ": "
+                              + App.discoverTvService.watchProvidersRequestInfo.error
                         color: Theme.errorColor
                         x: Theme.horizontalPageMargin
                         width: parent.width - 2 * Theme.horizontalPageMargin
@@ -314,9 +350,9 @@ BasePage {
                         id: providersGrid
 
                         model: tvDiscovery.providersList
-                        visible: watchRegionControl.hasRegion &&
-                                 app.config.initialized &&
-                                 app.discoverTvService.watchProvidersInitialized
+                        visible: watchRegionControl.hasRegion
+                                 && App.config.initialized
+                                 && App.discoverTvService.watchProvidersInitialized
                     }
                 }
             }
@@ -385,13 +421,14 @@ BasePage {
                     ValueButton {
                         function openNetworksDialog() {
                             var params = {
-                                entityId: tvDiscovery.withNetworks.id,
-                                entityName: tvDiscovery.withNetworks.name
-                            };
-                            var obj = pageStack.animatorPush("../dialogs/NetworksDialog.qml", params)
+                                "entityId": tvDiscovery.withNetworks.id,
+                                "entityName": tvDiscovery.withNetworks.name
+                            }
+                            var obj = pageStack.animatorPush(
+                                        "../dialogs/NetworksDialog.qml", params)
 
-                            obj.pageCompleted.connect(function(page) {
-                                page.accepted.connect(function() {
+                            obj.pageCompleted.connect(function (page) {
+                                page.accepted.connect(function () {
                                     tvDiscovery.withNetworks.id = page.entityId
                                     tvDiscovery.withNetworks.name = page.entityName
                                 })
@@ -399,21 +436,24 @@ BasePage {
                         }
 
                         label: qsTr("Network")
-                        value: tvDiscovery.withNetworks.name === "" ? qsTr("Select") : tvDiscovery.withNetworks.name
+                        value: tvDiscovery.withNetworks.name
+                               === "" ? qsTr("Select") : tvDiscovery.withNetworks.name
                         onClicked: openNetworksDialog()
                     }
 
                     ValueButton {
                         function openOriginCountriesDialog() {
-                            app.initializeCountries(false)
+                            App.initializeCountries(false)
                             var params = {
-                                entityId: tvDiscovery.withOriginCountry.id,
-                                entityLabel: tvDiscovery.withOriginCountry.name,
-                                title: qsTr("Select an origin country")
-                            };
-                            var obj = pageStack.animatorPush("../dialogs/CountriesDialog.qml", params)
-                            obj.pageCompleted.connect(function(page) {
-                                page.accepted.connect(function() {
+                                "entityId": tvDiscovery.withOriginCountry.id,
+                                "entityLabel": tvDiscovery.withOriginCountry.name,
+                                "title": qsTr("Select an origin country")
+                            }
+                            var obj = pageStack.animatorPush(
+                                        "../dialogs/CountriesDialog.qml",
+                                        params)
+                            obj.pageCompleted.connect(function (page) {
+                                page.accepted.connect(function () {
                                     tvDiscovery.withOriginCountry.id = page.entityId
                                     tvDiscovery.withOriginCountry.name = page.entityLabel
                                 })
@@ -421,18 +461,21 @@ BasePage {
                         }
 
                         label: qsTr("Origin country")
-                        value: tvDiscovery.withOriginCountry.name ? tvDiscovery.withOriginCountry.name : qsTr("Any")
+                        value: tvDiscovery.withOriginCountry.name ? tvDiscovery.withOriginCountry.name : qsTr(
+                                                                        "Any")
                         onClicked: openOriginCountriesDialog()
                     }
 
                     ValueButton {
                         function openOriginLanguageDialog() {
                             var params = {
-                                languageId: tvDiscovery.withOriginLanguage.id
-                            };
-                            var obj = pageStack.animatorPush("../components/LanguageDialog.qml", params)
-                            obj.pageCompleted.connect(function(page) {
-                                page.accepted.connect(function() {
+                                "languageId": tvDiscovery.withOriginLanguage.id
+                            }
+                            var obj = pageStack.animatorPush(
+                                        "../components/LanguageDialog.qml",
+                                        params)
+                            obj.pageCompleted.connect(function (page) {
+                                page.accepted.connect(function () {
                                     tvDiscovery.withOriginLanguage.name = page.languageEnglishName
                                     tvDiscovery.withOriginLanguage.id = page.languageId
                                 })
@@ -440,7 +483,8 @@ BasePage {
                         }
 
                         label: qsTr("Origin language")
-                        value: tvDiscovery.withOriginLanguage.name ? tvDiscovery.withOriginLanguage.name : qsTr("Any")
+                        value: tvDiscovery.withOriginLanguage.name ? tvDiscovery.withOriginLanguage.name : qsTr(
+                                                                         "Any")
                         onClicked: openOriginLanguageDialog()
                     }
 
@@ -452,10 +496,22 @@ BasePage {
                             label: qsTr("Min runtime")
                             currentIndex: 0
                             menu: ContextMenu {
-                                MenuItem { text: "-"; onClicked: tvDiscovery.withRuntimeGte = -1 }
-                                MenuItem { text: "15 min"; onClicked: tvDiscovery.withRuntimeGte = 15 }
-                                MenuItem { text: "30 min"; onClicked: tvDiscovery.withRuntimeGte = 30 }
-                                MenuItem { text: "45 min"; onClicked: tvDiscovery.withRuntimeGte = 45 }
+                                MenuItem {
+                                    text: "-"
+                                    onClicked: tvDiscovery.withRuntimeGte = -1
+                                }
+                                MenuItem {
+                                    text: "15 min"
+                                    onClicked: tvDiscovery.withRuntimeGte = 15
+                                }
+                                MenuItem {
+                                    text: "30 min"
+                                    onClicked: tvDiscovery.withRuntimeGte = 30
+                                }
+                                MenuItem {
+                                    text: "45 min"
+                                    onClicked: tvDiscovery.withRuntimeGte = 45
+                                }
                             }
                         }
 
@@ -464,10 +520,22 @@ BasePage {
                             label: qsTr("Max runtime")
                             currentIndex: 0
                             menu: ContextMenu {
-                                MenuItem { text: "-"; onClicked: tvDiscovery.withRuntimeLte = -1 }
-                                MenuItem { text: "30 min"; onClicked: tvDiscovery.withRuntimeLte = 30 }
-                                MenuItem { text: "45 min"; onClicked: tvDiscovery.withRuntimeLte = 45 }
-                                MenuItem { text: "60 min"; onClicked: tvDiscovery.withRuntimeLte = 60 }
+                                MenuItem {
+                                    text: "-"
+                                    onClicked: tvDiscovery.withRuntimeLte = -1
+                                }
+                                MenuItem {
+                                    text: "30 min"
+                                    onClicked: tvDiscovery.withRuntimeLte = 30
+                                }
+                                MenuItem {
+                                    text: "45 min"
+                                    onClicked: tvDiscovery.withRuntimeLte = 45
+                                }
+                                MenuItem {
+                                    text: "60 min"
+                                    onClicked: tvDiscovery.withRuntimeLte = 60
+                                }
                             }
                         }
                     }
@@ -479,7 +547,7 @@ BasePage {
                 anchors.horizontalCenter: parent.horizontalCenter
                 onClicked: {
                     tvDiscovery.page = 1
-                    app.discoverTvService.search(tvDiscovery)
+                    App.discoverTvService.search(tvDiscovery)
                     pageStack.animatorPush("./DiscoverTvResultsPage.qml")
                 }
             }

@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 
 BackgroundItem {
     id: root
@@ -20,8 +21,11 @@ BackgroundItem {
             anchors.fill: parent
 
             Image {
-                visible: app.config.initialized
-                source: root.personModel.profilePath === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.profileSize + root.personModel.profilePath)
+                visible: App.config.initialized
+                source: root.personModel.profilePath
+                        === "" ? "" : (App.config.model.imagesSecureBaseUrl
+                                       + App.config.model.profileSize
+                                       + root.personModel.profilePath)
                 height: parent.height
                 width: height
                 fillMode: Image.PreserveAspectCrop

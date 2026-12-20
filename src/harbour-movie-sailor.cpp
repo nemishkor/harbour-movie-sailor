@@ -7,6 +7,14 @@
 #include "src/models/requestinfo.h"
 #include "src/models/discovertvform.h"
 
+static App *g_app = nullptr;
+
+// Called by QML the first time the App singleton is requested
+static QObject* appSingletonProvider(QQmlEngine *engine, QJSEngine *)
+{
+    return g_app;
+}
+
 int main(int argc, char *argv[])
 {
     // Set up QML engine.
@@ -21,12 +29,20 @@ int main(int argc, char *argv[])
     qInfo() << "applicationName" << guiApp->applicationName();
     qInfo() << "organizationName" << guiApp->organizationName();
 
+    App app(view.data()->rootContext());
+    g_app = &app;
+
+    // Register types BEFORE loading any QML
+    qmlRegisterSingletonType<App>("nemishkor.MovieSailor", 1, 0, "App", appSingletonProvider);
+    qmlRegisterUncreatableType<Settings>("nemishkor.MovieSailor", 1, 0, "Settings",
+                                         "Settings is owned by App");
+
     qmlRegisterType<Movie>("nemishkor.MovieSailor", 1, 0, "Movie");
     qmlRegisterType<Tv>("nemishkor.MovieSailor", 1, 0, "Tv");
     qmlRegisterType<DiscoverTvForm>("nemishkor.MovieSailor", 1, 0, "DiscoverTvForm");
     qmlRegisterType<Person>("nemishkor.MovieSailor", 1, 0, "Person");
 
-    App app(view.data()->rootContext());
+    QQmlEngine::setObjectOwnership(&app, QQmlEngine::CppOwnership);
 
     view->setSource(SailfishApp::pathTo("qml/harbour-movie-sailor.qml"));
     view->show();

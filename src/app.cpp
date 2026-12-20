@@ -77,8 +77,6 @@ App::App(QQmlContext *context) :
     context->setContextProperty("watchlistMoviesRequestInfo", api.getRequestInfo(Api::WatchlistMovies));
     context->setContextProperty("watchlistTvRequestInfo", api.getRequestInfo(Api::WatchlistTv));
 
-    context->setContextProperty("app", this);
-
     qInfo() << "app build is done";
 
     connect(&languagesListService, &LanguagesListService::initializedChanged, this, &App::validateContentLanguage);

@@ -2,8 +2,8 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 import Sailfish.Share 1.0
 import QtGraphicalEffects 1.0
-import "../components"
 import nemishkor.MovieSailor 1.0
+import "../components"
 
 BasePage {
     id: root
@@ -17,7 +17,7 @@ BasePage {
     property string title
     property double voteAvarage
     property int voteCount
-    property var service: app.movieService
+    property var service: App.movieService
 
     Movie {
         id: movie
@@ -31,13 +31,16 @@ BasePage {
         voteAvarage: root.voteAvarage
         voteCount: root.voteCount
 
-        property string posterPreviewUrl: movie.posterPath === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.posterSize + movie.posterPath)
-        property string posterFullscreenUrl: movie.posterPath === "" ? "" : (app.config.model.imagesSecureBaseUrl + "original" + movie.posterPath)
+        property string posterPreviewUrl: movie.posterPath === "" ? "" : (App.config.model.imagesSecureBaseUrl + App.config.model.posterSize + movie.posterPath)
+        property string posterFullscreenUrl: movie.posterPath
+                                             === "" ? "" : (App.config.model.imagesSecureBaseUrl
+                                                            + "original" + movie.posterPath)
 
-        Component.onCompleted: app.movieService.load(movie, root.movieId)
+        Component.onCompleted: App.movieService.load(movie, root.movieId)
     }
 
-    backNavigation: !linksModal.show && !loginModal.show && !ratingModal.show && !fullscreenImageModal.active
+    backNavigation: !linksModal.show && !loginModal.show && !ratingModal.show
+                    && !fullscreenImageModal.active
 
     ShareAction {
         id: shareAction
@@ -45,7 +48,10 @@ BasePage {
         mimeType: "text/x-url"
     }
 
-    FullPageRequestProgress { requestInfo: root.service.request; z: 1 }
+    FullPageRequestProgress {
+        requestInfo: root.service.request
+        z: 1
+    }
 
     SilicaFlickable {
         id: flickable
@@ -67,7 +73,10 @@ BasePage {
                 description: movie.title !== movie.originalTitle ? movie.originalTitle : ""
             }
 
-            MediaBackdropImage { id: backdrop; source: movie.backdropPath }
+            MediaBackdropImage {
+                id: backdrop
+                source: movie.backdropPath
+            }
 
             Row {
                 width: parent.width - 2 * Theme.horizontalPageMargin
@@ -119,7 +128,10 @@ BasePage {
                             }
 
                             Label {
-                                text: movie.voteCount > 0 ? (movie.voteCount === 1 ? qsTr("vote") : qsTr("votes")) : qsTr("no\nvotes")
+                                text: movie.voteCount > 0 ? (movie.voteCount
+                                                             === 1 ? qsTr("vote") : qsTr(
+                                                                         "votes")) : qsTr(
+                                                                "no\nvotes")
                                 font.pixelSize: Theme.fontSizeSmall
                                 color: Theme.secondaryColor
                             }
@@ -139,25 +151,21 @@ BasePage {
 
                         IconButton {
                             width: parent.width / 3
-                            icon.source: "image://theme/icon-m-website?" + (pressed
-                                         ? Theme.highlightColor
-                                         : Theme.primaryColor)
+                            icon.source: "image://theme/icon-m-website?"
+                                         + (pressed ? Theme.highlightColor : Theme.primaryColor)
                             onClicked: linksModal.show = true
                         }
 
                         IconButton {
                             width: parent.width / 3
-                            icon.source: "image://theme/icon-m-share?" + (pressed
-                                         ? Theme.highlightColor
-                                         : Theme.primaryColor)
+                            icon.source: "image://theme/icon-m-share?"
+                                         + (pressed ? Theme.highlightColor : Theme.primaryColor)
                             onClicked: {
-                                shareAction.resources = [
-                                    {
-                                        "type": "text/x-url",
-                                        "linkTitle": movie.title,
-                                        "status": "https://www.themoviedb.org/movie/" + movie.id,
-                                    }
-                                ]
+                                shareAction.resources = [{
+                                                             "type": "text/x-url",
+                                                             "linkTitle": movie.title,
+                                                             "status": "https://www.themoviedb.org/movie/" + movie.id
+                                                         }]
                                 shareAction.trigger()
                             }
                         }
@@ -165,14 +173,12 @@ BasePage {
                         IconButton {
                             width: parent.width / 3
                             enabled: favoriteRequestInfo.state !== 1
-                            icon.source: "image://theme/" +
-                                         (movie.favorite ? "icon-m-favorite-selected" : "icon-m-favorite") +
-                                         "?" +
-                                         (pressed ? Theme.highlightColor : Theme.primaryColor)
+                            icon.source: "image://theme/" + (movie.favorite ? "icon-m-favorite-selected" : "icon-m-favorite") + "?"
+                                         + (pressed ? Theme.highlightColor : Theme.primaryColor)
                             onClicked: {
                                 if (favoriteRequestInfo.state === 1)
                                     return
-                                if (app.account.id === 0) {
+                                if (App.account.id === 0) {
                                     loginModal.show = true
                                 } else {
                                     root.service.toggleFavorite()
@@ -190,18 +196,24 @@ BasePage {
 
                     Button {
                         width: parent.width
-                        icon.source: "image://theme/" +
-                                     (movie.rating > 0 ? "icon-m-like" : "icon-m-outline-like") +
-                                     "?" + (pressed ? Theme.highlightColor : Theme.primaryColor)
-                        enabled: ratingRequestInfo.state !== 1 || removeRatingRequestInfo.state !== 1
-                        text: movie.rating > 0 ? (qsTr("Rated" + " " + movie.rating + ".0")) : qsTr("Rate")
-                        backgroundColor: movie.rating > 0
-                                         ? Theme.rgba(Theme.highlightColor, Theme.opacityFaint)
-                                         : Theme.rgba(Theme.primaryColor, Theme.opacityFaint)
+                        icon.source: "image://theme/"
+                                     + (movie.rating > 0 ? "icon-m-like" : "icon-m-outline-like")
+                                     + "?" + (pressed ? Theme.highlightColor : Theme.primaryColor)
+                        enabled: ratingRequestInfo.state !== 1
+                                 || removeRatingRequestInfo.state !== 1
+                        text: movie.rating > 0 ? (qsTr("Rated" + " " + movie.rating + ".0")) : qsTr(
+                                                     "Rate")
+                        backgroundColor: movie.rating
+                                         > 0 ? Theme.rgba(
+                                                   Theme.highlightColor,
+                                                   Theme.opacityFaint) : Theme.rgba(
+                                                   Theme.primaryColor,
+                                                   Theme.opacityFaint)
                         onClicked: {
-                            if (ratingRequestInfo.state === 1 || removeRatingRequestInfo.state === 1)
+                            if (ratingRequestInfo.state === 1
+                                    || removeRatingRequestInfo.state === 1)
                                 return
-                            if (app.account.id === 0) {
+                            if (App.account.id === 0) {
                                 loginModal.show = true
                             } else {
                                 ratingModal.show = true
@@ -209,7 +221,8 @@ BasePage {
                         }
 
                         BusyIndicator {
-                            visible: ratingRequestInfo.state === 1 || removeRatingRequestInfo.state === 1
+                            visible: ratingRequestInfo.state === 1
+                                     || removeRatingRequestInfo.state === 1
                             running: true
                             size: BusyIndicatorSize.Small
                             anchors.centerIn: parent
@@ -230,16 +243,19 @@ BasePage {
                         width: parent.width
                         icon.source: "image://theme/icon-m-media?" + (parent.highlighted ? Theme.highlightColor : Theme.primaryColor)
                         enabled: watchlistRequestInfo.state !== 1
-                        text: watchlistRequestInfo.state === 1
-                            ? qsTr("...")
-                            : (movie.watchlist ? qsTr("In watchlist") : qsTr("Add to watchlist"))
-                        backgroundColor: movie.watchlist
-                                         ? Theme.rgba(Theme.highlightColor, Theme.opacityFaint)
-                                         : Theme.rgba(Theme.primaryColor, Theme.opacityFaint)
+                        text: watchlistRequestInfo.state
+                              === 1 ? qsTr(
+                                          "...") : (movie.watchlist ? qsTr("In watchlist") : qsTr(
+                                                                          "Add to watchlist"))
+                        backgroundColor: movie.watchlist ? Theme.rgba(
+                                                               Theme.highlightColor,
+                                                               Theme.opacityFaint) : Theme.rgba(
+                                                               Theme.primaryColor,
+                                                               Theme.opacityFaint)
                         onClicked: {
                             if (watchlistRequestInfo.state === 1)
-                                return;
-                            if (app.account.id === 0) {
+                                return
+                            if (App.account.id === 0) {
                                 loginModal.show = true
                             } else {
                                 root.service.toggleWatchlist()
@@ -267,7 +283,8 @@ BasePage {
 
             TwoMediaBlocks {
                 firstLabel: qsTr("runtime")
-                firstValue: movie.runtimeHours + qsTr("h") + " " + movie.runtimeMinutes + qsTr("m")
+                firstValue: movie.runtimeHours + qsTr(
+                                "h") + " " + movie.runtimeMinutes + qsTr("m")
                 secondLabel: qsTr("status")
                 secondValue: movie.status
             }
@@ -322,7 +339,10 @@ BasePage {
                 wrapMode: "WordWrap"
             }
 
-            SectionHeader { text: qsTr("Cast"); visible: movie.credits.cast.count > 0 }
+            SectionHeader {
+                text: qsTr("Cast")
+                visible: movie.credits.cast.count > 0
+            }
 
             CastPreview {
                 mediaName: movie.title
@@ -334,8 +354,8 @@ BasePage {
                 text: qsTr("Full crew list")
                 onClicked: {
                     var params = {
-                        pageDescription: '"' + movie.title + '"',
-                        model: movie.credits.crew
+                        "pageDescription": '"' + movie.title + '"',
+                        "model": movie.credits.crew
                     }
                     pageStack.animatorPush("./CrewPage.qml", params)
                 }
@@ -343,7 +363,9 @@ BasePage {
 
             Item {
                 width: parent.width
-                height: Math.max(Theme.itemSizeHuge, collectionContainer.height) + 2 * Theme.paddingMedium
+                height: Math.max(
+                            Theme.itemSizeHuge,
+                            collectionContainer.height) + 2 * Theme.paddingMedium
                 visible: movie.belongsToCollection.id !== 0
 
                 BackdropBackgroundImage {
@@ -356,14 +378,18 @@ BasePage {
                     y: Theme.paddingMedium
                     x: Theme.horizontalPageMargin
                     width: parent.width - 2 * Theme.horizontalPageMargin
-                    height: Math.max(collectionInfo.height, collectionPoster.height)
+                    height: Math.max(collectionInfo.height,
+                                     collectionPoster.height)
 
                     Image {
                         id: collectionPoster
                         clip: true
                         width: Math.max(parent.width / 3, sourceSize.width)
                         fillMode: Image.PreserveAspectFit
-                        source: movie.belongsToCollection.posterPath === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.posterSize + movie.belongsToCollection.posterPath)
+                        source: movie.belongsToCollection.posterPath
+                                === "" ? "" : (App.config.model.imagesSecureBaseUrl
+                                               + App.config.model.posterSize
+                                               + movie.belongsToCollection.posterPath)
 
                         BusyIndicator {
                             visible: parent.status === Image.Loading
@@ -407,7 +433,8 @@ BasePage {
             }
 
             SectionHeader {
-                text: qsTr("Where to watch") + "\n" + qsTr("Data provided by JustWatch")
+                text: qsTr("Where to watch") + "\n" + qsTr(
+                          "Data provided by JustWatch")
                 visible: movie.watchProviders.count > 0
             }
 
@@ -434,7 +461,8 @@ BasePage {
                         Image {
                             id: providerLogo
 
-                            source: app.config.model.imagesSecureBaseUrl + app.config.model.logoSize + model.logoPath
+                            source: App.config.model.imagesSecureBaseUrl
+                                    + App.config.model.logoSize + model.logoPath
                             anchors.verticalCenter: parent.verticalCenter
                             anchors.left: parent.left
                             fillMode: Image.PreserveAspectFit
@@ -482,23 +510,33 @@ BasePage {
                 }
             }
 
-            MediaProductionCompaniesList { model: movie.productionCompanies }
-            MediaProductionCountries { model: movie.productionCountries }
-            MediaSpokenLanguagesList { model: movie.spokenLanguages }
+            MediaProductionCompaniesList {
+                model: movie.productionCompanies
+            }
+            MediaProductionCountries {
+                model: movie.productionCountries
+            }
+            MediaSpokenLanguagesList {
+                model: movie.spokenLanguages
+            }
 
             SectionHeader {
                 text: qsTr("Recommendations")
                 visible: movie.recommendations.count > 0
             }
 
-            MediaCompactList { model: movie.recommendations }
+            MediaCompactList {
+                model: movie.recommendations
+            }
 
             SectionHeader {
                 text: qsTr("Similar")
                 visible: tv.similar.count > 0
             }
 
-            MediaCompactList { model: tv.similar }
+            MediaCompactList {
+                model: tv.similar
+            }
 
             Label {
                 width: parent.width - 2 * Theme.horizontalPageMargin
@@ -531,10 +569,10 @@ BasePage {
         id: ratingModal
 
         rating: movie.rating
-        onClear: function() {
+        onClear: function () {
             root.service.removeRating()
         }
-        onRate: function(value) {
+        onRate: function (value) {
             root.service.addRating(value)
         }
     }
@@ -547,6 +585,7 @@ BasePage {
         previewWidth: poster.width
         previewHeight: poster.height
         previewX: Theme.horizontalPageMargin
-        previewY: Theme.paddingMedium + pageTitle.height + backdrop.height + (backdrop.visible ? Theme.paddingMedium : 0) - flickable.contentY
+        previewY: Theme.paddingMedium + pageTitle.height + backdrop.height
+                  + (backdrop.visible ? Theme.paddingMedium : 0) - flickable.contentY
     }
 }

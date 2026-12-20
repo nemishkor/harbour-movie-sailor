@@ -1,11 +1,12 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 import "../components"
 
 BasePage {
     id: root
 
-    property var service: app.historyService
+    property var service: App.historyService
 
     Component.onCompleted: {
         root.service.load()
@@ -18,7 +19,9 @@ BasePage {
         model: root.service.list
         currentIndex: -1 // otherwise currentItem will steal focus
         width: parent.width
-        header: PageHeader { title: qsTr("History") }
+        header: PageHeader {
+            title: qsTr("History")
+        }
         delegate: MoviesListItem {
             mediaType: model.mediaType
             visibleMediaType: true
@@ -37,30 +40,32 @@ BasePage {
             historyDateTime: model.historyDateTime
             onClicked: {
                 if (model.mediaType === 1) {
-                    pageStack.animatorPush(
-                                "./MoviePage.qml",
-                                {
-                                    movieId: model.id,
-                                    backdropPath: model.backdropPath,
-                                    genres: model.genres,
-                                    originalTitle: model.originalName,
-                                    overview: model.overview,
-                                    posterPath: model.imagePath,
-                                    title: model.name,
-                                    voteAvarage: model.voteAvarage,
-                                    voteCount: model.voteCount
-                                })
-                    return;
+                    pageStack.animatorPush("./MoviePage.qml", {
+                                               "movieId": model.id,
+                                               "backdropPath": model.backdropPath,
+                                               "genres": model.genres,
+                                               "originalTitle": model.originalName,
+                                               "overview": model.overview,
+                                               "posterPath": model.imagePath,
+                                               "title": model.name,
+                                               "voteAvarage": model.voteAvarage,
+                                               "voteCount": model.voteCount
+                                           })
+                    return
                 }
                 if (model.mediaType === 2) {
-                    pageStack.animatorPush("./TvPage.qml", { tvId: model.id })
-                    return;
+                    pageStack.animatorPush("./TvPage.qml", {
+                                               "tvId": model.id
+                                           })
+                    return
                 }
                 if (model.mediaType === 3) {
-                    pageStack.animatorPush("./PersonPage.qml", { personId: model.id })
-                    return;
+                    pageStack.animatorPush("./PersonPage.qml", {
+                                               "personId": model.id
+                                           })
+                    return
                 }
-                console.warn("Unknown media type");
+                console.warn("Unknown media type")
             }
         }
 
@@ -69,7 +74,7 @@ BasePage {
             text: qsTr("History is empty\nOpen page with some movie, TV series or person\nIt will be saved here")
         }
 
-        PullDownMenu{
+        PullDownMenu {
             visible: listView.count > 0
             MenuItem {
                 text: qsTr("Clear")

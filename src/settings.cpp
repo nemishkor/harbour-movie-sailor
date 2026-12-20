@@ -16,6 +16,7 @@ Settings::Settings(System &system, QObject *parent) :
     viewedMediaHistoryDaysLimit = settings->value("viewedMediaHistoryDaysLimit", 14).toUInt();
     mediaSearchHistoryEnabled = settings->value("mediaSearchHistoryEnabled", true).toBool();
     justWatchCustomCountryCode = settings->value("justWatchCustomCountryCode", "").toString();
+    mediaLayout = static_cast<MediaLayouts>(settings->value("mediaLayout", 0).toInt());
 }
 
 const QString &Settings::getLanguage() const
@@ -121,5 +122,19 @@ void Settings::setJustWatchCustomCountryCode(const QString &newJustWatchCustomCo
     }
     settings->setValue("justWatchCustomCountryCode", justWatchCustomCountryCode);
     emit justWatchCustomCountryCodeChanged();
+}
+
+Settings::MediaLayouts Settings::getMediaLayout() const
+{
+    return mediaLayout;
+}
+
+void Settings::setMediaLayout(MediaLayouts newMediaLayout)
+{
+    if (mediaLayout == newMediaLayout)
+        return;
+    mediaLayout = newMediaLayout;
+    settings->setValue("mediaLayout", static_cast<std::underlying_type_t<MediaLayouts>>(mediaLayout));
+    emit mediaLayoutChanged();
 }
 

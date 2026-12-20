@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import QtGraphicalEffects 1.0
+import nemishkor.MovieSailor 1.0
 
 Column {
     id: column
@@ -57,10 +58,22 @@ Column {
         label: qsTr("Media type")
         currentIndex: root.service.form.type
         menu: ContextMenu {
-            MenuItem { text: qsTr("Movies, TV shows and people"); onClicked: root.service.form.type = 0 }
-            MenuItem { text: qsTr("Movies"); onClicked: root.service.form.type = 1 }
-            MenuItem { text: qsTr("TV shows"); onClicked: root.service.form.type = 2 }
-            MenuItem { text: qsTr("People"); onClicked: root.service.form.type = 3 }
+            MenuItem {
+                text: qsTr("Movies, TV shows and people")
+                onClicked: root.service.form.type = 0
+            }
+            MenuItem {
+                text: qsTr("Movies")
+                onClicked: root.service.form.type = 1
+            }
+            MenuItem {
+                text: qsTr("TV shows")
+                onClicked: root.service.form.type = 2
+            }
+            MenuItem {
+                text: qsTr("People")
+                onClicked: root.service.form.type = 3
+            }
         }
         onCurrentIndexChanged: {
             searchField.selectAll()
@@ -79,7 +92,8 @@ Column {
         placeholderText: qsTr("Search")
         onTextChanged: root.service.form.query = searchField.text
         EnterKey.enabled: searchField.length > 0
-        EnterKey.onClicked: pageStack.animatorPush("../pages/SearchResultsPage.qml")
+        EnterKey.onClicked: pageStack.animatorPush(
+                                "../pages/SearchResultsPage.qml")
         onActiveFocusChanged: {
             if (activeFocus)
                 root.service.loadSearchHistory()
@@ -87,7 +101,8 @@ Column {
     }
 
     Label {
-        visible: app.settings.mediaSearchHistoryEnabled && searchField.activeFocus && searchHistoryRepeater.count
+        visible: App.settings.mediaSearchHistoryEnabled
+                 && searchField.activeFocus && searchHistoryRepeater.count
         text: qsTr("Search history")
         color: Theme.highlightColor
         width: parent.width - 2 * Theme.horizontalPageMargin
@@ -96,7 +111,8 @@ Column {
     }
 
     Flow {
-        visible: app.settings.mediaSearchHistoryEnabled && searchField.activeFocus
+        visible: App.settings.mediaSearchHistoryEnabled
+                 && searchField.activeFocus
         width: parent.width - 2 * Theme.horizontalPageMargin
         x: Theme.horizontalPageMargin
         spacing: Theme.paddingSmall
@@ -104,12 +120,13 @@ Column {
         Repeater {
             id: searchHistoryRepeater
 
-            model: app.historyService.searchList
+            model: App.historyService.searchList
             delegate: Rectangle {
                 height: label.height + 2 * Theme.paddingSmall
                 width: label.width + 2 * Theme.paddingMedium
                 radius: 5 * Theme.pixelRatio
-                color: Theme.rgba(Theme.secondaryColor, Theme.highlightBackgroundOpacity)
+                color: Theme.rgba(Theme.secondaryColor,
+                                  Theme.highlightBackgroundOpacity)
 
                 Label {
                     id: label
@@ -140,7 +157,9 @@ Column {
             visible: root.service.form.type === 1
             width: parent.width / 2
             inputMethodHints: Qt.ImhDigitsOnly
-            validator: RegExpValidator { regExp: /^(\d{4}|\d{0})$/ }
+            validator: RegExpValidator {
+                regExp: /^(\d{4}|\d{0})$/
+            }
             label: qsTr("Primary release year")
             placeholderText: label
             text: root.service.form.primaryReleaseYear
@@ -153,7 +172,9 @@ Column {
             visible: root.service.form.type === 1
             width: parent.width / 2
             inputMethodHints: Qt.ImhDigitsOnly
-            validator: RegExpValidator { regExp: /^(\d{4}|\d{0})$/ }
+            validator: RegExpValidator {
+                regExp: /^(\d{4}|\d{0})$/
+            }
             label: qsTr("Year")
             placeholderText: label
             text: root.service.form.year
@@ -167,18 +188,19 @@ Column {
         id: watchRegionControl
 
         function openCountriesDialog() {
-            app.initializeCountries(false)
+            App.initializeCountries(false)
             var params = {
                 "entityId": root.service.form.region,
                 "service": countriesService,
                 "model": countriesListModel,
                 "requestInfo": countriesRequestInfo,
                 "title": qsTr("Select a country")
-            };
-            var obj = pageStack.animatorPush("./ConfigurationDialog.qml", params)
+            }
+            var obj = pageStack.animatorPush("./ConfigurationDialog.qml",
+                                             params)
 
-            obj.pageCompleted.connect(function(page) {
-                page.accepted.connect(function() {
+            obj.pageCompleted.connect(function (page) {
+                page.accepted.connect(function () {
                     root.service.form.region = page.entityId
                     value = page.entityLabel
                 })
@@ -197,7 +219,9 @@ Column {
         visible: root.service.form.type === 2
         width: parent.width
         inputMethodHints: Qt.ImhDigitsOnly
-        validator: RegExpValidator { regExp: /^(\d{4}|\d{0})$/ }
+        validator: RegExpValidator {
+            regExp: /^(\d{4}|\d{0})$/
+        }
         label: qsTr("First air date year")
         placeholderText: label
         text: root.service.form.firstAirDateYear
@@ -281,4 +305,3 @@ Column {
         }
     }
 }
-

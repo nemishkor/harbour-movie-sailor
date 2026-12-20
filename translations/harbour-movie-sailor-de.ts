@@ -1261,6 +1261,10 @@ votes</source>
         <source>streaming/rental/purchase</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Media layout</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SortingDialog</name>

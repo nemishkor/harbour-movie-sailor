@@ -19,9 +19,16 @@ class Settings : public QObject
     Q_PROPERTY(quint8 viewedMediaHistoryDaysLimit READ getViewedMediaHistoryDaysLimit WRITE setViewedMediaHistoryDaysLimit NOTIFY viewedMediaHistoryDaysLimitChanged)
     Q_PROPERTY(bool mediaSearchHistoryEnabled READ getMediaSearchHistoryEnabled WRITE setMediaSearchHistoryEnabled NOTIFY mediaSearchHistoryEnabledChanged)
     Q_PROPERTY(QString justWatchCustomCountryCode READ getJustWatchCustomCountryCode WRITE setJustWatchCustomCountryCode NOTIFY justWatchCustomCountryCodeChanged)
+    Q_PROPERTY(MediaLayouts mediaLayout READ getMediaLayout WRITE setMediaLayout NOTIFY mediaLayoutChanged)
 
 public:
     Settings(System &system, QObject *parent);
+
+    enum MediaLayouts {
+        DEFAULT_MEDIA_LAYOUT = 0,
+        OVERLAPPING_MEDIA_LAYOUT,
+    };
+    Q_ENUM(MediaLayouts)
 
     const QString &getLanguage() const;
     void setLanguage(const QString &newLanguage);
@@ -47,6 +54,9 @@ public:
     const QString &getJustWatchCustomCountryCode() const;
     void setJustWatchCustomCountryCode(const QString &newJustWatchCustomCountryCode);
 
+    MediaLayouts getMediaLayout() const;
+    void setMediaLayout(MediaLayouts newMediaLayout);
+
 private:
     QSettings *settings;
     QString language;
@@ -56,6 +66,7 @@ private:
     quint8 viewedMediaHistoryDaysLimit;
     bool mediaSearchHistoryEnabled;
     QString justWatchCustomCountryCode;
+    MediaLayouts mediaLayout;
 
 signals:
     void languageChanged();
@@ -65,6 +76,7 @@ signals:
     void viewedMediaHistoryDaysLimitChanged();
     void mediaSearchHistoryEnabledChanged();
     void justWatchCustomCountryCodeChanged();
+    void mediaLayoutChanged();
 };
 
 #endif // SETTINGS_H

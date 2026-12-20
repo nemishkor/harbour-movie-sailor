@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 import "../components"
 import "../components/filters"
 
@@ -14,7 +15,9 @@ BasePage {
         visible: !genresMovieService.initialized
         anchors.fill: parent
 
-        FullPageRequestProgress { requestInfo: genresRequestInfo }
+        FullPageRequestProgress {
+            requestInfo: genresRequestInfo
+        }
     }
 
     SilicaFlickable {
@@ -28,17 +31,21 @@ BasePage {
             width: page.width
             spacing: Theme.paddingMedium
 
-            DiscoverPageHeader { title: qsTr("Movies") }
+            DiscoverPageHeader {
+                title: qsTr("Movies")
+            }
 
             ValueButton {
                 id: sortedByItem
 
                 function openSortByDialog() {
-                    var obj = pageStack.animatorPush("../components/OrderByDialog.qml",
-                                                     { key: discoverMovieService.form.sortBy })
+                    var obj = pageStack.animatorPush(
+                                "../components/OrderByDialog.qml", {
+                                    "key": discoverMovieService.form.sortBy
+                                })
 
-                    obj.pageCompleted.connect(function(page) {
-                        page.accepted.connect(function() {
+                    obj.pageCompleted.connect(function (page) {
+                        page.accepted.connect(function () {
                             value = page.label
                             discoverMovieService.form.sortBy = page.key
                         })
@@ -55,7 +62,8 @@ BasePage {
 
                 orderBy: discoverMovieService.form.order
                 onClicked: {
-                    discoverMovieService.form.order = discoverMovieService.form.order === "asc" ? "desc" : "asc"
+                    discoverMovieService.form.order = discoverMovieService.form.order
+                            === "asc" ? "desc" : "asc"
                 }
             }
 
@@ -79,14 +87,16 @@ BasePage {
                         property bool hasRegion: discoverMovieService.form.watchRegion !== ""
 
                         function openCountriesDialog() {
-                            app.initializeCountries(false)
+                            App.initializeCountries(false)
                             var params = {
-                                "entityId": discoverMovieService.form.watchRegion,
-                            };
-                            var obj = pageStack.animatorPush("../dialogs/CountriesDialog.qml", params)
+                                "entityId": discoverMovieService.form.watchRegion
+                            }
+                            var obj = pageStack.animatorPush(
+                                        "../dialogs/CountriesDialog.qml",
+                                        params)
 
-                            obj.pageCompleted.connect(function(page) {
-                                page.accepted.connect(function() {
+                            obj.pageCompleted.connect(function (page) {
+                                page.accepted.connect(function () {
                                     discoverMovieService.form.watchRegion = page.entityId
                                     value = page.entityLabel
                                 })
@@ -95,12 +105,14 @@ BasePage {
 
                         label: qsTr("Country")
                         value: qsTr("")
-                        description: qsTr("Choose a country to select providers")
+                        description: qsTr(
+                                         "Choose a country to select providers")
                         onClicked: openCountriesDialog()
                     }
 
                     Item {
-                        visible: app.config.request.state === 1 || movieProvidersRequestInfo.state === 1
+                        visible: App.config.request.state === 1
+                                 || movieProvidersRequestInfo.state === 1
                         width: parent.width
                         height: Theme.itemSizeMedium
 
@@ -113,8 +125,8 @@ BasePage {
                     }
 
                     FailedRequestInColumn {
-                        state: app.config.request.state
-                        error: app.config.request.error
+                        state: App.config.request.state
+                        error: App.config.request.error
                     }
 
                     FailedRequestInColumn {
@@ -124,7 +136,8 @@ BasePage {
 
                     Label {
                         visible: providersGrid.rowsCount > 3
-                        text: movieProvidersListModel.count + " " + qsTr("providers")
+                        text: movieProvidersListModel.count + " " + qsTr(
+                                  "providers")
                         horizontalAlignment: Text.AlignHCenter
                         color: Theme.secondaryColor
                         width: parent.width
@@ -138,11 +151,18 @@ BasePage {
                         property real size: Theme.itemSizeExtraLarge + extraHorizontalSpace
                         property real _cellHeight: size + Theme.iconSizeSmall + Theme.paddingMedium
                         property real _width: parent.width - 2 * Theme.horizontalPageMargin
-                        property real itemsPerRow: Math.floor(parent.width / size)
-                        property real rowsCount: Math.ceil(movieProvidersListModel.count / itemsPerRow)
+                        property real itemsPerRow: Math.floor(
+                                                       parent.width / size)
+                        property real rowsCount: Math.ceil(
+                                                     movieProvidersListModel.count / itemsPerRow)
 
-                        visible: watchRegionControl.hasRegion && app.config.initialized && movieProvidersService.initialized
-                        height: Math.min(3, providersGrid.rowsCount) * providersGrid._cellHeight + (providersGrid.rowsCount > 3 ? Theme.itemSizeMedium : 0)
+                        visible: watchRegionControl.hasRegion
+                                 && App.config.initialized
+                                 && movieProvidersService.initialized
+                        height: Math.min(
+                                    3,
+                                    providersGrid.rowsCount) * providersGrid._cellHeight
+                                + (providersGrid.rowsCount > 3 ? Theme.itemSizeMedium : 0)
                         width: providersGrid._width
                         x: Theme.horizontalPageMargin
 
@@ -162,7 +182,8 @@ BasePage {
 
                                 Image {
                                     id: providerLogo
-                                    source: app.config.model.imagesSecureBaseUrl + app.config.model.logoSize + model.logo
+                                    source: App.config.model.imagesSecureBaseUrl
+                                            + App.config.model.logoSize + model.logo
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     anchors.top: parent.top
                                     fillMode: Image.PreserveAspectFit
@@ -261,18 +282,20 @@ BasePage {
                         property bool hasRegion: discoverMovieService.form.region.id !== ""
 
                         function openCountriesDialog() {
-                            app.initializeCountries(true)
+                            App.initializeCountries(true)
                             var params = {
                                 "entityId": discoverMovieService.form.region.id,
                                 "service": countriesService,
                                 "model": countriesListModel,
                                 "requestInfo": countriesRequestInfo,
                                 "title": qsTr("Select a country")
-                            };
-                            var obj = pageStack.animatorPush("../components/ConfigurationDialog.qml", params)
+                            }
+                            var obj = pageStack.animatorPush(
+                                        "../components/ConfigurationDialog.qml",
+                                        params)
 
-                            obj.pageCompleted.connect(function(page) {
-                                page.accepted.connect(function() {
+                            obj.pageCompleted.connect(function (page) {
+                                page.accepted.connect(function () {
                                     discoverMovieService.form.region.id = page.entityId
                                     discoverMovieService.form.region.name = page.entityLabel
                                 })
@@ -280,7 +303,8 @@ BasePage {
                         }
 
                         label: qsTr("Country")
-                        value: discoverMovieService.form.region.id ? discoverMovieService.form.region.name : qsTr("Any")
+                        value: discoverMovieService.form.region.id ? discoverMovieService.form.region.name : qsTr(
+                                                                         "Any")
                         onClicked: openCountriesDialog()
                     }
 
@@ -309,36 +333,43 @@ BasePage {
                             width: parent.width / 2
                             visible: !primaryReleaseYearRange.checked
                             inputMethodHints: Qt.ImhDigitsOnly
-                            validator: RegExpValidator { regExp: /^(\d{4}|\d{0})$/ }
+                            validator: RegExpValidator {
+                                regExp: /^(\d{4}|\d{0})$/
+                            }
                             label: qsTr("Year")
                             placeholderText: label
                             text: discoverMovieService.form.primaryReleaseYear
                             onTextChanged: {
-                                discoverMovieService.form.primaryReleaseYear = primaryReleaseYear.text
+                                discoverMovieService.form.primaryReleaseYear
+                                        = primaryReleaseYear.text
                             }
                         }
                     }
 
                     Row {
                         width: parent.width
-                        visible: regionControl.hasRegion || primaryReleaseYearRange.checked
+                        visible: regionControl.hasRegion
+                                 || primaryReleaseYearRange.checked
 
                         ValueButton {
                             id: releaseDateMin
 
                             function openPrimaryReleaseDateMinDialog() {
-                                var obj = pageStack.animatorPush("Sailfish.Silica.DatePickerDialog")
+                                var obj = pageStack.animatorPush(
+                                            "Sailfish.Silica.DatePickerDialog")
 
-                                obj.pageCompleted.connect(function(page) {
-                                    page.accepted.connect(function() {
+                                obj.pageCompleted.connect(function (page) {
+                                    page.accepted.connect(function () {
                                         value = page.dateText
                                         var month = page.date.getMonth() + 1
                                         if (month < 10)
                                             month = "0" + month
-                                        var day = page.date.getDate();
+                                        var day = page.date.getDate()
                                         if (day < 10)
                                             day = "0" + day
-                                        discoverMovieService.form.primaryReleaseDateGte = page.date.getFullYear() + "-" + month + "-" + day
+                                        discoverMovieService.form.primaryReleaseDateGte
+                                                = page.date.getFullYear(
+                                                    ) + "-" + month + "-" + day
                                     })
                                 })
                             }
@@ -353,18 +384,21 @@ BasePage {
                             id: releaseDateMax
 
                             function openPrimaryReleaseDateMaxDialog() {
-                                var obj = pageStack.animatorPush("Sailfish.Silica.DatePickerDialog")
+                                var obj = pageStack.animatorPush(
+                                            "Sailfish.Silica.DatePickerDialog")
 
-                                obj.pageCompleted.connect(function(page) {
-                                    page.accepted.connect(function() {
+                                obj.pageCompleted.connect(function (page) {
+                                    page.accepted.connect(function () {
                                         value = page.dateText
                                         var month = page.date.getMonth() + 1
                                         if (month < 10)
                                             month = "0" + month
-                                        var day = page.date.getDate();
+                                        var day = page.date.getDate()
                                         if (day < 10)
                                             day = "0" + day
-                                        discoverMovieService.form.primaryReleaseDateLte = page.date.getFullYear() + "-" + month + "-" + day
+                                        discoverMovieService.form.primaryReleaseDateLte
+                                                = page.date.getFullYear(
+                                                    ) + "-" + month + "-" + day
                                     })
                                 })
                             }
@@ -449,7 +483,8 @@ BasePage {
                         function openPeopleDialog() {
                             discoverMovieService.personsListService.form.query = ""
                             discoverMovieService.personsListService.search()
-                            pageStack.animatorPush("../dialogs/PeopleFilterDialog.qml")
+                            pageStack.animatorPush(
+                                        "../dialogs/PeopleFilterDialog.qml")
                         }
 
                         onClicked: openPeopleDialog()
@@ -460,7 +495,8 @@ BasePage {
                         value: companiesModel.count === 0 ? qsTr("None") : companiesModel.summary
                         description: qsTr("Movies made by a certain studio")
                         onClicked: {
-                            pageStack.animatorPush("../dialogs/CompaniesDialog.qml")
+                            pageStack.animatorPush(
+                                        "../dialogs/CompaniesDialog.qml")
                         }
                     }
 
@@ -468,20 +504,23 @@ BasePage {
                         label: qsTr("Keywords")
                         value: keywordsModel.count === 0 ? qsTr("None") : keywordsModel.summary
                         onClicked: {
-                            pageStack.animatorPush("../dialogs/KeywordsDialog.qml")
+                            pageStack.animatorPush(
+                                        "../dialogs/KeywordsDialog.qml")
                         }
                     }
 
                     ValueButton {
                         function openOriginCountriesDialog() {
-                            app.initializeCountries(false)
+                            App.initializeCountries(false)
                             var params = {
                                 "entityId": discoverMovieService.form.originCountry.id,
                                 "title": qsTr("Select an origin country")
-                            };
-                            var obj = pageStack.animatorPush("../components/CountriesDialog.qml", params)
-                            obj.pageCompleted.connect(function(page) {
-                                page.accepted.connect(function() {
+                            }
+                            var obj = pageStack.animatorPush(
+                                        "../components/CountriesDialog.qml",
+                                        params)
+                            obj.pageCompleted.connect(function (page) {
+                                page.accepted.connect(function () {
                                     discoverMovieService.form.originCountry.id = page.entityId
                                     discoverMovieService.form.originCountry.name = page.entityLabel
                                 })
@@ -496,11 +535,13 @@ BasePage {
                     ValueButton {
                         function openOriginLanguageDialog() {
                             var obj = pageStack.animatorPush(
-                                        "../components/LanguageDialog.qml",
-                                        {"languageId": discoverMovieService.form.originLanguage.id})
-                            obj.pageCompleted.connect(function(page) {
-                                page.accepted.connect(function() {
-                                    discoverMovieService.form.originLanguage.name = page.languageEnglishName
+                                        "../components/LanguageDialog.qml", {
+                                            "languageId": discoverMovieService.form.originLanguage.id
+                                        })
+                            obj.pageCompleted.connect(function (page) {
+                                page.accepted.connect(function () {
+                                    discoverMovieService.form.originLanguage.name
+                                            = page.languageEnglishName
                                     discoverMovieService.form.originLanguage.id = page.languageId
                                 })
                             })

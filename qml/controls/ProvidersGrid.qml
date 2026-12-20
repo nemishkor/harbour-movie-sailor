@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 
 Item {
     id: root
@@ -11,7 +12,8 @@ Item {
     property real itemsPerRow: Math.floor(parent.width / size)
     property real rowsCount: Math.ceil(gridView.model.count / itemsPerRow)
 
-    height: Math.min(3, root.rowsCount) * gridView.cellHeight + (root.rowsCount > 3 ? Theme.itemSizeMedium : 0)
+    height: Math.min(3, root.rowsCount) * gridView.cellHeight
+            + (root.rowsCount > 3 ? Theme.itemSizeMedium : 0)
     width: parent.width - 2 * Theme.horizontalPageMargin
     x: Theme.horizontalPageMargin
 
@@ -34,7 +36,8 @@ Item {
 
             Image {
                 id: providerLogo
-                source: app.config.model.imagesSecureBaseUrl + app.config.model.logoSize + model.logo
+                source: App.config.model.imagesSecureBaseUrl
+                        + App.config.model.logoSize + model.logo
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.top: parent.top
                 fillMode: Image.PreserveAspectFit
@@ -115,7 +118,8 @@ Item {
                 states: [
                     State {
                         name: "hidden"
-                        when: gridView.showProviderButtons !== model.id && model.state === 0
+                        when: gridView.showProviderButtons !== model.id
+                              && model.state === 0
                         PropertyChanges {
                             target: overlay
                             opacity: 0.0
@@ -133,7 +137,8 @@ Item {
                     },
                     State {
                         name: "options"
-                        when: gridView.showProviderButtons === model.id && model.state === 0
+                        when: gridView.showProviderButtons === model.id
+                              && model.state === 0
                         PropertyChanges {
                             target: overlay
                             opacity: 1.0
@@ -151,7 +156,8 @@ Item {
                     },
                     State {
                         name: "include"
-                        when: gridView.showProviderButtons !== model.id && model.state === 1
+                        when: gridView.showProviderButtons !== model.id
+                              && model.state === 1
                         PropertyChanges {
                             target: overlay
                             opacity: 1.0
@@ -168,7 +174,8 @@ Item {
                     },
                     State {
                         name: "exclude"
-                        when: gridView.showProviderButtons !== model.id && model.state === 2
+                        when: gridView.showProviderButtons !== model.id
+                              && model.state === 2
                         PropertyChanges {
                             target: overlay
                             opacity: 1.0

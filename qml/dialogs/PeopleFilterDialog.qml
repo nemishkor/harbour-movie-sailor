@@ -1,17 +1,21 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 import "../components"
 
 BaseDialog {
     id: root
 
     property var focusedPersonModel
-    property bool isEmpty: peopleListModel.count === 0 && castListModel.count === 0 && crewListModel.count === 0
+    property bool isEmpty: peopleListModel.count === 0
+                           && castListModel.count === 0
+                           && crewListModel.count === 0
 
     function selectRole(role) {
         root.focusedPersonModel.role = role
         root.focusedPersonModel.checked = true
-        discoverMovieService.personsListService.select(root.focusedPersonModel.id)
+        discoverMovieService.personsListService.select(
+                    root.focusedPersonModel.id)
         root.focusedPersonModel = undefined
     }
 
@@ -33,19 +37,43 @@ BaseDialog {
                 }
             }
 
-            DialogHeader { title: qsTr("Filter by people") }
+            DialogHeader {
+                title: qsTr("Filter by people")
+            }
 
-            SectionHeader { visible: peopleListModel.count > 0; text: qsTr("Any role") }
-            PeopleFilterList { visible: peopleListModel.count > 0; listModel: peopleListModel }
+            SectionHeader {
+                visible: peopleListModel.count > 0
+                text: qsTr("Any role")
+            }
+            PeopleFilterList {
+                visible: peopleListModel.count > 0
+                listModel: peopleListModel
+            }
 
-            SectionHeader { visible: castListModel.count > 0; text: qsTr("Cast") }
-            PeopleFilterList { visible: castListModel.count > 0; listModel: castListModel }
+            SectionHeader {
+                visible: castListModel.count > 0
+                text: qsTr("Cast")
+            }
+            PeopleFilterList {
+                visible: castListModel.count > 0
+                listModel: castListModel
+            }
 
-            SectionHeader { visible: crewListModel.count > 0; text: qsTr("Crew") }
-            PeopleFilterList { visible: crewListModel.count > 0; listModel: crewListModel }
+            SectionHeader {
+                visible: crewListModel.count > 0
+                text: qsTr("Crew")
+            }
+            PeopleFilterList {
+                visible: crewListModel.count > 0
+                listModel: crewListModel
+            }
 
-            GlassSpacer { visible: !root.isEmpty }
-            Spacer { visible: !root.isEmpty }
+            GlassSpacer {
+                visible: !root.isEmpty
+            }
+            Spacer {
+                visible: !root.isEmpty
+            }
 
             SearchField {
                 id: searchField
@@ -61,7 +89,7 @@ BaseDialog {
                 Timer {
                     id: timer
                     repeat: false
-                    onTriggered: function() {
+                    onTriggered: function () {
                         discoverMovieService.personsListService.search()
                     }
                 }
@@ -121,15 +149,14 @@ BaseDialog {
             }
 
             Image {
-                visible: app.config.initialized
+                visible: App.config.initialized
                 source: {
                     if (root.focusedPersonModel === undefined)
                         return ""
                     if (root.focusedPersonModel.profilePath === "")
                         return ""
-                    return app.config.model.imagesSecureBaseUrl +
-                           app.config.model.profileSize +
-                           root.focusedPersonModel.profilePath
+                    return App.config.model.imagesSecureBaseUrl + App.config.model.profileSize
+                            + root.focusedPersonModel.profilePath
                 }
                 height: Theme.itemSizeHuge
                 width: parent.width
@@ -184,6 +211,8 @@ BaseDialog {
         visible: !discoverMovieService.personsListService.initialized
         anchors.fill: parent
 
-        FullPageRequestProgress { requestInfo: searchPersonsRequestInfo }
+        FullPageRequestProgress {
+            requestInfo: searchPersonsRequestInfo
+        }
     }
 }

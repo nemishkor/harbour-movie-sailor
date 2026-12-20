@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 
 Item {
     id: row
@@ -41,7 +42,7 @@ Item {
             value: false
         }
     }
-ListItem{}
+    ListItem {}
     ListView.onAdd: SequentialAnimation {
         PropertyAction {
             target: row
@@ -86,7 +87,7 @@ ListItem{}
             x: Theme.paddingMedium
 
             Image {
-                visible: app.config.initialized
+                visible: App.config.initialized
                 source: row.imageSource
                 height: Theme.itemSizeLarge
                 width: Theme.itemSizeLarge
@@ -130,7 +131,7 @@ ListItem{}
         height: row.separatorBlockHeight
         y: row.personBlockHeight
 
-        Rectangle{
+        Rectangle {
             color: Theme.highlightDimmerColor
             radius: 10 * Theme.pixelRatio
             anchors.centerIn: parent

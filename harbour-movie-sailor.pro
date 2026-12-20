@@ -19,6 +19,8 @@ QT += sql
 CONFIG += sailfishapp
 PKGCONFIG += qt5embedwidget
 
+QML_IMPORT_PATH += $$PWD/qml
+
 SOURCES += src/harbour-movie-sailor.cpp \
     src/api.cpp \
     src/apiworker.cpp \
@@ -190,6 +192,8 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/dialogs/PeopleFilterDialog.qml \
     qml/dialogs/SortingDialog.qml \
     qml/languages.js \
+    qml/nemishkor/MovieSailor/plugin.qmltypes \
+    qml/nemishkor/MovieSailor/qmldir \
     qml/pages/AboutPage.qml \
     qml/pages/AccountMediaListPage.qml \
     qml/pages/AccountPage.qml \

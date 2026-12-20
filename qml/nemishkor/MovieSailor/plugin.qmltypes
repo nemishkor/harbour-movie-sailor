@@ -1,0 +1,64 @@
+import QtQuick.tooling 1.2
+
+Module {
+    dependencies: ["QtQuick 2.0"]
+
+    Component {
+        name: "App"
+        prototype: "QObject"
+        exports: ["nemishkor.MovieSailor/App 1.0"]
+        isCreatable: false
+        isSingleton: true
+        Property {
+            name: "settings"
+            type: "Settings"
+            isReadonly: true
+        }
+    }
+
+    Component {
+        name: "Settings"
+        prototype: "QObject"
+        exports: ["nemishkor.MovieSailor/Settings 1.0"]
+        isCreatable: false
+        Enum {
+            name: "MediaLayouts"
+            values: {
+                "DEFAULT_MEDIA_LAYOUT": 0,
+                "OVERLAPPING_MEDIA_LAYOUT": 1
+            }
+        }
+        Property {
+            name: "language"
+            type: "QString"
+        }
+        Property {
+            name: "sessionId"
+            type: "QString"
+        }
+        Property {
+            name: "doNotShowRatingReminder"
+            type: "bool"
+        }
+        Property {
+            name: "viewedMediaHistoryEnabled"
+            type: "bool"
+        }
+        Property {
+            name: "viewedMediaHistoryDaysLimit"
+            type: "int"
+        }
+        Property {
+            name: "mediaSearchHistoryEnabled"
+            type: "bool"
+        }
+        Property {
+            name: "justWatchCustomCountryCode"
+            type: "QString"
+        }
+        Property {
+            name: "mediaLayout"
+            type: "MediaLayouts"
+        }
+    }
+}

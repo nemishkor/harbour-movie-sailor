@@ -1,8 +1,8 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import Sailfish.Share 1.0
-import "../components"
 import nemishkor.MovieSailor 1.0
+import "../components"
 
 BasePage {
     id: root
@@ -24,13 +24,14 @@ BasePage {
         posterPath: root.posterPath
         name: root.name
 
-        property string posterPreviewUrl: tv.posterPath === "" ? "" : (app.config.model.imagesSecureBaseUrl + app.config.model.posterSize + tv.posterPath)
-        property string posterFullscreenUrl: tv.posterPath === "" ? "" : (app.config.model.imagesSecureBaseUrl + "original" + tv.posterPath)
+        property string posterPreviewUrl: tv.posterPath === "" ? "" : (App.config.model.imagesSecureBaseUrl + App.config.model.posterSize + tv.posterPath)
+        property string posterFullscreenUrl: tv.posterPath === "" ? "" : (App.config.model.imagesSecureBaseUrl + "original" + tv.posterPath)
 
         Component.onCompleted: tvService.load(tv, root.tvId)
     }
 
-    backNavigation: !linksModal.show && !loginModal.show && !ratingModal.show && !fullscreenImageModal.active
+    backNavigation: !linksModal.show && !loginModal.show && !ratingModal.show
+                    && !fullscreenImageModal.active
 
     ShareAction {
         id: shareAction
@@ -38,7 +39,10 @@ BasePage {
         mimeType: "text/x-url"
     }
 
-    FullPageRequestProgress { requestInfo: tvService.request; z: 1 }
+    FullPageRequestProgress {
+        requestInfo: tvService.request
+        z: 1
+    }
 
     SilicaFlickable {
         id: flickable
@@ -56,12 +60,13 @@ BasePage {
                 id: pageTitle
 
                 title: tv.name
-                description: tv.name !== tv.originName
-                             ? tv.originName
-                             : ""
+                description: tv.name !== tv.originName ? tv.originName : ""
             }
 
-            MediaBackdropImage { id: backdrop; source: tv.backdropPath }
+            MediaBackdropImage {
+                id: backdrop
+                source: tv.backdropPath
+            }
 
             Row {
                 width: parent.width - 2 * Theme.horizontalPageMargin
@@ -79,9 +84,9 @@ BasePage {
                         id: poster
                         width: parent.width
                         fillMode: Image.PreserveAspectFit
-                        source: tv.posterPath === ""
-                                ? ""
-                                : (app.config.model.imagesSecureBaseUrl + app.config.model.posterSize + tv.posterPath)
+                        source: tv.posterPath
+                                === "" ? "" : (App.config.model.imagesSecureBaseUrl
+                                               + App.config.model.posterSize + tv.posterPath)
 
                         BusyIndicator {
                             visible: parent.status === Image.Loading
@@ -115,9 +120,9 @@ BasePage {
                             }
 
                             Label {
-                                text: tv.voteCount > 0
-                                      ? (tv.voteCount === 1 ? qsTr("vote") : qsTr("votes"))
-                                      : qsTr("no votes")
+                                text: tv.voteCount > 0 ? (tv.voteCount === 1 ? qsTr("vote") : qsTr(
+                                                                                   "votes")) : qsTr(
+                                                             "no votes")
                                 font.pixelSize: Theme.fontSizeSmall
                                 color: Theme.secondaryColor
                             }
@@ -137,25 +142,21 @@ BasePage {
 
                         IconButton {
                             width: parent.width / 3
-                            icon.source: "image://theme/icon-m-website?" + (pressed
-                                         ? Theme.highlightColor
-                                         : Theme.primaryColor)
+                            icon.source: "image://theme/icon-m-website?"
+                                         + (pressed ? Theme.highlightColor : Theme.primaryColor)
                             onClicked: linksModal.show = true
                         }
 
                         IconButton {
                             width: parent.width / 3
-                            icon.source: "image://theme/icon-m-share?" + (pressed
-                                         ? Theme.highlightColor
-                                         : Theme.primaryColor)
+                            icon.source: "image://theme/icon-m-share?"
+                                         + (pressed ? Theme.highlightColor : Theme.primaryColor)
                             onClicked: {
-                                shareAction.resources = [
-                                    {
-                                        "type": "text/x-url",
-                                        "linkTitle": tv.name,
-                                        "status": "https://www.themoviedb.org/movie/" + tv.id,
-                                    }
-                                ]
+                                shareAction.resources = [{
+                                                             "type": "text/x-url",
+                                                             "linkTitle": tv.name,
+                                                             "status": "https://www.themoviedb.org/movie/" + tv.id
+                                                         }]
                                 shareAction.trigger()
                             }
                         }
@@ -163,14 +164,12 @@ BasePage {
                         IconButton {
                             width: parent.width / 3
                             enabled: root.service.requestFavorite.state !== 1
-                            icon.source: "image://theme/" +
-                                         (tv.favorite ? "icon-m-favorite-selected" : "icon-m-favorite") +
-                                         "?" +
-                                         (pressed ? Theme.highlightColor : Theme.primaryColor)
+                            icon.source: "image://theme/" + (tv.favorite ? "icon-m-favorite-selected" : "icon-m-favorite") + "?"
+                                         + (pressed ? Theme.highlightColor : Theme.primaryColor)
                             onClicked: {
                                 if (root.service.requestFavorite.state === 1)
                                     return
-                                if (app.account.id === 0) {
+                                if (App.account.id === 0) {
                                     loginModal.show = true
                                 } else {
                                     root.service.toggleFavorite()
@@ -188,20 +187,23 @@ BasePage {
 
                     Button {
                         width: parent.width
-                        icon.source: "image://theme/" +
-                                     (tv.rating > 0 ? "icon-m-like" : "icon-m-outline-like") +
-                                     "?" + (pressed ? Theme.highlightColor : Theme.primaryColor)
-                        enabled: root.service.requestAddRating.state !== 1 || root.service.requestRemoveRating.state !== 1
-                        text: tv.rating > 0
-                              ? (qsTr("Rated" + " " + tv.rating + ".0"))
-                              : qsTr("Rate")
-                        backgroundColor: tv.rating > 0
-                                         ? Theme.rgba(Theme.highlightColor, Theme.opacityFaint)
-                                         : Theme.rgba(Theme.primaryColor, Theme.opacityFaint)
+                        icon.source: "image://theme/"
+                                     + (tv.rating > 0 ? "icon-m-like" : "icon-m-outline-like") + "?"
+                                     + (pressed ? Theme.highlightColor : Theme.primaryColor)
+                        enabled: root.service.requestAddRating.state !== 1
+                                 || root.service.requestRemoveRating.state !== 1
+                        text: tv.rating > 0 ? (qsTr("Rated" + " " + tv.rating + ".0")) : qsTr(
+                                                  "Rate")
+                        backgroundColor: tv.rating > 0 ? Theme.rgba(
+                                                             Theme.highlightColor,
+                                                             Theme.opacityFaint) : Theme.rgba(
+                                                             Theme.primaryColor,
+                                                             Theme.opacityFaint)
                         onClicked: {
-                            if (root.service.requestAddRating.state === 1 || root.service.requestRemoveRating.state === 1)
+                            if (root.service.requestAddRating.state === 1
+                                    || root.service.requestRemoveRating.state === 1)
                                 return
-                            if (app.account.id === 0) {
+                            if (App.account.id === 0) {
                                 loginModal.show = true
                             } else {
                                 ratingModal.show = true
@@ -209,7 +211,8 @@ BasePage {
                         }
 
                         BusyIndicator {
-                            visible: root.service.requestAddRating.state === 1 || root.service.requestRemoveRating.state === 1
+                            visible: root.service.requestAddRating.state === 1
+                                     || root.service.requestRemoveRating.state === 1
                             running: true
                             size: BusyIndicatorSize.Small
                             anchors.centerIn: parent
@@ -220,16 +223,19 @@ BasePage {
                         width: parent.width
                         icon.source: "image://theme/icon-m-media?" + (parent.highlighted ? Theme.highlightColor : Theme.primaryColor)
                         enabled: root.service.requestWatchlist.state !== 1
-                        text: root.service.requestWatchlist.state === 1
-                            ? qsTr("...")
-                            : (tv.watchlist ? qsTr("In watchlist") : qsTr("Add to watchlist"))
-                        backgroundColor: tv.watchlist
-                                         ? Theme.rgba(Theme.highlightColor, Theme.opacityFaint)
-                                         : Theme.rgba(Theme.primaryColor, Theme.opacityFaint)
+                        text: root.service.requestWatchlist.state
+                              === 1 ? qsTr(
+                                          "...") : (tv.watchlist ? qsTr("In watchlist") : qsTr(
+                                                                       "Add to watchlist"))
+                        backgroundColor: tv.watchlist ? Theme.rgba(
+                                                            Theme.highlightColor,
+                                                            Theme.opacityFaint) : Theme.rgba(
+                                                            Theme.primaryColor,
+                                                            Theme.opacityFaint)
                         onClicked: {
                             if (watchlistRequestInfo.state === 1)
-                                return;
-                            if (app.account.id === 0) {
+                                return
+                            if (App.account.id === 0) {
                                 loginModal.show = true
                             } else {
                                 root.service.toggleWatchlist()
@@ -257,7 +263,9 @@ BasePage {
 
             TwoMediaBlocks {
                 firstLabel: qsTr("episode runtime")
-                firstValue: tv.episodeRunTimeHours + qsTr("h") + " " + tv.episodeRunTimeMinutes + qsTr("m")
+                firstValue: tv.episodeRunTimeHours + qsTr(
+                                "h") + " " + tv.episodeRunTimeMinutes + qsTr(
+                                "m")
                 secondLabel: qsTr("status")
                 secondValue: tv.status
             }
@@ -268,9 +276,11 @@ BasePage {
             }
 
             TwoMediaBlocks {
-                firstLabel: tv.numberOfSeasons > 1 ? qsTr("seasons") : qsTr("season")
+                firstLabel: tv.numberOfSeasons > 1 ? qsTr("seasons") : qsTr(
+                                                         "season")
                 firstValue: tv.numberOfSeasons
-                secondLabel: tv.numberOfEpisodes > 1 ? qsTr("episodes") : qsTr("episode")
+                secondLabel: tv.numberOfEpisodes > 1 ? qsTr("episodes") : qsTr(
+                                                           "episode")
                 secondValue: tv.numberOfEpisodes
             }
 
@@ -344,7 +354,10 @@ BasePage {
                 wrapMode: "WordWrap"
             }
 
-            SectionHeader { text: qsTr("Cast"); visible: tv.credits.cast.count > 0 }
+            SectionHeader {
+                text: qsTr("Cast")
+                visible: tv.credits.cast.count > 0
+            }
 
             CastPreview {
                 id: castView
@@ -357,53 +370,71 @@ BasePage {
                 text: qsTr("Full crew list")
                 onClicked: {
                     var params = {
-                        pageDescription: '"' + tv.name + '"',
-                        model: tv.credits.crew
+                        "pageDescription": '"' + tv.name + '"',
+                        "model": tv.credits.crew
                     }
                     pageStack.animatorPush("./CrewPage.qml", params)
                 }
             }
 
-            CreatedByList { model: tv.createdBy }
+            CreatedByList {
+                model: tv.createdBy
+            }
 
             SectionHeader {
                 text: qsTr("Last episode")
                 visible: tv.lastEpisodeOnAir.id !== 0
             }
 
-            TvEpisode { episode: tv.lastEpisodeOnAir }
+            TvEpisode {
+                episode: tv.lastEpisodeOnAir
+            }
 
             SectionHeader {
                 text: qsTr("Next episode")
                 visible: tv.nextEpisodeOnAir.id !== 0
             }
 
-            TvEpisode { episode: tv.nextEpisodeOnAir }
+            TvEpisode {
+                episode: tv.nextEpisodeOnAir
+            }
 
             SectionHeader {
                 text: qsTr("Videos")
                 visible: tv.videos.count > 0
             }
 
-            VideosPreview { model: tv.videos }
+            VideosPreview {
+                model: tv.videos
+            }
 
-            MediaProductionCompaniesList { model: tv.productionCompanies }
-            MediaProductionCountries { model: tv.productionCountries }
-            MediaSpokenLanguagesList { model: tv.spokenLanguages }
+            MediaProductionCompaniesList {
+                model: tv.productionCompanies
+            }
+            MediaProductionCountries {
+                model: tv.productionCountries
+            }
+            MediaSpokenLanguagesList {
+                model: tv.spokenLanguages
+            }
 
             SectionHeader {
                 text: qsTr("Recommendations")
                 visible: tv.recommendations.count > 0
             }
 
-            MediaCompactList { model: tv.recommendations }
+            MediaCompactList {
+                model: tv.recommendations
+            }
 
             SectionHeader {
                 text: qsTr("Similar")
                 visible: tv.similar.count > 0
             }
 
-            MediaCompactList { model: tv.similar }
+            MediaCompactList {
+                model: tv.similar
+            }
 
             Label {
                 width: parent.width - 2 * Theme.horizontalPageMargin
@@ -433,10 +464,10 @@ BasePage {
         id: ratingModal
 
         rating: tv.rating
-        onClear: function(){
+        onClear: function () {
             root.service.removeRating()
         }
-        onRate: function(value){
+        onRate: function (value) {
             root.service.addRating(value)
         }
     }
@@ -449,6 +480,7 @@ BasePage {
         previewWidth: poster.width
         previewHeight: poster.height
         previewX: Theme.horizontalPageMargin
-        previewY: Theme.paddingMedium + pageTitle.height + backdrop.height + (backdrop.visible ? Theme.paddingMedium : 0) - flickable.contentY
+        previewY: Theme.paddingMedium + pageTitle.height + backdrop.height
+                  + (backdrop.visible ? Theme.paddingMedium : 0) - flickable.contentY
     }
 }

@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 import "../components"
 
 BasePage {
@@ -12,7 +13,7 @@ BasePage {
         Column {
             id: column
 
-            visible: app.account.id !== 0
+            visible: App.account.id !== 0
             width: parent.width
             spacing: Theme.paddingMedium
 

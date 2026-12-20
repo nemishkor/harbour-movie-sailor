@@ -107,13 +107,11 @@ void Settings::setMediaSearchHistoryEnabled(bool newMediaSearchHistoryEnabled)
 
 const QString &Settings::getJustWatchCustomCountryCode() const
 {
-    qDebug() << "Get justWatchCustomCountryCode" << justWatchCustomCountryCode;
     return justWatchCustomCountryCode;
 }
 
 void Settings::setJustWatchCustomCountryCode(const QString &newJustWatchCustomCountryCode)
 {
-    qDebug() << "Set justWatchCustomCountryCode" << justWatchCustomCountryCode;
     if (justWatchCustomCountryCode == newJustWatchCustomCountryCode)
         return;
     justWatchCustomCountryCode = newJustWatchCustomCountryCode;

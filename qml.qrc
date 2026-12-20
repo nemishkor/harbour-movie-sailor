@@ -28,5 +28,6 @@
         <file>images/icons/button-circle-round-add-m.svg</file>
         <file>images/icons/deny-m.svg</file>
         <file>images/icons/compass-m.svg</file>
+        <file>images/NetworkError460.png</file>
     </qresource>
 </RCC>

@@ -34,7 +34,23 @@ Item {
         }
     }
 
+    Item {
+        anchors.bottom: errorLabel.top
+        anchors.bottomMargin: Theme.paddingMedium
+        anchors.top: parent.top
+        width: Math.max(parent.width - 2 * Theme.horizontalPageMargin, 460)
+        x: parent.width / 2 - width / 2
+
+        Image {
+            visible: requestInfo.state === 3
+            source: "qrc:/images/NetworkError460.png"
+            fillMode: Image.PreserveAspectFit
+            anchors.fill: parent
+        }
+    }
+
     Label {
+        id: errorLabel
         visible: requestInfo.state === 3
         text: requestInfo.error === "" ? "Oops. Unknown error" : requestInfo.error
         color: Theme.secondaryColor

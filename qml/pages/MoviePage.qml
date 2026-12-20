@@ -297,11 +297,11 @@ BasePage {
 
             SectionHeader {
                 text: qsTr("Similar")
-                visible: tv.similar.count > 0
+                visible: movie.similar.count > 0
             }
 
             MediaCompactList {
-                model: tv.similar
+                model: movie.similar
             }
 
             Label {

@@ -157,6 +157,7 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/components/MediaSpokenLanguagesList.qml \
     qml/components/Modal.qml \
     qml/components/ModalButton.qml \
+    qml/components/MovieDefaultLayout.qml \
     qml/components/MoviesListItem.qml \
     qml/components/OrderBy.qml \
     qml/components/OrderByDialog.qml \

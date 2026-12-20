@@ -215,7 +215,6 @@ BasePage {
 
             ComboBox {
                 label: qsTr("Media layout")
-                visible: false
                 currentIndex: {
                     switch (App.settings.mediaLayout) {
                     case Settings.DEFAULT_MEDIA_LAYOUT:

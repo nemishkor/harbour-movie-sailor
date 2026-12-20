@@ -3,8 +3,12 @@ import Sailfish.Silica 1.0
 import nemishkor.MovieSailor 1.0
 
 Column {
+    id: movieMainSection
+
     width: parent.width
     spacing: Theme.paddingMedium
+
+    signal openFullscreenImageModal(int previewWidth, int previewHeight, int previewX, int previewY)
 
     PageHeader {
         id: pageTitle
@@ -45,7 +49,13 @@ Column {
 
                 MouseArea {
                     anchors.fill: parent
-                    onClicked: fullscreenImageModal.show()
+                    onClicked: {
+                        movieMainSection.openFullscreenImageModal(
+                                    poster.width, poster.height,
+                                    Theme.horizontalPageMargin,
+                                    Theme.paddingMedium + pageTitle.height + backdrop.height
+                                    + (backdrop.visible ? Theme.paddingMedium : 0))
+                    }
                 }
             }
 

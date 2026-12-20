@@ -66,7 +66,21 @@ BasePage {
             width: parent.width
             spacing: Theme.paddingMedium
 
-            MovieDefaultLayout {}
+            Loader {
+                id: movieMainSectionLoader
+                width: parent.width
+                source: App.settings.mediaLayout === Settings.DEFAULT_MEDIA_LAYOUT ? "../components/MovieDefaultLayout.qml" : "../components/MovieOverlappingLayout.qml"
+                onLoaded: {
+                    item.openFullscreenImageModal.connect(
+                                function (w, h, x, y) {
+                                    fullscreenImageModal.previewWidth = w
+                                    fullscreenImageModal.previewHeight = h
+                                    fullscreenImageModal.previewX = x
+                                    fullscreenImageModal.previewY = y - flickable.contentY
+                                    fullscreenImageModal.show()
+                                })
+                }
+            }
 
             Item {
                 width: parent.width
@@ -334,10 +348,9 @@ BasePage {
 
         previewUrl: movie.posterPreviewUrl
         fullscreenUrl: movie.posterFullscreenUrl
-        previewWidth: poster.width
-        previewHeight: poster.height
-        previewX: Theme.horizontalPageMargin
-        previewY: Theme.paddingMedium + pageTitle.height + backdrop.height
-                  + (backdrop.visible ? Theme.paddingMedium : 0) - flickable.contentY
+        previewWidth: 0
+        previewHeight: 0
+        previewX: 0
+        previewY: 0
     }
 }

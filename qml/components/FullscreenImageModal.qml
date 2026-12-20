@@ -8,10 +8,10 @@ Item {
     property string previewUrl
     property string fullscreenUrl
 
-    property var previewX
-    property var previewY
-    property string previewWidth
-    property string previewHeight
+    property int previewX
+    property int previewY
+    property int previewWidth
+    property int previewHeight
 
     property bool active: false
 
@@ -106,7 +106,9 @@ Item {
         color: Theme.colorScheme === Theme.DarkOnLight ? "white" : "black"
 
         Behavior on opacity {
-            NumberAnimation { duration: 600 }
+            NumberAnimation {
+                duration: 600
+            }
         }
     }
 

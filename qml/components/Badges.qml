@@ -5,7 +5,8 @@ Flow {
     id: root
 
     property alias items: repeater.model
-    property string color: Theme.rgba(Theme.secondaryHighlightColor, Theme.highlightBackgroundOpacity)
+    property string color: Theme.rgba(Theme.secondaryHighlightColor,
+                                      Theme.highlightBackgroundOpacity)
     property string textColor: Theme.highlightColor
 
     width: parent.width
@@ -15,6 +16,8 @@ Flow {
         id: repeater
 
         model: root.items
-        delegate: Badge { text: modelData }
+        delegate: Badge {
+            text: modelData
+        }
     }
 }

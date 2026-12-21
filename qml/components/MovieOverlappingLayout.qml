@@ -102,6 +102,8 @@ Column {
             width: backdrop.width / 4
             spacing: Theme.paddingSmall
             z: 3
+            voteCount: movie.voteCount
+            voteAvarage: movie.voteAvarage
         }
 
         Item {
@@ -123,6 +125,8 @@ Column {
                 width: Theme.iconSizeMedium
                 x: parent.width / 4 * 3 - width / 2
                 anchors.bottom: parent.bottom
+                entityTitle: movie.title
+                url: "https://www.themoviedb.org/movie/" + movie.id
             }
         }
 
@@ -229,17 +233,24 @@ Column {
             y: (favoriteButton.height - height) / 2
             width: (parent.width + Theme.horizontalPageMargin * 2) / 2
                    - Theme.horizontalPageMargin - parent.spacing - Theme.iconSizeMedium
+            rating: movie.rating
+            setRequestState: ratingRequestInfo.state
+            removeRequestState: removeRatingRequestInfo.state
         }
 
         MovieFavoriteButton {
             id: favoriteButton
             width: Theme.iconSizeMedium
+            requestState: favoriteRequestInfo.state
+            isFavorite: movie.favorite
         }
 
         MovieWatchlistButton {
             y: (favoriteButton.height - height) / 2
             width: (parent.width + Theme.horizontalPageMargin * 2) / 2
                    - Theme.horizontalPageMargin - Theme.paddingMedium
+            requestState: watchlistRequestInfo.state
+            isInWatchlist: movie.watchlist
         }
     }
 

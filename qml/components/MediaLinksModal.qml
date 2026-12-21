@@ -29,8 +29,15 @@ Modal {
             delay: 100
             visible: root.visible
             text: "TMDB"
-            onClicked: Qt.openUrlExternally(
-                           "https://www.themoviedb.org/movie/" + root.tmdbId)
+            onClicked: {
+                if (type === "tv") {
+                    Qt.openUrlExternally(
+                                "https://www.themoviedb.org/tv/" + root.tmdbId)
+                } else {
+                    Qt.openUrlExternally(
+                                "https://www.themoviedb.org/movie/" + root.tmdbId)
+                }
+            }
         }
 
         ModalButton {

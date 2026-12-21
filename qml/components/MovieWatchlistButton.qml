@@ -3,19 +3,21 @@ import Sailfish.Silica 1.0
 import nemishkor.MovieSailor 1.0
 
 Button {
+    property int requestState: 1
+    property bool isInWatchlist: false
+
     icon.source: "image://theme/icon-m-media?"
                  + (parent.highlighted ? Theme.highlightColor : Theme.primaryColor)
-    enabled: watchlistRequestInfo.state !== 1
-    text: watchlistRequestInfo.state
-          === 1 ? qsTr("...") : (movie.watchlist ? qsTr("In watchlist") : qsTr(
-                                                       "Add to watchlist"))
-    backgroundColor: movie.watchlist ? Theme.rgba(
-                                           Theme.highlightColor,
-                                           Theme.opacityFaint) : Theme.rgba(
-                                           Theme.primaryColor,
-                                           Theme.opacityFaint)
+    enabled: requestState !== 1
+    text: requestState === 1 ? qsTr(
+                                   "...") : (isInWatchlist ? qsTr("In watchlist") : qsTr(
+                                                                 "Add to watchlist"))
+    backgroundColor: isInWatchlist ? Theme.rgba(
+                                         Theme.highlightColor,
+                                         Theme.opacityFaint) : Theme.rgba(
+                                         Theme.primaryColor, Theme.opacityFaint)
     onClicked: {
-        if (watchlistRequestInfo.state === 1)
+        if (requestState === 1)
             return
         if (App.account.id === 0) {
             loginModal.show = true
@@ -25,7 +27,7 @@ Button {
     }
 
     BusyIndicator {
-        visible: watchlistRequestInfo.state === 1
+        visible: requestState === 1
         running: true
         size: BusyIndicatorSize.Small
         anchors.centerIn: parent

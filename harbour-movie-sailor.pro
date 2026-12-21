@@ -179,7 +179,10 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/components/Spacer.qml \
     qml/components/Tag.qml \
     qml/components/TexturedBackground.qml \
+    qml/components/TvDefaultLayout.qml \
     qml/components/TvEpisode.qml \
+    qml/components/TvOverlappingLayout.qml \
+    qml/components/TvPageHeader.qml \
     qml/components/TwoMediaBlocks.qml \
     qml/components/VideosPreview.qml \
     qml/components/VoteSlider.qml \

@@ -3,12 +3,14 @@ import Sailfish.Silica 1.0
 import nemishkor.MovieSailor 1.0
 
 IconButton {
-    enabled: favoriteRequestInfo.state !== 1
-    icon.source: "image://theme/"
-                 + (movie.favorite ? "icon-m-favorite-selected" : "icon-m-favorite")
+    property int requestState: 1
+    property bool isFavorite: false
+
+    enabled: requestState !== 1
+    icon.source: "image://theme/" + (isFavorite ? "icon-m-favorite-selected" : "icon-m-favorite")
                  + "?" + (pressed ? Theme.highlightColor : Theme.primaryColor)
     onClicked: {
-        if (favoriteRequestInfo.state === 1)
+        if (requestState === 1)
             return
         if (App.account.id === 0) {
             loginModal.show = true
@@ -18,7 +20,7 @@ IconButton {
     }
 
     BusyIndicator {
-        visible: favoriteRequestInfo.state === 1
+        visible: requestState === 1
         running: true
         size: BusyIndicatorSize.Small
         anchors.centerIn: parent

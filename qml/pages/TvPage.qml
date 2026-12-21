@@ -56,284 +56,20 @@ BasePage {
             width: parent.width
             spacing: Theme.paddingMedium
 
-            PageHeader {
-                id: pageTitle
-
-                title: tv.name
-                description: tv.name !== tv.originName ? tv.originName : ""
-            }
-
-            MediaBackdropImage {
-                id: backdrop
-                source: tv.backdropPath
-            }
-
-            Row {
-                width: parent.width - 2 * Theme.horizontalPageMargin
-                x: Theme.horizontalPageMargin
-                height: Math.max(leftSide.height, rightSide.height)
-                spacing: Theme.paddingMedium
-
-                Column {
-                    id: leftSide
-
-                    width: Math.max(parent.width / 3, poster.sourceSize.width)
-                    spacing: Theme.paddingMedium
-
-                    Image {
-                        id: poster
-                        width: parent.width
-                        fillMode: Image.PreserveAspectFit
-                        source: tv.posterPath
-                                === "" ? "" : (App.config.model.imagesSecureBaseUrl
-                                               + App.config.model.posterSize + tv.posterPath)
-
-                        BusyIndicator {
-                            visible: parent.status === Image.Loading
-                            running: true
-                            size: BusyIndicatorSize.Small
-                            anchors.centerIn: parent
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-                            onClicked: fullscreenImageModal.show()
-                        }
-                    }
-
-                    Row {
-                        width: parent.width
-                        spacing: Theme.paddingMedium
-
-                        RatingCircle {
-                            id: voteAvarageCircle
-
-                            voteCount: tv.voteCount
-                            voteAvarage: tv.voteAvarage
-                        }
-
-                        Column {
-                            anchors.verticalCenter: parent.verticalCenter
-
-                            Label {
-                                text: tv.voteCount > 0 ? tv.voteCount : ""
-                            }
-
-                            Label {
-                                text: tv.voteCount > 0 ? (tv.voteCount === 1 ? qsTr("vote") : qsTr(
-                                                                                   "votes")) : qsTr(
-                                                             "no votes")
-                                font.pixelSize: Theme.fontSizeSmall
-                                color: Theme.secondaryColor
-                            }
-                        }
-                    }
+            Loader {
+                id: tvMainSectionLoader
+                width: parent.width
+                source: App.settings.mediaLayout === Settings.DEFAULT_MEDIA_LAYOUT ? "../components/TvDefaultLayout.qml" : "../components/TvOverlappingLayout.qml"
+                onLoaded: {
+                    item.openFullscreenImageModal.connect(
+                                function (w, h, x, y) {
+                                    fullscreenImageModal.previewWidth = w
+                                    fullscreenImageModal.previewHeight = h
+                                    fullscreenImageModal.previewX = x
+                                    fullscreenImageModal.previewY = y - flickable.contentY
+                                    fullscreenImageModal.show()
+                                })
                 }
-
-                Column {
-                    id: rightSide
-
-                    width: parent.width - leftSide.width - Theme.paddingMedium
-                    spacing: Theme.paddingMedium
-
-                    Row {
-                        spacing: Theme.paddingMedium
-                        width: parent.width
-
-                        IconButton {
-                            width: parent.width / 3
-                            icon.source: "image://theme/icon-m-website?"
-                                         + (pressed ? Theme.highlightColor : Theme.primaryColor)
-                            onClicked: linksModal.show = true
-                        }
-
-                        IconButton {
-                            width: parent.width / 3
-                            icon.source: "image://theme/icon-m-share?"
-                                         + (pressed ? Theme.highlightColor : Theme.primaryColor)
-                            onClicked: {
-                                shareAction.resources = [{
-                                                             "type": "text/x-url",
-                                                             "linkTitle": tv.name,
-                                                             "status": "https://www.themoviedb.org/movie/" + tv.id
-                                                         }]
-                                shareAction.trigger()
-                            }
-                        }
-
-                        IconButton {
-                            width: parent.width / 3
-                            enabled: root.service.requestFavorite.state !== 1
-                            icon.source: "image://theme/" + (tv.favorite ? "icon-m-favorite-selected" : "icon-m-favorite") + "?"
-                                         + (pressed ? Theme.highlightColor : Theme.primaryColor)
-                            onClicked: {
-                                if (root.service.requestFavorite.state === 1)
-                                    return
-                                if (App.account.id === 0) {
-                                    loginModal.show = true
-                                } else {
-                                    root.service.toggleFavorite()
-                                }
-                            }
-
-                            BusyIndicator {
-                                visible: root.service.requestFavorite.state === 1
-                                running: true
-                                size: BusyIndicatorSize.Small
-                                anchors.centerIn: parent
-                            }
-                        }
-                    }
-
-                    Button {
-                        width: parent.width
-                        icon.source: "image://theme/"
-                                     + (tv.rating > 0 ? "icon-m-like" : "icon-m-outline-like") + "?"
-                                     + (pressed ? Theme.highlightColor : Theme.primaryColor)
-                        enabled: root.service.requestAddRating.state !== 1
-                                 || root.service.requestRemoveRating.state !== 1
-                        text: tv.rating > 0 ? (qsTr("Rated" + " " + tv.rating + ".0")) : qsTr(
-                                                  "Rate")
-                        backgroundColor: tv.rating > 0 ? Theme.rgba(
-                                                             Theme.highlightColor,
-                                                             Theme.opacityFaint) : Theme.rgba(
-                                                             Theme.primaryColor,
-                                                             Theme.opacityFaint)
-                        onClicked: {
-                            if (root.service.requestAddRating.state === 1
-                                    || root.service.requestRemoveRating.state === 1)
-                                return
-                            if (App.account.id === 0) {
-                                loginModal.show = true
-                            } else {
-                                ratingModal.show = true
-                            }
-                        }
-
-                        BusyIndicator {
-                            visible: root.service.requestAddRating.state === 1
-                                     || root.service.requestRemoveRating.state === 1
-                            running: true
-                            size: BusyIndicatorSize.Small
-                            anchors.centerIn: parent
-                        }
-                    }
-
-                    Button {
-                        width: parent.width
-                        icon.source: "image://theme/icon-m-media?" + (parent.highlighted ? Theme.highlightColor : Theme.primaryColor)
-                        enabled: root.service.requestWatchlist.state !== 1
-                        text: root.service.requestWatchlist.state
-                              === 1 ? qsTr(
-                                          "...") : (tv.watchlist ? qsTr("In watchlist") : qsTr(
-                                                                       "Add to watchlist"))
-                        backgroundColor: tv.watchlist ? Theme.rgba(
-                                                            Theme.highlightColor,
-                                                            Theme.opacityFaint) : Theme.rgba(
-                                                            Theme.primaryColor,
-                                                            Theme.opacityFaint)
-                        onClicked: {
-                            if (watchlistRequestInfo.state === 1)
-                                return
-                            if (App.account.id === 0) {
-                                loginModal.show = true
-                            } else {
-                                root.service.toggleWatchlist()
-                            }
-                        }
-
-                        BusyIndicator {
-                            visible: root.service.requestWatchlist.state === 1
-                            running: true
-                            size: BusyIndicatorSize.Small
-                            anchors.centerIn: parent
-                        }
-                    }
-
-                    Badges {
-                        items: tv.genres
-                    }
-                }
-            }
-
-            Item {
-                width: parent.width
-                height: Theme.paddingMedium
-            }
-
-            TwoMediaBlocks {
-                firstLabel: qsTr("episode runtime")
-                firstValue: tv.episodeRunTimeHours + qsTr(
-                                "h") + " " + tv.episodeRunTimeMinutes + qsTr(
-                                "m")
-                secondLabel: qsTr("status")
-                secondValue: tv.status
-            }
-
-            Item {
-                width: parent.width
-                height: Theme.paddingMedium
-            }
-
-            TwoMediaBlocks {
-                firstLabel: tv.numberOfSeasons > 1 ? qsTr("seasons") : qsTr(
-                                                         "season")
-                firstValue: tv.numberOfSeasons
-                secondLabel: tv.numberOfEpisodes > 1 ? qsTr("episodes") : qsTr(
-                                                           "episode")
-                secondValue: tv.numberOfEpisodes
-            }
-
-            Item {
-                width: parent.width
-                height: Theme.paddingMedium
-            }
-
-            TwoMediaBlocks {
-                firstLabel: qsTr("first air date")
-                firstValue: tv.firstAirDate
-                secondLabel: qsTr("last air date")
-                secondValue: tv.lastAirDate
-            }
-
-            Item {
-                width: parent.width
-                height: Theme.paddingMedium
-            }
-
-            KeyValue {
-                width: parent.width - 2 * Theme.horizontalPageMargin
-                x: Theme.horizontalPageMargin
-                key: qsTr("Type")
-                value: tv.type
-            }
-
-            KeyValue {
-                width: parent.width - 2 * Theme.horizontalPageMargin
-                x: Theme.horizontalPageMargin
-                key: qsTr("Adult")
-                value: tv.adult ? qsTr("Yes") : qsTr("no")
-            }
-
-            KeyValue {
-                width: parent.width - 2 * Theme.horizontalPageMargin
-                x: Theme.horizontalPageMargin
-                key: qsTr("In production")
-                value: tv.inProduction ? qsTr("Yes") : qsTr("no")
-            }
-
-            KeyValue {
-                width: parent.width - 2 * Theme.horizontalPageMargin
-                x: Theme.horizontalPageMargin
-                key: qsTr("Origin language")
-                value: tv.originLanguage
-            }
-
-            KeyValue {
-                width: parent.width - 2 * Theme.horizontalPageMargin
-                x: Theme.horizontalPageMargin
-                key: qsTr("Popularity")
-                value: tv.popularity
             }
 
             Label {
@@ -451,6 +187,7 @@ BasePage {
     MediaLinksModal {
         id: linksModal
 
+        type: "tv"
         tmdbId: tv.id
         imdbId: ""
         homepage: tv.homepage
@@ -477,10 +214,9 @@ BasePage {
 
         previewUrl: tv.posterPreviewUrl
         fullscreenUrl: tv.posterFullscreenUrl
-        previewWidth: poster.width
-        previewHeight: poster.height
-        previewX: Theme.horizontalPageMargin
-        previewY: Theme.paddingMedium + pageTitle.height + backdrop.height
-                  + (backdrop.visible ? Theme.paddingMedium : 0) - flickable.contentY
+        previewWidth: 0
+        previewHeight: 0
+        previewX: 0
+        previewY: 0
     }
 }

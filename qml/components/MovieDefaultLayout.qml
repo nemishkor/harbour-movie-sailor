@@ -47,7 +47,10 @@ Column {
                 }
             }
 
-            MovieRating {}
+            MovieRating {
+                voteCount: movie.voteCount
+                voteAvarage: movie.voteAvarage
+            }
         }
 
         Column {
@@ -66,15 +69,22 @@ Column {
 
                 MovieShareButton {
                     width: parent.width / 3
+                    entityTitle: movie.title
+                    url: "https://www.themoviedb.org/movie/" + movie.id
                 }
 
                 MovieFavoriteButton {
                     width: parent.width / 3
+                    requestState: favoriteRequestInfo.state
+                    isFavorite: movie.favorite
                 }
             }
 
             MovieRateButton {
                 width: parent.width
+                rating: movie.rating
+                setRequestState: ratingRequestInfo.state
+                removeRequestState: removeRatingRequestInfo.state
             }
 
             Label {
@@ -89,6 +99,8 @@ Column {
 
             MovieWatchlistButton {
                 width: parent.width
+                requestState: watchlistRequestInfo.state
+                isInWatchlist: movie.watchlist
             }
 
             Badges {

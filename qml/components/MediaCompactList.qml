@@ -62,7 +62,8 @@ ListView {
             Image {
                 visible: model.imagePath !== ""
                 anchors.fill: parent
-                source: App.config.model.imagesSecureBaseUrl + "w92" + model.imagePath
+                source: model.imagePath === "" ? "" : (App.config.model.imagesSecureBaseUrl
+                                                       + "w92" + model.imagePath)
                 fillMode: Image.PreserveAspectCrop
             }
 

@@ -113,30 +113,16 @@ Column {
             height: Theme.iconSizeMedium
             z: 2
 
-            IconButton {
+            MovieLinksButton {
                 width: Theme.iconSizeMedium
                 x: parent.width / 4 - width / 2
                 anchors.bottom: parent.bottom
-                icon.source: "image://theme/icon-m-website?"
-                             + (pressed ? Theme.highlightColor : Theme.primaryColor)
-                onClicked: linksModal.show = true
             }
 
-            IconButton {
+            MovieShareButton {
                 width: Theme.iconSizeMedium
                 x: parent.width / 4 * 3 - width / 2
                 anchors.bottom: parent.bottom
-                icon.source: "image://theme/icon-m-share?"
-                             + (pressed ? Theme.highlightColor : Theme.primaryColor)
-                onClicked: {
-                    shareAction.resources = [{
-                                                 "type": "text/x-url",
-                                                 "linkTitle": movie.title,
-                                                 "status": "https://www.themoviedb.org/movie/"
-                                                           + movie.id
-                                             }]
-                    shareAction.trigger()
-                }
             }
         }
 

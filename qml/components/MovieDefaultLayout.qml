@@ -60,26 +60,12 @@ Column {
                 spacing: Theme.paddingMedium
                 width: parent.width
 
-                IconButton {
+                MovieLinksButton {
                     width: parent.width / 3
-                    icon.source: "image://theme/icon-m-website?"
-                                 + (pressed ? Theme.highlightColor : Theme.primaryColor)
-                    onClicked: linksModal.show = true
                 }
 
-                IconButton {
+                MovieShareButton {
                     width: parent.width / 3
-                    icon.source: "image://theme/icon-m-share?"
-                                 + (pressed ? Theme.highlightColor : Theme.primaryColor)
-                    onClicked: {
-                        shareAction.resources = [{
-                                                     "type": "text/x-url",
-                                                     "linkTitle": movie.title,
-                                                     "status": "https://www.themoviedb.org/movie/"
-                                                               + movie.id
-                                                 }]
-                        shareAction.trigger()
-                    }
                 }
 
                 IconButton {

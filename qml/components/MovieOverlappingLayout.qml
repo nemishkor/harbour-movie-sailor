@@ -73,7 +73,7 @@ Column {
             z: 2
         }
 
-        Image {
+        MoviePoster {
             id: poster
 
             property int overlapSize: Theme.itemSizeMedium
@@ -83,15 +83,6 @@ Column {
             z: 2
             width: parent.width / 2 - x
             height: width * 3 / 2
-            fillMode: Image.PreserveAspectFit
-            source: movie.posterPreviewUrl
-
-            BusyIndicator {
-                visible: parent.status === Image.Loading
-                running: true
-                size: BusyIndicatorSize.Small
-                anchors.centerIn: parent
-            }
 
             MouseArea {
                 anchors.fill: parent

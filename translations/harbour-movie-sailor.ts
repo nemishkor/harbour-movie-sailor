@@ -698,13 +698,86 @@ It will be saved here</source>
     </message>
 </context>
 <context>
-    <name>MoviePage</name>
+    <name>MovieDefaultLayout</name>
     <message>
         <source>vote</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>votes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>no
+votes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In watchlist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add to watchlist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>runtime</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>h</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>budget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>revenue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>release</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>language</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MovieOverlappingLayout</name>
+    <message>
+        <source>vote</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>no
+votes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -732,6 +805,37 @@ It will be saved here</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Budget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Revenue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rate request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove rating request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Favorite request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Watchlist request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MoviePage</name>
+    <message>
         <source>Part of the</source>
         <translation type="unfinished"></translation>
     </message>
@@ -744,44 +848,11 @@ It will be saved here</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>runtime</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>budget</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>revenue</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>release</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>language</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>no
-votes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Cast</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Full crew list</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Error: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>

@@ -700,39 +700,145 @@ Verrà salvata qui</translation>
     </message>
 </context>
 <context>
-    <name>MoviePage</name>
+    <name>MovieDefaultLayout</name>
     <message>
         <source>vote</source>
-        <translation>voto</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>votes</source>
-        <translation>voti</translation>
+        <translation type="unfinished">voti</translation>
+    </message>
+    <message>
+        <source>no
+votes</source>
+        <translation type="unfinished">no
+voti</translation>
     </message>
     <message>
         <source>Rate</source>
-        <translation>Giudizio</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Error: </source>
+        <translation type="unfinished">Errore: </translation>
     </message>
     <message>
         <source>...</source>
-        <translation>...</translation>
+        <translation type="unfinished">...</translation>
     </message>
     <message>
         <source>In watchlist</source>
-        <translation>Nella lista da guardare</translation>
+        <translation type="unfinished">Nella lista da guardare</translation>
     </message>
     <message>
         <source>Add to watchlist</source>
-        <translation>Aggiungi alla lista da guardare</translation>
+        <translation type="unfinished">Aggiungi alla lista da guardare</translation>
+    </message>
+    <message>
+        <source>runtime</source>
+        <translation type="unfinished">Durata</translation>
     </message>
     <message>
         <source>h</source>
-        <translation>h</translation>
+        <translation type="unfinished">h</translation>
     </message>
     <message>
         <source>m</source>
-        <translation>m</translation>
+        <translation type="unfinished">m</translation>
     </message>
+    <message>
+        <source>status</source>
+        <translation type="unfinished">stato</translation>
+    </message>
+    <message>
+        <source>budget</source>
+        <translation type="unfinished">Budget</translation>
+    </message>
+    <message>
+        <source>revenue</source>
+        <translation type="unfinished">Incasso</translation>
+    </message>
+    <message>
+        <source>release</source>
+        <translation type="unfinished">Rilascio</translation>
+    </message>
+    <message>
+        <source>language</source>
+        <translation type="unfinished">Lingua</translation>
+    </message>
+</context>
+<context>
+    <name>MovieOverlappingLayout</name>
+    <message>
+        <source>vote</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation type="unfinished">voti</translation>
+    </message>
+    <message>
+        <source>no
+votes</source>
+        <translation type="unfinished">no
+voti</translation>
+    </message>
+    <message>
+        <source>Rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>...</source>
+        <translation type="unfinished">...</translation>
+    </message>
+    <message>
+        <source>In watchlist</source>
+        <translation type="unfinished">Nella lista da guardare</translation>
+    </message>
+    <message>
+        <source>Add to watchlist</source>
+        <translation type="unfinished">Aggiungi alla lista da guardare</translation>
+    </message>
+    <message>
+        <source>h</source>
+        <translation type="unfinished">h</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation type="unfinished">m</translation>
+    </message>
+    <message>
+        <source>Budget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Revenue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation type="unfinished">Lingua</translation>
+    </message>
+    <message>
+        <source>Rate request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove rating request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Favorite request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Watchlist request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MoviePage</name>
     <message>
         <source>Part of the</source>
         <translation>Parte di</translation>
@@ -746,46 +852,12 @@ Verrà salvata qui</translation>
         <translation>id</translation>
     </message>
     <message>
-        <source>runtime</source>
-        <translation>Durata</translation>
-    </message>
-    <message>
-        <source>status</source>
-        <translation>Stato</translation>
-    </message>
-    <message>
-        <source>budget</source>
-        <translation>Budget</translation>
-    </message>
-    <message>
-        <source>revenue</source>
-        <translation>Incasso</translation>
-    </message>
-    <message>
-        <source>release</source>
-        <translation>Rilascio</translation>
-    </message>
-    <message>
-        <source>language</source>
-        <translation>Lingua</translation>
-    </message>
-    <message>
-        <source>no
-votes</source>
-        <translation>no
-voti</translation>
-    </message>
-    <message>
         <source>Cast</source>
         <translation>Cast</translation>
     </message>
     <message>
         <source>Full crew list</source>
         <translation>Lista completa staff</translation>
-    </message>
-    <message>
-        <source>Error: </source>
-        <translation>Errore: </translation>
     </message>
     <message>
         <source>Videos</source>

@@ -31,18 +31,9 @@ Column {
             width: Math.max(parent.width / 3, poster.sourceSize.width)
             spacing: Theme.paddingMedium
 
-            Image {
+            MoviePoster {
                 id: poster
                 width: parent.width
-                fillMode: Image.PreserveAspectFit
-                source: movie.posterPreviewUrl
-
-                BusyIndicator {
-                    visible: parent.status === Image.Loading
-                    running: true
-                    size: BusyIndicatorSize.Small
-                    anchors.centerIn: parent
-                }
 
                 MouseArea {
                     anchors.fill: parent

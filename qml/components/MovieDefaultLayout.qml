@@ -68,63 +68,13 @@ Column {
                     width: parent.width / 3
                 }
 
-                IconButton {
+                MovieFavoriteButton {
                     width: parent.width / 3
-                    enabled: favoriteRequestInfo.state !== 1
-                    icon.source: "image://theme/"
-                                 + (movie.favorite ? "icon-m-favorite-selected" : "icon-m-favorite")
-                                 + "?" + (pressed ? Theme.highlightColor : Theme.primaryColor)
-                    onClicked: {
-                        if (favoriteRequestInfo.state === 1)
-                            return
-                        if (App.account.id === 0) {
-                            loginModal.show = true
-                        } else {
-                            root.service.toggleFavorite()
-                        }
-                    }
-
-                    BusyIndicator {
-                        visible: favoriteRequestInfo.state === 1
-                        running: true
-                        size: BusyIndicatorSize.Small
-                        anchors.centerIn: parent
-                    }
                 }
             }
 
-            Button {
+            MovieRateButton {
                 width: parent.width
-                icon.source: "image://theme/"
-                             + (movie.rating > 0 ? "icon-m-like" : "icon-m-outline-like") + "?"
-                             + (pressed ? Theme.highlightColor : Theme.primaryColor)
-                enabled: ratingRequestInfo.state !== 1
-                         || removeRatingRequestInfo.state !== 1
-                text: movie.rating > 0 ? (qsTr("Rated" + " " + movie.rating + ".0")) : qsTr(
-                                             "Rate")
-                backgroundColor: movie.rating > 0 ? Theme.rgba(
-                                                        Theme.highlightColor,
-                                                        Theme.opacityFaint) : Theme.rgba(
-                                                        Theme.primaryColor,
-                                                        Theme.opacityFaint)
-                onClicked: {
-                    if (ratingRequestInfo.state === 1
-                            || removeRatingRequestInfo.state === 1)
-                        return
-                    if (App.account.id === 0) {
-                        loginModal.show = true
-                    } else {
-                        ratingModal.show = true
-                    }
-                }
-
-                BusyIndicator {
-                    visible: ratingRequestInfo.state === 1
-                             || removeRatingRequestInfo.state === 1
-                    running: true
-                    size: BusyIndicatorSize.Small
-                    anchors.centerIn: parent
-                }
             }
 
             Label {
@@ -137,36 +87,8 @@ Column {
                 text: qsTr("Error: ") + removeRatingRequestInfo.error
             }
 
-            Button {
+            MovieWatchlistButton {
                 width: parent.width
-                icon.source: "image://theme/icon-m-media?"
-                             + (parent.highlighted ? Theme.highlightColor : Theme.primaryColor)
-                enabled: watchlistRequestInfo.state !== 1
-                text: watchlistRequestInfo.state
-                      === 1 ? qsTr(
-                                  "...") : (movie.watchlist ? qsTr("In watchlist") : qsTr(
-                                                                  "Add to watchlist"))
-                backgroundColor: movie.watchlist ? Theme.rgba(
-                                                       Theme.highlightColor,
-                                                       Theme.opacityFaint) : Theme.rgba(
-                                                       Theme.primaryColor,
-                                                       Theme.opacityFaint)
-                onClicked: {
-                    if (watchlistRequestInfo.state === 1)
-                        return
-                    if (App.account.id === 0) {
-                        loginModal.show = true
-                    } else {
-                        root.service.toggleWatchlist()
-                    }
-                }
-
-                BusyIndicator {
-                    visible: watchlistRequestInfo.state === 1
-                    running: true
-                    size: BusyIndicatorSize.Small
-                    anchors.centerIn: parent
-                }
             }
 
             Badges {

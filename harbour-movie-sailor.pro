@@ -158,12 +158,15 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/components/Modal.qml \
     qml/components/ModalButton.qml \
     qml/components/MovieDefaultLayout.qml \
+    qml/components/MovieFavoriteButton.qml \
     qml/components/MovieLinksButton.qml \
     qml/components/MovieOverlappingLayout.qml \
     qml/components/MoviePoster.qml \
+    qml/components/MovieRateButton.qml \
     qml/components/MovieRating.qml \
     qml/components/MovieShareButton.qml \
     qml/components/MovieTitle.qml \
+    qml/components/MovieWatchlistButton.qml \
     qml/components/MoviesListItem.qml \
     qml/components/OrderBy.qml \
     qml/components/OrderByDialog.qml \

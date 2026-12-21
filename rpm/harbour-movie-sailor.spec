@@ -1,7 +1,7 @@
 Name:       harbour-movie-sailor
 
 Summary:    Movie Sailor
-Version:    0.10
+Version:    0.11
 Release:    1
 License:    MIT
 URL:        https://openrepos.net/content/nemishkor/movie-sailor

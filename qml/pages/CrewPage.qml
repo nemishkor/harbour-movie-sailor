@@ -77,7 +77,7 @@ BasePage {
                     Label {
                         visible: text !== ""
                         width: parent.width
-                        color: Theme.highlightDimmerColor
+                        color: Theme.secondaryHighlightColor
                         wrapMode: "WordWrap"
                         text: model.originalName !== model.name ? model.originalName : ""
                     }

@@ -159,6 +159,7 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/components/ModalButton.qml \
     qml/components/MovieDefaultLayout.qml \
     qml/components/MovieOverlappingLayout.qml \
+    qml/components/MovieTitle.qml \
     qml/components/MoviesListItem.qml \
     qml/components/OrderBy.qml \
     qml/components/OrderByDialog.qml \

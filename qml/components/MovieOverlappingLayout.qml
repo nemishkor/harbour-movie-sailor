@@ -68,14 +68,8 @@ Column {
             }
         }
 
-        PageHeader {
+        MovieTitle {
             id: pageTitle
-
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            title: movie.title
-            description: movie.title !== movie.originalTitle ? movie.originalTitle : ""
             z: 2
         }
 

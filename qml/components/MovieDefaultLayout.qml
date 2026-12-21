@@ -10,11 +10,8 @@ Column {
 
     signal openFullscreenImageModal(int previewWidth, int previewHeight, int previewX, int previewY)
 
-    PageHeader {
+    MovieTitle {
         id: pageTitle
-
-        title: movie.title
-        description: movie.title !== movie.originalTitle ? movie.originalTitle : ""
     }
 
     MediaBackdropImage {

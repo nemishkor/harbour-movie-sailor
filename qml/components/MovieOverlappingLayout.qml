@@ -95,36 +95,13 @@ Column {
             }
         }
 
-        Row {
+        MovieRating {
             anchors.left: poster.right
             anchors.leftMargin: Theme.paddingMedium
             anchors.bottom: backdrop.bottom
             width: backdrop.width / 4
             spacing: Theme.paddingSmall
             z: 3
-
-            RatingCircle {
-                id: voteAvarageCircle
-
-                voteCount: movie.voteCount
-                voteAvarage: movie.voteAvarage
-            }
-
-            Column {
-                anchors.verticalCenter: parent.verticalCenter
-
-                Label {
-                    text: movie.voteCount > 0 ? movie.voteCount : ""
-                }
-
-                Label {
-                    text: movie.voteCount > 0 ? (movie.voteCount === 1 ? qsTr("vote") : qsTr(
-                                                                             "votes")) : qsTr(
-                                                    "no\nvotes")
-                    font.pixelSize: Theme.fontSizeSmall
-                    color: Theme.secondaryColor
-                }
-            }
         }
 
         Item {

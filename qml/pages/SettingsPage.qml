@@ -27,6 +27,13 @@ BasePage {
 
             PageHeader {
                 title: qsTr("Settings")
+
+                BusyIndicator {
+                    visible: accountRequestInfo.state === 1
+                    running: true
+                    size: BusyIndicatorSize.Medium
+                    anchors.verticalCenter: parent.verticalCenter
+                }
             }
 
             ValueButton {
@@ -50,13 +57,6 @@ BasePage {
 
             SectionHeader {
                 text: qsTr("Account")
-            }
-
-            BusyIndicator {
-                visible: accountRequestInfo.state === 1
-                running: true
-                size: BusyIndicatorSize.Medium
-                anchors.verticalCenter: parent.verticalCenter
             }
 
             Label {

@@ -23,6 +23,7 @@ class DiscoverMovie : public QObject, public Form
     Q_PROPERTY(QString sortBy READ getSortBy WRITE setSortBy NOTIFY sortByChanged)
     Q_PROPERTY(QString order READ getOrder WRITE setOrder NOTIFY orderChanged)
     Q_PROPERTY(QString watchRegion READ getWatchRegion WRITE setWatchRegion NOTIFY watchRegionChanged)
+    Q_PROPERTY(QString watchRegionLabel READ getWatchRegionLabel WRITE setWatchRegionLabel NOTIFY watchRegionLabelChanged)
     Q_PROPERTY(Country* region READ getRegion CONSTANT)
     Q_PROPERTY(QString primaryReleaseYear READ getPrimaryReleaseYear WRITE setPrimaryReleaseYear NOTIFY primaryReleaseYearChanged)
     Q_PROPERTY(QString primaryReleaseDateGte READ getPrimaryReleaseDateGte WRITE setPrimaryReleaseDateGte NOTIFY primaryReleaseDateGteChanged)
@@ -91,6 +92,9 @@ public:
     FilterByCompaniesListModel *getCompanies() const;
     KeywordsListModel *getKeywords() const;
 
+    const QString &getWatchRegionLabel() const;
+    void setWatchRegionLabel(const QString &newWatchRegionLabel);
+
 signals:
     void pageChanged();
     void sortByChanged();
@@ -104,6 +108,7 @@ signals:
     void voteCountGteChanged();
     void includeVideoChanged();
     void includeAdultChanged();
+    void watchRegionLabelChanged();
 
 private:
     uint page;
@@ -112,6 +117,7 @@ private:
     QString sortBy;
     QString order;
     QString watchRegion;
+    QString watchRegionLabel;
     QString primaryReleaseYear;
     QString primaryReleaseDateGte;
     QString primaryReleaseDateLte;

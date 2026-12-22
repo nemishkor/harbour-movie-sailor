@@ -59,6 +59,20 @@ void ConfigurationListModel::removeOneById(const QString &id)
     }
 }
 
+QString ConfigurationListModel::getLabelById(const QString &id)
+{
+    QListIterator<ConfigurationListItem> it(items);
+    int i = 0;
+    while (it.hasNext()) {
+        const ConfigurationListItem &configuration = it.next();
+        if (configuration.getId() == id) {
+            return configuration.getLabel();
+        }
+        i++;
+    }
+    return QString();
+}
+
 void ConfigurationListModel::fillFromCache(const QJsonDocument &json)
 {
     add(ConfigurationListItem("", "All countries", true));

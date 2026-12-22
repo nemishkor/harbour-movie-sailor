@@ -6,6 +6,7 @@ Settings::Settings(System &system, QObject *parent) :
     const QString settingsPath =
         QStandardPaths::writableLocation(QStandardPaths::AppConfigLocation)
         + "/" + QCoreApplication::applicationName() + ".conf";
+    qDebug() << "Settings path" << settingsPath;
     settings = new QSettings(settingsPath, QSettings::NativeFormat);
     language = settings->value("language", system.getLanguage()).toString();
     qInfo() << "Settings: language" << language;
@@ -17,6 +18,8 @@ Settings::Settings(System &system, QObject *parent) :
     mediaSearchHistoryEnabled = settings->value("mediaSearchHistoryEnabled", true).toBool();
     justWatchCustomCountryCode = settings->value("justWatchCustomCountryCode", "").toString();
     mediaLayout = static_cast<MediaLayouts>(settings->value("mediaLayout", 0).toInt());
+    watchRegion = settings->value("watchRegion", "").toString();
+    watchRegionLabel = settings->value("watchRegionLabel", "").toString();
 }
 
 const QString &Settings::getLanguage() const
@@ -134,5 +137,31 @@ void Settings::setMediaLayout(MediaLayouts newMediaLayout)
     mediaLayout = newMediaLayout;
     settings->setValue("mediaLayout", static_cast<std::underlying_type_t<MediaLayouts>>(mediaLayout));
     emit mediaLayoutChanged();
+}
+
+const QString &Settings::getWatchRegion() const
+{
+    return watchRegion;
+}
+
+void Settings::setWatchRegion(const QString &newWatchRegion)
+{
+    if (watchRegion == newWatchRegion)
+        return;
+    watchRegion = newWatchRegion;
+    settings->setValue("watchRegion", watchRegion);
+}
+
+const QString &Settings::getWatchRegionLabel() const
+{
+    return watchRegionLabel;
+}
+
+void Settings::setWatchRegionLabel(const QString &newWatchRegionLabel)
+{
+    if (watchRegionLabel == newWatchRegionLabel)
+        return;
+    watchRegionLabel = newWatchRegionLabel;
+    settings->setValue("watchRegionLabel", watchRegionLabel);
 }
 

@@ -87,7 +87,7 @@ BasePage {
                         property bool hasRegion: App.discoverMovieService.form.watchRegion !== ""
 
                         function openCountriesDialog() {
-                            App.initializeCountries(false)
+                            App.initializeCountries()
                             var params = {
                                 "entityId": App.discoverMovieService.form.watchRegion
                             }
@@ -98,15 +98,21 @@ BasePage {
                             obj.pageCompleted.connect(function (page) {
                                 page.accepted.connect(function () {
                                     App.discoverMovieService.form.watchRegion = page.entityId
-                                    value = page.entityLabel
+                                    App.discoverMovieService.form.watchRegionLabel = page.entityLabel
                                 })
                             })
                         }
 
                         label: qsTr("Country")
-                        value: qsTr("")
-                        description: qsTr(
-                                         "Choose a country to select providers")
+                        value: {
+                            if (App.discoverMovieService.form.watchRegionLabel)
+                                return App.discoverMovieService.form.watchRegionLabel
+                            if (App.discoverMovieService.form.watchRegion)
+                                return "[" + App.discoverMovieService.form.watchRegion + "]"
+                            return ""
+                        }
+
+                        description: qsTr("Choose a country to select providers")
                         onClicked: openCountriesDialog()
                     }
 

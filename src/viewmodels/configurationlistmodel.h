@@ -29,6 +29,7 @@ public:
     void add(const ConfigurationListItem &item);
     void prepend(const ConfigurationListItem &item);
     void removeOneById(const QString &id);
+    QString getLabelById(const QString &id);
 
     void fillFromCache(const QJsonDocument &json);
     const QJsonDocument fillFromAPI(const QJsonDocument &json);

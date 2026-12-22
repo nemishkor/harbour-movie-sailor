@@ -50,9 +50,12 @@ public:
 public slots:
     void apiRequestDone(const QByteArray &data);
     void initializeMovieProviders();
+    void saveWatchRegion();
+    void saveWatchRegionLabel();
 
 private:
     Api &api;
+    Settings &settings;
     GenresListModel &genres;
     DiscoverMovie* form;
     MovieProvidersManager* movieProviders;

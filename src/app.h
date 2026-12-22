@@ -122,6 +122,7 @@ private:
 
 private slots:
     void validateContentLanguage();
+    void fillMovieDiscoveryFormWatchCountry();
     void updateCoverImageByMovie(Movie *movie);
     void updateCoverImageByTv(Tv *model);
     void updateCoverImageByPerson(Person *person);

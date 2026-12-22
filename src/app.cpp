@@ -80,6 +80,7 @@ App::App(QQmlContext *context) :
     qInfo() << "app build is done";
 
     connect(&languagesListService, &LanguagesListService::initializedChanged, this, &App::validateContentLanguage);
+    connect(&countriesListService, &CountriesListService::initializedChanged, this, &App::fillMovieDiscoveryFormWatchCountry);
 
     configurationDetailsManager->initialize();
     genresService.initialize();
@@ -205,6 +206,21 @@ void App::validateContentLanguage()
         qDebug() << "Unable to find system language" << system.getLanguage() << "in the list of available languages. Revert to the default";
         settings->setLanguage("en-US");
     }
+}
+
+void App::fillMovieDiscoveryFormWatchCountry()
+{
+    if (!countriesListService.isInitialized())
+        return;
+    if (!discoverMovieService->getForm()->getWatchRegionLabel().isEmpty())
+        return;
+    if (discoverMovieService->getForm()->getWatchRegion().isEmpty())
+        return;
+    // Both id and label once selected is stores in Settings.
+    // So it is must be impossible to have an id without label
+    discoverMovieService->getForm()->setWatchRegionLabel(
+        countriesListService.getModel()->getLabelById(
+            discoverMovieService->getForm()->getWatchRegion()));
 }
 
 void App::updateCoverImageByMovie(Movie *movie)

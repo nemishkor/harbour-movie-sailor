@@ -299,6 +299,19 @@ KeywordsListModel *DiscoverMovie::getKeywords() const
     return keywords;
 }
 
+const QString &DiscoverMovie::getWatchRegionLabel() const
+{
+    return watchRegionLabel;
+}
+
+void DiscoverMovie::setWatchRegionLabel(const QString &newWatchRegionLabel)
+{
+    if (watchRegionLabel == newWatchRegionLabel)
+        return;
+    watchRegionLabel = newWatchRegionLabel;
+    emit watchRegionLabelChanged();
+}
+
 Country *DiscoverMovie::getRegion() const
 {
     return region;

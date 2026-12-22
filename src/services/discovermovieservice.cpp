@@ -7,6 +7,7 @@ DiscoverMovieService::DiscoverMovieService(Api &api,
                                            QObject *parent) :
     QObject(parent),
     api(api),
+    settings(settings),
     genres(*genres),
     form(new DiscoverMovie(genres, this)),
     movieProviders(new MovieProvidersManager(api, cache, settings, form->getProviders(), this)),
@@ -17,6 +18,10 @@ DiscoverMovieService::DiscoverMovieService(Api &api,
 {
     connect(&api, &Api::discoverMoviesDone, this, &DiscoverMovieService::apiRequestDone);
     connect(form, &DiscoverMovie::watchRegionChanged, this, &DiscoverMovieService::initializeMovieProviders);
+    connect(form, &DiscoverMovie::watchRegionChanged, this, &DiscoverMovieService::saveWatchRegion);
+    connect(form, &DiscoverMovie::watchRegionLabelChanged, this, &DiscoverMovieService::saveWatchRegionLabel);
+    form->setWatchRegion(settings.getWatchRegion());
+    form->setWatchRegionLabel(settings.getWatchRegionLabel());
 }
 
 void DiscoverMovieService::search()
@@ -51,6 +56,16 @@ void DiscoverMovieService::initializeMovieProviders()
     if (form->getWatchRegion().isEmpty())
         return;
     movieProviders->initialize(form->getWatchRegion());
+}
+
+void DiscoverMovieService::saveWatchRegion()
+{
+    settings.setWatchRegion(form->getWatchRegion());
+}
+
+void DiscoverMovieService::saveWatchRegionLabel()
+{
+    settings.setWatchRegionLabel(form->getWatchRegionLabel());
 }
 
 KeywordsService *DiscoverMovieService::getKeywordsService() const

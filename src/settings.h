@@ -57,6 +57,12 @@ public:
     MediaLayouts getMediaLayout() const;
     void setMediaLayout(MediaLayouts newMediaLayout);
 
+    const QString &getWatchRegion() const;
+    void setWatchRegion(const QString &newWatchCountry);
+
+    const QString &getWatchRegionLabel() const;
+    void setWatchRegionLabel(const QString &newWatchRegionLabel);
+
 private:
     QSettings *settings;
     QString language;
@@ -67,6 +73,8 @@ private:
     bool mediaSearchHistoryEnabled;
     QString justWatchCustomCountryCode;
     MediaLayouts mediaLayout;
+    QString watchRegion;
+    QString watchRegionLabel;
 
 signals:
     void languageChanged();

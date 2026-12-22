@@ -19,7 +19,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Version: 0.9</source>
+        <source>Version: 0.11</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Funding</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Links</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Support</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>@nemishkor</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -136,6 +152,14 @@
         <source>Person</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Achievements</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You don&apos;t have any achievements yet</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>AndOrListItem</name>
@@ -145,6 +169,13 @@
     </message>
     <message>
         <source>or</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BackdropWaterEffect</name>
+    <message>
+        <source>Achievement unlocked</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -541,6 +572,13 @@
     </message>
 </context>
 <context>
+    <name>DuneEffect</name>
+    <message>
+        <source>Achievement unlocked</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>GenresDialog</name>
     <message>
         <source>Filter by genres</source>
@@ -700,36 +738,7 @@ It will be saved here</source>
 <context>
     <name>MovieDefaultLayout</name>
     <message>
-        <source>vote</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>votes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>no
-votes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rate</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Error: </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>In watchlist</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add to watchlist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -767,35 +776,6 @@ votes</source>
 </context>
 <context>
     <name>MovieOverlappingLayout</name>
-    <message>
-        <source>vote</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>votes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>no
-votes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rate</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>In watchlist</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add to watchlist</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message>
         <source>h</source>
         <translation type="unfinished"></translation>
@@ -885,6 +865,48 @@ votes</source>
     </message>
     <message>
         <source>Buy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keywords</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MovieRateButton</name>
+    <message>
+        <source>Rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MovieRating</name>
+    <message>
+        <source>vote</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>no
+votes</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MovieWatchlistButton</name>
+    <message>
+        <source>...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In watchlist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add to watchlist</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1361,56 +1383,45 @@ votes</source>
     </message>
 </context>
 <context>
-    <name>TvEpisode</name>
+    <name>TvDefaultLayout</name>
     <message>
-        <source>Season</source>
+        <source>episode runtime</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Episode</source>
+        <source>h</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>vote</source>
+        <source>m</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>votes</source>
+        <source>status</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>no votes</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>TvPage</name>
-    <message>
-        <source>vote</source>
+        <source>seasons</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>votes</source>
+        <source>season</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>no votes</source>
+        <source>episodes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Rate</source>
+        <source>episode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>...</source>
+        <source>first air date</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>In watchlist</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add to watchlist</source>
+        <source>last air date</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1441,10 +1452,32 @@ votes</source>
         <source>Popularity</source>
         <translation type="unfinished"></translation>
     </message>
+</context>
+<context>
+    <name>TvEpisode</name>
     <message>
-        <source>id</source>
+        <source>Season</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Episode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>no votes</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TvOverlappingLayout</name>
     <message>
         <source>h</source>
         <translation type="unfinished"></translation>
@@ -1454,35 +1487,54 @@ votes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>episode runtime</source>
+        <source>Type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>status</source>
+        <source>Adult</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>seasons</source>
+        <source>Yes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>season</source>
+        <source>no</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>episodes</source>
+        <source>In production</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>episode</source>
+        <source>Language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>first air date</source>
+        <source>Popularity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>last air date</source>
+        <source>Rate request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove rating request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Favorite request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Watchlist request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TvPage</name>
+    <message>
+        <source>id</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

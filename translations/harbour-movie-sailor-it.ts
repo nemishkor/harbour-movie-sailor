@@ -19,8 +19,24 @@
         <translation>Cleint non ufficiale per TMDB</translation>
     </message>
     <message>
-        <source>Version: 0.9</source>
-        <translation type="unfinished">Versione: 0.9</translation>
+        <source>Version: 0.11</source>
+        <translation type="unfinished">Versione: 0.11</translation>
+    </message>
+    <message>
+        <source>Funding</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Links</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Support</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>@nemishkor</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -136,6 +152,14 @@
         <source>Person</source>
         <translation>Persona</translation>
     </message>
+    <message>
+        <source>Achievements</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>You don&apos;t have any achievements yet</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>AndOrListItem</name>
@@ -146,6 +170,13 @@
     <message>
         <source>or</source>
         <translation>o</translation>
+    </message>
+</context>
+<context>
+    <name>BackdropWaterEffect</name>
+    <message>
+        <source>Achievement unlocked</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -541,6 +572,13 @@
     </message>
 </context>
 <context>
+    <name>DuneEffect</name>
+    <message>
+        <source>Achievement unlocked</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>GenresDialog</name>
     <message>
         <source>Filter by genres</source>
@@ -702,38 +740,8 @@ Verrà salvata qui</translation>
 <context>
     <name>MovieDefaultLayout</name>
     <message>
-        <source>vote</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>votes</source>
-        <translation type="unfinished">voti</translation>
-    </message>
-    <message>
-        <source>no
-votes</source>
-        <translation type="unfinished">no
-voti</translation>
-    </message>
-    <message>
-        <source>Rate</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Error: </source>
         <translation type="unfinished">Errore: </translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="unfinished">...</translation>
-    </message>
-    <message>
-        <source>In watchlist</source>
-        <translation type="unfinished">Nella lista da guardare</translation>
-    </message>
-    <message>
-        <source>Add to watchlist</source>
-        <translation type="unfinished">Aggiungi alla lista da guardare</translation>
     </message>
     <message>
         <source>runtime</source>
@@ -770,36 +778,6 @@ voti</translation>
 </context>
 <context>
     <name>MovieOverlappingLayout</name>
-    <message>
-        <source>vote</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>votes</source>
-        <translation type="unfinished">voti</translation>
-    </message>
-    <message>
-        <source>no
-votes</source>
-        <translation type="unfinished">no
-voti</translation>
-    </message>
-    <message>
-        <source>Rate</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation type="unfinished">...</translation>
-    </message>
-    <message>
-        <source>In watchlist</source>
-        <translation type="unfinished">Nella lista da guardare</translation>
-    </message>
-    <message>
-        <source>Add to watchlist</source>
-        <translation type="unfinished">Aggiungi alla lista da guardare</translation>
-    </message>
     <message>
         <source>h</source>
         <translation type="unfinished">h</translation>
@@ -890,6 +868,49 @@ voti</translation>
     <message>
         <source>Buy</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keywords</source>
+        <translation type="unfinished">Parole chiave</translation>
+    </message>
+</context>
+<context>
+    <name>MovieRateButton</name>
+    <message>
+        <source>Rate</source>
+        <translation type="unfinished">Vota</translation>
+    </message>
+</context>
+<context>
+    <name>MovieRating</name>
+    <message>
+        <source>vote</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation type="unfinished">voti</translation>
+    </message>
+    <message>
+        <source>no
+votes</source>
+        <translation type="unfinished">no
+voti</translation>
+    </message>
+</context>
+<context>
+    <name>MovieWatchlistButton</name>
+    <message>
+        <source>...</source>
+        <translation type="unfinished">...</translation>
+    </message>
+    <message>
+        <source>In watchlist</source>
+        <translation type="unfinished">Nella lista da guardare</translation>
+    </message>
+    <message>
+        <source>Add to watchlist</source>
+        <translation type="unfinished">Aggiungi alla lista da guardare</translation>
     </message>
 </context>
 <context>
@@ -1365,6 +1386,77 @@ voti</translation>
     </message>
 </context>
 <context>
+    <name>TvDefaultLayout</name>
+    <message>
+        <source>episode runtime</source>
+        <translation type="unfinished">durata episodio</translation>
+    </message>
+    <message>
+        <source>h</source>
+        <translation type="unfinished">h</translation>
+    </message>
+    <message>
+        <source>m</source>
+        <translation type="unfinished">m</translation>
+    </message>
+    <message>
+        <source>status</source>
+        <translation type="unfinished">stato</translation>
+    </message>
+    <message>
+        <source>seasons</source>
+        <translation type="unfinished">stagioni</translation>
+    </message>
+    <message>
+        <source>season</source>
+        <translation type="unfinished">stagione</translation>
+    </message>
+    <message>
+        <source>episodes</source>
+        <translation type="unfinished">episodi</translation>
+    </message>
+    <message>
+        <source>episode</source>
+        <translation type="unfinished">episodio</translation>
+    </message>
+    <message>
+        <source>first air date</source>
+        <translation type="unfinished">Data di messa in onda iniziale</translation>
+    </message>
+    <message>
+        <source>last air date</source>
+        <translation type="unfinished">Data di messa in onda finale</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation type="unfinished">Tipo</translation>
+    </message>
+    <message>
+        <source>Adult</source>
+        <translation type="unfinished">Adulti</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation type="unfinished">Si</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation type="unfinished">no</translation>
+    </message>
+    <message>
+        <source>In production</source>
+        <translation type="unfinished">In produzione</translation>
+    </message>
+    <message>
+        <source>Origin language</source>
+        <translation type="unfinished">Lingua di origine</translation>
+    </message>
+    <message>
+        <source>Popularity</source>
+        <translation type="unfinished">Popolarità</translation>
+    </message>
+</context>
+<context>
     <name>TvEpisode</name>
     <message>
         <source>Season</source>
@@ -1388,106 +1480,65 @@ voti</translation>
     </message>
 </context>
 <context>
-    <name>TvPage</name>
-    <message>
-        <source>vote</source>
-        <translation>voto</translation>
-    </message>
-    <message>
-        <source>votes</source>
-        <translation>voti</translation>
-    </message>
-    <message>
-        <source>no votes</source>
-        <translation>nessun voto</translation>
-    </message>
-    <message>
-        <source>Rate</source>
-        <translation>Giudizio</translation>
-    </message>
-    <message>
-        <source>...</source>
-        <translation>...</translation>
-    </message>
-    <message>
-        <source>In watchlist</source>
-        <translation>Nella lista da guardare</translation>
-    </message>
-    <message>
-        <source>Add to watchlist</source>
-        <translation>Aggiungi alla lista da guardare</translation>
-    </message>
-    <message>
-        <source>Type</source>
-        <translation>Tipo</translation>
-    </message>
-    <message>
-        <source>Adult</source>
-        <translation>Adulti</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Si</translation>
-    </message>
-    <message>
-        <source>no</source>
-        <translation>no</translation>
-    </message>
-    <message>
-        <source>In production</source>
-        <translation>In produzione</translation>
-    </message>
-    <message>
-        <source>Origin language</source>
-        <translation>Lingua di origine</translation>
-    </message>
-    <message>
-        <source>Popularity</source>
-        <translation>Popolarità</translation>
-    </message>
-    <message>
-        <source>id</source>
-        <translation>id</translation>
-    </message>
+    <name>TvOverlappingLayout</name>
     <message>
         <source>h</source>
-        <translation>h</translation>
+        <translation type="unfinished">h</translation>
     </message>
     <message>
         <source>m</source>
-        <translation>m</translation>
+        <translation type="unfinished">m</translation>
     </message>
     <message>
-        <source>episode runtime</source>
-        <translation>durata episodio</translation>
+        <source>Type</source>
+        <translation type="unfinished">Tipo</translation>
     </message>
     <message>
-        <source>status</source>
-        <translation>stato</translation>
+        <source>Adult</source>
+        <translation type="unfinished">Adulti</translation>
     </message>
     <message>
-        <source>seasons</source>
-        <translation>stagioni</translation>
+        <source>Yes</source>
+        <translation type="unfinished">Si</translation>
     </message>
     <message>
-        <source>season</source>
-        <translation>stagione</translation>
+        <source>no</source>
+        <translation type="unfinished">no</translation>
     </message>
     <message>
-        <source>episodes</source>
-        <translation>episodi</translation>
+        <source>In production</source>
+        <translation type="unfinished">In produzione</translation>
     </message>
     <message>
-        <source>episode</source>
-        <translation>episodio</translation>
+        <source>Language</source>
+        <translation type="unfinished">Lingua</translation>
     </message>
     <message>
-        <source>first air date</source>
-        <translation>Data di messa in onda iniziale</translation>
+        <source>Popularity</source>
+        <translation type="unfinished">Popolarità</translation>
     </message>
     <message>
-        <source>last air date</source>
-        <translation>Data di messa in onda finale</translation>
+        <source>Rate request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remove rating request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Favorite request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Watchlist request error: </source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TvPage</name>
+    <message>
+        <source>id</source>
+        <translation>id</translation>
     </message>
     <message>
         <source>Last episode</source>

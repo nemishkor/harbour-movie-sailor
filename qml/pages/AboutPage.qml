@@ -22,7 +22,7 @@ BasePage {
             }
 
             Label {
-                text: qsTr("Version: 0.11")
+                text: qsTr("Version: 0.12")
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 x: Theme.horizontalPageMargin
             }

@@ -55,6 +55,7 @@ class App : public QObject
     Q_PROPERTY(SearchService* searchService READ getSearchService CONSTANT)
     Q_PROPERTY(FileCache* cache READ getCache CONSTANT)
     Q_PROPERTY(PersonService* personService READ getPersonService CONSTANT)
+    Q_PROPERTY(DiscoverMovieService* discoverMovieService READ getDiscoverMovieService CONSTANT)
     Q_PROPERTY(DiscoverTvService* discoverTvService READ getDiscoverTvService CONSTANT)
     Q_PROPERTY(HistoryService* historyService READ getHistoryService CONSTANT)
     Q_PROPERTY(TvNetworksService * tvNetworksService READ getTvNetworksService CONSTANT)
@@ -88,6 +89,8 @@ public:
     DiscoverTvService *getDiscoverTvService() const;
     TvNetworksService *getTvNetworksService() const;
 
+    DiscoverMovieService *getDiscoverMovieService() const;
+
 signals:
     void menuChanged();
     void coverPosterImageChanged();
@@ -110,7 +113,7 @@ private:
     TvService tvService;
     PersonService *personService;
     CountriesListService countriesListService;
-    DiscoverMovieService discoverMovieService;
+    DiscoverMovieService *discoverMovieService;
     DiscoverTvService *discoverTvService;
     LanguagesListService languagesListService;
     AccountService *accountService;

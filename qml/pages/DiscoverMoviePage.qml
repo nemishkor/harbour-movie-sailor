@@ -41,13 +41,13 @@ BasePage {
                 function openSortByDialog() {
                     var obj = pageStack.animatorPush(
                                 "../components/OrderByDialog.qml", {
-                                    "key": discoverMovieService.form.sortBy
+                                    "key": App.discoverMovieService.form.sortBy
                                 })
 
                     obj.pageCompleted.connect(function (page) {
                         page.accepted.connect(function () {
                             value = page.label
-                            discoverMovieService.form.sortBy = page.key
+                            App.discoverMovieService.form.sortBy = page.key
                         })
                     })
                 }
@@ -60,9 +60,9 @@ BasePage {
             OrderBy {
                 id: orderbyControl
 
-                orderBy: discoverMovieService.form.order
+                orderBy: App.discoverMovieService.form.order
                 onClicked: {
-                    discoverMovieService.form.order = discoverMovieService.form.order
+                    App.discoverMovieService.form.order = App.discoverMovieService.form.order
                             === "asc" ? "desc" : "asc"
                 }
             }
@@ -84,12 +84,12 @@ BasePage {
                     ValueButton {
                         id: watchRegionControl
 
-                        property bool hasRegion: discoverMovieService.form.watchRegion !== ""
+                        property bool hasRegion: App.discoverMovieService.form.watchRegion !== ""
 
                         function openCountriesDialog() {
                             App.initializeCountries(false)
                             var params = {
-                                "entityId": discoverMovieService.form.watchRegion
+                                "entityId": App.discoverMovieService.form.watchRegion
                             }
                             var obj = pageStack.animatorPush(
                                         "../dialogs/CountriesDialog.qml",
@@ -97,7 +97,7 @@ BasePage {
 
                             obj.pageCompleted.connect(function (page) {
                                 page.accepted.connect(function () {
-                                    discoverMovieService.form.watchRegion = page.entityId
+                                    App.discoverMovieService.form.watchRegion = page.entityId
                                     value = page.entityLabel
                                 })
                             })
@@ -279,12 +279,12 @@ BasePage {
                     ValueButton {
                         id: regionControl
 
-                        property bool hasRegion: discoverMovieService.form.region.id !== ""
+                        property bool hasRegion: App.discoverMovieService.form.region.id !== ""
 
                         function openCountriesDialog() {
                             App.initializeCountries(true)
                             var params = {
-                                "entityId": discoverMovieService.form.region.id,
+                                "entityId": App.discoverMovieService.form.region.id,
                                 "service": countriesService,
                                 "model": countriesListModel,
                                 "requestInfo": countriesRequestInfo,
@@ -296,14 +296,14 @@ BasePage {
 
                             obj.pageCompleted.connect(function (page) {
                                 page.accepted.connect(function () {
-                                    discoverMovieService.form.region.id = page.entityId
-                                    discoverMovieService.form.region.name = page.entityLabel
+                                    App.discoverMovieService.form.region.id = page.entityId
+                                    App.discoverMovieService.form.region.name = page.entityLabel
                                 })
                             })
                         }
 
                         label: qsTr("Country")
-                        value: discoverMovieService.form.region.id ? discoverMovieService.form.region.name : qsTr(
+                        value: App.discoverMovieService.form.region.id ? App.discoverMovieService.form.region.name : qsTr(
                                                                          "Any")
                         onClicked: openCountriesDialog()
                     }
@@ -318,12 +318,12 @@ BasePage {
                             text: qsTr("Dates range")
                             onCheckedChanged: {
                                 if (primaryReleaseYearRange.checked) {
-                                    discoverMovieService.form.primaryReleaseYear = ""
+                                    App.discoverMovieService.form.primaryReleaseYear = ""
                                 } else {
                                     releaseDateMin.value = qsTr("Select")
                                     releaseDateMax.value = qsTr("Select")
-                                    discoverMovieService.form.primaryReleaseDateGte = ""
-                                    discoverMovieService.form.primaryReleaseDateLte = ""
+                                    App.discoverMovieService.form.primaryReleaseDateGte = ""
+                                    App.discoverMovieService.form.primaryReleaseDateLte = ""
                                 }
                             }
                         }
@@ -338,9 +338,9 @@ BasePage {
                             }
                             label: qsTr("Year")
                             placeholderText: label
-                            text: discoverMovieService.form.primaryReleaseYear
+                            text: App.discoverMovieService.form.primaryReleaseYear
                             onTextChanged: {
-                                discoverMovieService.form.primaryReleaseYear
+                                App.discoverMovieService.form.primaryReleaseYear
                                         = primaryReleaseYear.text
                             }
                         }
@@ -367,7 +367,7 @@ BasePage {
                                         var day = page.date.getDate()
                                         if (day < 10)
                                             day = "0" + day
-                                        discoverMovieService.form.primaryReleaseDateGte
+                                        App.discoverMovieService.form.primaryReleaseDateGte
                                                 = page.date.getFullYear(
                                                     ) + "-" + month + "-" + day
                                     })
@@ -396,7 +396,7 @@ BasePage {
                                         var day = page.date.getDate()
                                         if (day < 10)
                                             day = "0" + day
-                                        discoverMovieService.form.primaryReleaseDateLte
+                                        App.discoverMovieService.form.primaryReleaseDateLte
                                                 = page.date.getFullYear(
                                                     ) + "-" + month + "-" + day
                                     })
@@ -424,10 +424,10 @@ BasePage {
                         id: voteAverageRange
 
                         onLeftValueChanged: {
-                            discoverMovieService.form.voteAverageGte = voteAverageRange.leftValue
+                            App.discoverMovieService.form.voteAverageGte = voteAverageRange.leftValue
                         }
                         onRightValueChanged: {
-                            discoverMovieService.form.voteAverageLte = voteAverageRange.rightValue
+                            App.discoverMovieService.form.voteAverageLte = voteAverageRange.rightValue
                         }
                     }
 
@@ -441,7 +441,7 @@ BasePage {
                         valueText: value
                         label: qsTr("Minimum User Votes")
                         onValueChanged: {
-                            discoverMovieService.form.voteCountGte = vodeCountMin.value
+                            App.discoverMovieService.form.voteCountGte = vodeCountMin.value
                         }
                     }
                 }
@@ -464,7 +464,7 @@ BasePage {
                             text: qsTr("Include adult")
                             checked: false
                             onCheckedChanged: {
-                                discoverMovieService.form.includeAdult = checked
+                                App.discoverMovieService.form.includeAdult = checked
                             }
                         }
 
@@ -474,15 +474,15 @@ BasePage {
                             text: qsTr("Include video")
                             checked: true
                             onCheckedChanged: {
-                                discoverMovieService.form.includeVideo = checked
+                                App.discoverMovieService.form.includeVideo = checked
                             }
                         }
                     }
 
                     PeoplesValueButton {
                         function openPeopleDialog() {
-                            discoverMovieService.personsListService.form.query = ""
-                            discoverMovieService.personsListService.search()
+                            App.discoverMovieService.personsListService.form.query = ""
+                            App.discoverMovieService.personsListService.search()
                             pageStack.animatorPush(
                                         "../dialogs/PeopleFilterDialog.qml")
                         }
@@ -513,7 +513,7 @@ BasePage {
                         function openOriginCountriesDialog() {
                             App.initializeCountries(false)
                             var params = {
-                                "entityId": discoverMovieService.form.originCountry.id,
+                                "entityId": App.discoverMovieService.form.originCountry.id,
                                 "title": qsTr("Select an origin country")
                             }
                             var obj = pageStack.animatorPush(
@@ -521,14 +521,14 @@ BasePage {
                                         params)
                             obj.pageCompleted.connect(function (page) {
                                 page.accepted.connect(function () {
-                                    discoverMovieService.form.originCountry.id = page.entityId
-                                    discoverMovieService.form.originCountry.name = page.entityLabel
+                                    App.discoverMovieService.form.originCountry.id = page.entityId
+                                    App.discoverMovieService.form.originCountry.name = page.entityLabel
                                 })
                             })
                         }
 
                         label: qsTr("Origin country")
-                        value: discoverMovieService.form.originCountry.name ? discoverMovieService.form.originCountry.name : qsTr("Any")
+                        value: App.discoverMovieService.form.originCountry.name ? App.discoverMovieService.form.originCountry.name : qsTr("Any")
                         onClicked: openOriginCountriesDialog()
                     }
 
@@ -536,19 +536,19 @@ BasePage {
                         function openOriginLanguageDialog() {
                             var obj = pageStack.animatorPush(
                                         "../components/LanguageDialog.qml", {
-                                            "languageId": discoverMovieService.form.originLanguage.id
+                                            "languageId": App.discoverMovieService.form.originLanguage.id
                                         })
                             obj.pageCompleted.connect(function (page) {
                                 page.accepted.connect(function () {
-                                    discoverMovieService.form.originLanguage.name
+                                    App.discoverMovieService.form.originLanguage.name
                                             = page.languageEnglishName
-                                    discoverMovieService.form.originLanguage.id = page.languageId
+                                    App.discoverMovieService.form.originLanguage.id = page.languageId
                                 })
                             })
                         }
 
                         label: qsTr("Origin language")
-                        value: discoverMovieService.form.originLanguage.name ? discoverMovieService.form.originLanguage.name : qsTr("Any")
+                        value: App.discoverMovieService.form.originLanguage.name ? App.discoverMovieService.form.originLanguage.name : qsTr("Any")
                         onClicked: openOriginLanguageDialog()
                     }
                 }
@@ -558,9 +558,9 @@ BasePage {
                 text: qsTr("Search")
                 anchors.horizontalCenter: parent.horizontalCenter
                 onClicked: {
-                    discoverMovieService.form.page = 1
-                    discoverMovieService.model.clear()
-                    discoverMovieService.search()
+                    App.discoverMovieService.form.page = 1
+                    App.discoverMovieService.model.clear()
+                    App.discoverMovieService.search()
                     pageStack.animatorPush("./DiscoverMovieResultsPage.qml")
                 }
             }

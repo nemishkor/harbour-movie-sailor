@@ -1,12 +1,13 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 import "../components"
 
 BasePage {
     id: page
 
     InteractionHintLabel {
-        visible: discoverMovieService.initialized && discoverMovieService.model.count === 0
+        visible: App.discoverMovieService.initialized && App.discoverMovieService.model.count === 0
         anchors.bottom: parent.bottom
         opacity: 1.0
         Behavior on opacity { FadeAnimation {} }
@@ -14,7 +15,7 @@ BasePage {
     }
 
     TouchInteractionHint {
-        visible: discoverMovieService.initialized && discoverMovieService.model.count === 0
+        visible: App.discoverMovieService.initialized && App.discoverMovieService.model.count === 0
         interactionMode: TouchInteraction.Swipe
         direction: TouchInteraction.Right
         loops: Animation.Infinite
@@ -26,8 +27,8 @@ BasePage {
         id: listView
 
         anchors.fill: parent
-        model: discoverMovieService.model
-        visible: discoverMovieService.initialized && discoverMovieService.model.count > 0
+        model: App.discoverMovieService.model
+        visible: App.discoverMovieService.initialized && App.discoverMovieService.model.count > 0
         quickScroll: false
 
         header: DiscoverPageHeader { title: qsTr("Movies") }
@@ -60,13 +61,13 @@ BasePage {
         }
 
         PushUpMenu{
-            visible: discoverMovieService.form.page < discoverMovieService.model.totalPages
+            visible: App.discoverMovieService.form.page < App.discoverMovieService.model.totalPages
             MenuItem {
                 text: qsTr("Load more")
 
                 onClicked: {
-                    discoverMovieService.form.page = discoverMovieService.form.page + 1
-                    discoverMovieService.search()
+                    App.discoverMovieService.form.page = App.discoverMovieService.form.page + 1
+                    App.discoverMovieService.search()
                 }
             }
         }

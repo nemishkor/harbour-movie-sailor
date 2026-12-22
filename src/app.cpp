@@ -15,7 +15,7 @@ App::App(QQmlContext *context) :
     tvService(api, *historyService, genresService.getModel(), this),
     personService(new PersonService(api, genresService.getModel(), *historyService, this)),
     countriesListService(system, api, *cache, this),
-    discoverMovieService(api, *cache, *settings, genresService.getModel(), this),
+    discoverMovieService(new DiscoverMovieService(api, *cache, *settings, genresService.getModel(), this)),
     discoverTvService(new DiscoverTvService(api, genresService.getModel(), this)),
     languagesListService(system, api, *cache, this),
     accountService(new AccountService(account, api, *settings, genresService.getModel(), *movieService, tvService, this)),
@@ -31,29 +31,28 @@ App::App(QQmlContext *context) :
     context->setContextProperty("countriesRequestInfo", api.getRequestInfo(Api::ConfigurationCountries));
 
     // Begin discovery movie
-    context->setContextProperty("discoverMovieService", &discoverMovieService);
     context->setContextProperty("discoverMovieRequestInfo", api.getRequestInfo(Api::DiscoverMovies));
 
     context->setContextProperty("genresMovieService", &genresService);
-    context->setContextProperty("genresMovieModel", discoverMovieService.getForm()->getGenres());
+    context->setContextProperty("genresMovieModel", discoverMovieService->getForm()->getGenres());
     context->setContextProperty("genresRequestInfo", api.getRequestInfo(Api::Genres));
 
-    context->setContextProperty("movieProvidersService", discoverMovieService.getMovieProviders());
-    context->setContextProperty("movieProvidersListModel", discoverMovieService.getForm()->getProviders());
+    context->setContextProperty("movieProvidersService", discoverMovieService->getMovieProviders());
+    context->setContextProperty("movieProvidersListModel", discoverMovieService->getForm()->getProviders());
     context->setContextProperty("movieProvidersRequestInfo", api.getRequestInfo(Api::WatchMovieProviders));
 
     context->setContextProperty("searchPersonsRequestInfo", api.getRequestInfo(Api::SearchPeople));
-    context->setContextProperty("peopleListModel", discoverMovieService.getForm()->getAnyRoleList());
-    context->setContextProperty("castListModel", discoverMovieService.getForm()->getCastRoleList());
-    context->setContextProperty("crewListModel", discoverMovieService.getForm()->getCrewRoleList());
+    context->setContextProperty("peopleListModel", discoverMovieService->getForm()->getAnyRoleList());
+    context->setContextProperty("castListModel", discoverMovieService->getForm()->getCastRoleList());
+    context->setContextProperty("crewListModel", discoverMovieService->getForm()->getCrewRoleList());
 
-    context->setContextProperty("companiesModel", discoverMovieService.getForm()->getCompanies());
-    context->setContextProperty("companiesSearchModel", discoverMovieService.getCompaniesService()->getList());
+    context->setContextProperty("companiesModel", discoverMovieService->getForm()->getCompanies());
+    context->setContextProperty("companiesSearchModel", discoverMovieService->getCompaniesService()->getList());
     context->setContextProperty("companiesRequestInfo", api.getRequestInfo(Api::SearchCompanies));
 
-    context->setContextProperty("keywordsService", discoverMovieService.getKeywordsService());
-    context->setContextProperty("keywordsModel", discoverMovieService.getForm()->getKeywords());
-    context->setContextProperty("keywordsSearchModel", discoverMovieService.getKeywordsService()->getSearchModel());
+    context->setContextProperty("keywordsService", discoverMovieService->getKeywordsService());
+    context->setContextProperty("keywordsModel", discoverMovieService->getForm()->getKeywords());
+    context->setContextProperty("keywordsSearchModel", discoverMovieService->getKeywordsService()->getSearchModel());
     context->setContextProperty("keywordsRequestInfo", api.getRequestInfo(Api::Keywords));
     // End discovery movie
 
@@ -184,6 +183,11 @@ DiscoverTvService *App::getDiscoverTvService() const
 TvNetworksService *App::getTvNetworksService() const
 {
     return tvNetworksService;
+}
+
+DiscoverMovieService *App::getDiscoverMovieService() const
+{
+    return discoverMovieService;
 }
 
 Achievements *App::getAchievements() const

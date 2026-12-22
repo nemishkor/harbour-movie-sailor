@@ -7,8 +7,8 @@ import nemishkor.MovieSailor 1.0
 BaseDialog {
     id: root
 
-    property var service: discoverMovieService.companiesService
-    property var listModel: discoverMovieService.form.companies
+    property var service: App.discoverMovieService.companiesService
+    property var listModel: App.discoverMovieService.form.companies
 
     backNavigation: false
     canAccept: true
@@ -113,7 +113,7 @@ BaseDialog {
                     description: model.country === "" ? "" : (qsTr("Origin country") + ": "
                                                               + model.country)
                     button.onClicked: {
-                        discoverMovieService.addCompanyFromSearch(model.id)
+                        App.discoverMovieService.addCompanyFromSearch(model.id)
                     }
                 }
             }

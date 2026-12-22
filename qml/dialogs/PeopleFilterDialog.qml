@@ -14,8 +14,7 @@ BaseDialog {
     function selectRole(role) {
         root.focusedPersonModel.role = role
         root.focusedPersonModel.checked = true
-        discoverMovieService.personsListService.select(
-                    root.focusedPersonModel.id)
+        App.discoverMovieService.personsListService.select(root.focusedPersonModel.id)
         root.focusedPersonModel = undefined
     }
 
@@ -80,9 +79,9 @@ BaseDialog {
 
                 width: parent.width
                 placeholderText: qsTr("Search")
-                text: discoverMovieService.personsListService.form.query
+                text: App.discoverMovieService.personsListService.form.query
                 onTextChanged: {
-                    discoverMovieService.personsListService.form.query = text
+                    App.discoverMovieService.personsListService.form.query = text
                     timer.restart()
                 }
 
@@ -90,13 +89,13 @@ BaseDialog {
                     id: timer
                     repeat: false
                     onTriggered: function () {
-                        discoverMovieService.personsListService.search()
+                        App.discoverMovieService.personsListService.search()
                     }
                 }
             }
 
             ListView {
-                model: discoverMovieService.personsListService.searchPersonListModel
+                model: App.discoverMovieService.personsListService.searchPersonListModel
                 currentIndex: -1 // otherwise currentItem will steal focus
                 width: parent.width
                 height: childrenRect.height
@@ -208,7 +207,7 @@ BaseDialog {
     }
 
     Item {
-        visible: !discoverMovieService.personsListService.initialized
+        visible: !App.discoverMovieService.personsListService.initialized
         anchors.fill: parent
 
         FullPageRequestProgress {

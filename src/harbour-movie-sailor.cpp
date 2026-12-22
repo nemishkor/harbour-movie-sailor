@@ -34,12 +34,12 @@ int main(int argc, char *argv[])
 
     // Register types BEFORE loading any QML
     qmlRegisterSingletonType<App>("nemishkor.MovieSailor", 1, 0, "App", appSingletonProvider);
-    qmlRegisterUncreatableType<Settings>("nemishkor.MovieSailor", 1, 0, "Settings",
-                                         "Settings is owned by App");
-    qmlRegisterUncreatableType<Achievements>("nemishkor.MovieSailor", 1, 0, "Achievements",
-                                         "Achievements is owned by App");
-    qmlRegisterUncreatableType<HistoryService>("nemishkor.MovieSailor", 1, 0, "HistoryService",
-                                         "HistoryService is owned by App");
+    qmlRegisterUncreatableType<Settings>("nemishkor.MovieSailor", 1, 0, "Settings", "");
+    qmlRegisterUncreatableType<Achievements>("nemishkor.MovieSailor", 1, 0, "Achievements", "");
+    qmlRegisterUncreatableType<HistoryService>("nemishkor.MovieSailor", 1, 0, "HistoryService", "");
+    qmlRegisterUncreatableType<DiscoverMovieService>("nemishkor.MovieSailor", 1, 0, "DiscoverMovieService", "");
+    qmlRegisterUncreatableType<PersonsListService>("nemishkor.MovieSailor", 1, 0, "PersonsListService", "");
+    qmlRegisterUncreatableType<CompaniesService>("nemishkor.MovieSailor", 1, 0, "CompaniesService", "");
 
     qmlRegisterType<Movie>("nemishkor.MovieSailor", 1, 0, "Movie");
     qmlRegisterType<Tv>("nemishkor.MovieSailor", 1, 0, "Tv");

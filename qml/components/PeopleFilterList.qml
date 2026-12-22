@@ -77,7 +77,7 @@ Column {
             title: model.name
             description: model.knownForDepartment
             button.onClicked: {
-                discoverMovieService.personsListService.remove(model.id)
+                App.discoverMovieService.personsListService.remove(model.id)
             }
             andMode: root.listModel.andMode
         }

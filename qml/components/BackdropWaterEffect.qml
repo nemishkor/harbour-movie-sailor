@@ -1,4 +1,6 @@
 import QtQuick 2.0
+import Sailfish.Silica 1.0
+import nemishkor.MovieSailor 1.0
 
 Item {
     id: root
@@ -61,6 +63,14 @@ Item {
         onClicked: {
             ripple.center = Qt.vector2d(mouse.x / width, mouse.y / height)
             rippleAnim.restart()
+            if (App.achievements.add("water")) {
+                Notices.show(
+                            qsTr("Achievement unlocked"),
+                            Notice.Long,
+                            Notice.Bottom,
+                            0,
+                            -Theme.itemSizeMedium)
+            }
         }
     }
 

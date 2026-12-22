@@ -30,7 +30,7 @@ Item {
     Loader {
         anchors.fill: parent
         sourceComponent: {
-            if (movie) {
+            if (typeof movie !== "undefined") {
                 if ([447277, 10144].indexOf(movie.id) !== -1) {
                     return waterComponent
                 }
@@ -40,8 +40,8 @@ Item {
                     }
                 }
             } else {
-                if (tv) {
-                    if ([2675].indexOf(movie.id) !== -1) {
+                if (typeof tv !== "undefined") {
+                    if ([2675].indexOf(tv.id) !== -1) {
                         return waterComponent
                     }
                 }

@@ -30,5 +30,7 @@
         <file>images/icons/deny-m.svg</file>
         <file>images/icons/compass-m.svg</file>
         <file>images/NetworkError460.png</file>
+        <file>images/achievements/water.svg</file>
+        <file>images/achievements/bg.svg</file>
     </qresource>
 </RCC>

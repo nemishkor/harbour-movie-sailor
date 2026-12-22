@@ -111,6 +111,7 @@ BasePage {
                 text: qsTr("Please go to Settings page and login")
                 horizontalAlignment: "AlignHCenter"
                 wrapMode: Text.WordWrap
+                color: Theme.primaryColor
             }
 
             Label {
@@ -120,6 +121,7 @@ BasePage {
                 text: qsTr("Your favorites, rated movies and TV shows, watchlist will be here")
                 horizontalAlignment: "AlignHCenter"
                 wrapMode: Text.WordWrap
+                color: Theme.primaryColor
             }
 
             Item {
@@ -459,8 +461,24 @@ BasePage {
                             }
                         }
                     }
+
                 }
             }
+
+            SectionHeader {
+                text: qsTr("Achievements")
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                text: qsTr("You don't have any achievements yet")
+                color: Theme.highlightColor
+                horizontalAlignment: "AlignHCenter"
+                visible: App.achievements.list.length === 0
+            }
+
+            Achievements {}
         }
     }
 }

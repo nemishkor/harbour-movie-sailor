@@ -5,6 +5,7 @@ App::App(QQmlContext *context) :
     menu(0),
     cache(new FileCache(this)),
     account(new Account(this)),
+    achievements(new Achievements(this)),
     settings(new Settings(system, this)),
     api(account, *settings, this),
     genresService(api, *cache, *settings, this),
@@ -183,6 +184,11 @@ DiscoverTvService *App::getDiscoverTvService() const
 TvNetworksService *App::getTvNetworksService() const
 {
     return tvNetworksService;
+}
+
+Achievements *App::getAchievements() const
+{
+    return achievements;
 }
 
 void App::validateContentLanguage()

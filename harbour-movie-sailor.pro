@@ -22,6 +22,7 @@ PKGCONFIG += qt5embedwidget
 QML_IMPORT_PATH += $$PWD/qmlmodule
 
 SOURCES += src/harbour-movie-sailor.cpp \
+    src/achievements.cpp \
     src/api.cpp \
     src/apiworker.cpp \
     src/app.cpp \
@@ -125,6 +126,7 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/Menu.qml \
     qml/components/AccountPanelButton.qml \
     qml/components/AccountPanelButtonSmall.qml \
+    qml/components/Achievements.qml \
     qml/components/Anatomy.qml \
     qml/components/AndOrListItem.qml \
     qml/components/BackdropBackgroundImage.qml \
@@ -249,6 +251,7 @@ TRANSLATIONS += translations/harbour-movie-sailor-de.ts \
                 translations/harbour-movie-sailor-it.ts
 
 HEADERS += \
+    src/achievements.h \
     src/api.h \
     src/apiworker.h \
     src/app.h \

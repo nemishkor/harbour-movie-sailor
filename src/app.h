@@ -14,6 +14,7 @@
 
 #include <src/services/searchservice.h>
 
+#include "src/achievements.h"
 #include "src/api.h"
 #include "src/filecache.h"
 #include "src/settings.h"
@@ -50,6 +51,7 @@ class App : public QObject
     Q_PROPERTY(MovieService* movieService READ getMovieService CONSTANT)
     Q_PROPERTY(AccountService* accountService READ getAccountService CONSTANT)
     Q_PROPERTY(Account* account READ getAccount CONSTANT)
+    Q_PROPERTY(Achievements* achievements READ getAchievements CONSTANT)
     Q_PROPERTY(SearchService* searchService READ getSearchService CONSTANT)
     Q_PROPERTY(FileCache* cache READ getCache CONSTANT)
     Q_PROPERTY(PersonService* personService READ getPersonService CONSTANT)
@@ -69,6 +71,7 @@ public:
 
     AccountService *getAccountService() const;
     Account *getAccount() const;
+    Achievements *getAchievements() const;
     SearchService *getSearchService() const;
     FileCache *getCache() const;
     MovieService *getMovieService() const;
@@ -97,6 +100,7 @@ private:
     FileCache *cache;
     System system;
     Account *account;
+    Achievements *achievements;
     Settings *settings;
     Api api;
     GenresMovieService genresService;

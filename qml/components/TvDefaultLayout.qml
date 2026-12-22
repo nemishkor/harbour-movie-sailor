@@ -75,7 +75,7 @@ Column {
 
                 MovieFavoriteButton {
                     width: parent.width / 3
-                    requestState: root.service.requestFavorite.state
+                    requestState: tvService.requestFavorite.state
                     isFavorite: tv.favorite
                 }
             }
@@ -83,13 +83,13 @@ Column {
             MovieRateButton {
                 width: parent.width
                 rating: tv.rating
-                setRequestState: root.service.requestAddRating.state
-                removeRequestState: root.service.requestRemoveRating.state
+                setRequestState: tvService.requestAddRating.state
+                removeRequestState: tvService.requestRemoveRating.state
             }
 
             MovieWatchlistButton {
                 width: parent.width
-                requestState: root.service.requestWatchlist.state
+                requestState: tvService.requestWatchlist.state
                 isInWatchlist: tv.watchlist
             }
 

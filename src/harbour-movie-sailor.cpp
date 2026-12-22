@@ -10,7 +10,7 @@
 static App *g_app = nullptr;
 
 // Called by QML the first time the App singleton is requested
-static QObject* appSingletonProvider(QQmlEngine *engine, QJSEngine *)
+static QObject* appSingletonProvider(QQmlEngine *, QJSEngine *)
 {
     return g_app;
 }
@@ -36,6 +36,8 @@ int main(int argc, char *argv[])
     qmlRegisterSingletonType<App>("nemishkor.MovieSailor", 1, 0, "App", appSingletonProvider);
     qmlRegisterUncreatableType<Settings>("nemishkor.MovieSailor", 1, 0, "Settings",
                                          "Settings is owned by App");
+    qmlRegisterUncreatableType<Achievements>("nemishkor.MovieSailor", 1, 0, "Achievements",
+                                         "Achievements is owned by App");
 
     qmlRegisterType<Movie>("nemishkor.MovieSailor", 1, 0, "Movie");
     qmlRegisterType<Tv>("nemishkor.MovieSailor", 1, 0, "Tv");

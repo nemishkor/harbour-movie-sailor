@@ -38,6 +38,8 @@ int main(int argc, char *argv[])
                                          "Settings is owned by App");
     qmlRegisterUncreatableType<Achievements>("nemishkor.MovieSailor", 1, 0, "Achievements",
                                          "Achievements is owned by App");
+    qmlRegisterUncreatableType<HistoryService>("nemishkor.MovieSailor", 1, 0, "HistoryService",
+                                         "HistoryService is owned by App");
 
     qmlRegisterType<Movie>("nemishkor.MovieSailor", 1, 0, "Movie");
     qmlRegisterType<Tv>("nemishkor.MovieSailor", 1, 0, "Tv");

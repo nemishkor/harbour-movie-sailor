@@ -165,8 +165,6 @@ void HistoryService::loadLastHistoryItem()
         return;
     }
     while (query.next()) {
-
-
         lastHistoryItem->setMediaType(static_cast<Media::MediaType>(query.value(0).toInt()));
         lastHistoryItem->setId(query.value(1).toInt());
         QDateTime dateTime = QDateTime::fromMSecsSinceEpoch((qint64)query.value(2).toInt() * 1000, Qt::UTC).toLocalTime();

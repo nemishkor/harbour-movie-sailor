@@ -352,3 +352,16 @@ WatchProvidersList *Movie::getWatchProviders() const
 {
     return watchProviders;
 }
+
+const QStringList &Movie::getKeywords() const
+{
+    return keywords;
+}
+
+void Movie::setKeywords(const QStringList &newKeywords)
+{
+    if (keywords == newKeywords)
+        return;
+    keywords = newKeywords;
+    emit keywordsChanged();
+}

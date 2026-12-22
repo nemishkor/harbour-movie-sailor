@@ -65,7 +65,7 @@ void Api::loadMovie(int id)
 {
     QUrlQuery query;
     query.addQueryItem("language", getLanguage());
-    QString appendToResponse = "credits,videos,recommendations,similar";
+    QString appendToResponse = "credits,videos,recommendations,similar,keywords";
 
     if (!settings.getSessionId().isEmpty()) {
         query.addQueryItem("session_id", settings.getSessionId());

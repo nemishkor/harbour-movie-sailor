@@ -80,6 +80,18 @@ void MovieService::apiRequestDone(const QByteArray &data)
     }
     model->setGenres(genreNames);
 
+    if (obj.contains("keywords")) {
+        QStringList keywords;
+        QJsonArray keywordsList = obj["keywords"].toObject()["keywords"].toArray();
+        for (QJsonArray::const_iterator keywordsIt = keywordsList.constBegin(); keywordsIt != keywordsList.constEnd(); keywordsIt++) {
+            keywords.append((*keywordsIt).toObject()["name"].toString());
+//            qDebug() << "Add keyword" << keywords.last();
+        }
+        model->setKeywords(keywords);
+    } else {
+//        qDebug() << "obj does not contain keywords";
+    }
+
     model->setHomepage(obj["homepage"].toString());
     model->setImdbId(obj["imdb_id"].toString());
     model->setOriginalLanguage(obj["original_language"].toString());

@@ -304,6 +304,16 @@ BasePage {
                 model: movie.similar
             }
 
+            SectionHeader {
+                text: qsTr("Keywords")
+            }
+
+            Badges {
+                items: movie.keywords
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+            }
+
             Label {
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 x: Theme.horizontalPageMargin

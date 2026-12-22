@@ -21,6 +21,7 @@ class Movie : public QObject
     Q_PROPERTY(QString backdropPath READ getBackdropPath WRITE setBackdropPath NOTIFY backdropPathChanged)
     Q_PROPERTY(QString budget READ getBudget WRITE setBudget NOTIFY budgetChanged)
     Q_PROPERTY(QStringList genres READ getGenres WRITE setGenres NOTIFY genresChanged)
+    Q_PROPERTY(QStringList keywords READ getKeywords WRITE setKeywords NOTIFY keywordsChanged)
     Q_PROPERTY(QString homepage READ getHomepage WRITE setHomepage NOTIFY homepageChanged)
     Q_PROPERTY(QString imdbId READ getImdbId WRITE setImdbId NOTIFY imdbIdChanged)
     Q_PROPERTY(QString originalLanguage READ getOriginalLanguage WRITE setOriginalLanguage NOTIFY originalLanguageChanged)
@@ -60,6 +61,9 @@ public:
 
     const QStringList &getGenres() const;
     void setGenres(const QStringList &newGenres);
+
+    const QStringList &getKeywords() const;
+    void setKeywords(const QStringList &newKeywords);
 
     const QString &getHomepage() const;
     void setHomepage(const QString &newHomepage);
@@ -141,6 +145,7 @@ private:
     QString backdropPath;
     QString budget;
     QStringList genres;
+    QStringList keywords;
     QString homepage;
     QString imdbId;
     QString originalLanguage;
@@ -192,6 +197,7 @@ signals:
     void favoriteChanged();
     void watchlistChanged();
     void ratingChanged();
+    void keywordsChanged();
 };
 
 #endif // MOVIE_H

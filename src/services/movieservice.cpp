@@ -70,6 +70,9 @@ void MovieService::apiRequestDone(const QByteArray &data)
     qDebug() << "MovieService: movie is loaded";
 
     QJsonObject obj = QJsonDocument::fromJson(data).object();
+
+    model->setBackdropPath(obj["backdrop_path"].toString());
+
     qlonglong money = obj["budget"].toVariant().toLongLong();
     model->setBudget(money == 0 ? "?" : system.getLocale().toCurrencyString(money, "$"));
 
@@ -92,6 +95,7 @@ void MovieService::apiRequestDone(const QByteArray &data)
 //        qDebug() << "obj does not contain keywords";
     }
 
+    model->setOverview(obj["overview"].toString());
     model->setHomepage(obj["homepage"].toString());
     model->setImdbId(obj["imdb_id"].toString());
     model->setOriginalLanguage(obj["original_language"].toString());

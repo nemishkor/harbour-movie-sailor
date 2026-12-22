@@ -30,6 +30,7 @@ Item {
 
     Loader {
         anchors.fill: parent
+        active: backdropImage.status === Image.Ready
         sourceComponent: {
             if (typeof movie !== "undefined") {
                 if ([447277, 10144].indexOf(movie.id) !== -1) {

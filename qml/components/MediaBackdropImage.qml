@@ -26,4 +26,33 @@ Item {
         width: parent.width
         fillMode: Image.PreserveAspectFit
     }
+
+    Loader {
+        anchors.fill: parent
+        sourceComponent: {
+            if (movie) {
+                if ([447277, 10144].indexOf(movie.id) !== -1) {
+                    return waterComponent
+                }
+                for (var i = 0; i < movie.keywords.length; i++) {
+                    if (["water", "underwater"].indexOf(movie.keywords[i]) !== -1) {
+                        return waterComponent
+                    }
+                }
+            } else {
+                if (tv) {
+                    if ([2675].indexOf(movie.id) !== -1) {
+                        return waterComponent
+                    }
+                }
+            }
+        }
+    }
+
+    Component {
+        id: waterComponent
+        BackdropWaterEffect {
+            sourceItem: backdropImage
+        }
+    }
 }

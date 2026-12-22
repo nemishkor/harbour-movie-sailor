@@ -128,6 +128,7 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/components/Anatomy.qml \
     qml/components/AndOrListItem.qml \
     qml/components/BackdropBackgroundImage.qml \
+    qml/components/BackdropWaterEffect.qml \
     qml/components/BackgroundItemWithIcon.qml \
     qml/components/Badge.qml \
     qml/components/Badges.qml \
@@ -225,6 +226,7 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/pages/SearchPage.qml \
     qml/pages/SearchResultsPage.qml \
     qml/pages/SettingsPage.qml \
+    qml/pages/TestPage.qml \
     qml/pages/TvPage.qml \
     qml/pages/VideoWebViewPage.qml \
     rpm/harbour-movie-sailor.changes.in \

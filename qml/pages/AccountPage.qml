@@ -358,7 +358,8 @@ BasePage {
                                 var params = {
                                     "movieId": App.historyService.lastHistoryItem.id,
                                     "posterPath": App.historyService.lastHistoryItem.imagePath,
-                                    "title": App.historyService.lastHistoryItem.name
+                                    "title": App.historyService.lastHistoryItem.name,
+                                    "genres": []
                                 }
                                 pageStack.animatorPush("./MoviePage.qml",
                                                        params)

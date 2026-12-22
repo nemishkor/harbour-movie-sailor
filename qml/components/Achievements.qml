@@ -42,7 +42,8 @@ GridView {
                         position: 0.0;
                         color: {
                             var colors = {
-                                water: "#01b7e3"
+                                water: "#01b7e3",
+                                dune: "#fecd66",
                             }
 
                             return colors[modelData] || "#ff5f6d"
@@ -53,7 +54,8 @@ GridView {
                         position: 1.0;
                         color: {
                             var colors = {
-                                water: "#0f4ca1"
+                                water: "#0f4ca1",
+                                dune: "#f99e11",
                             }
 
                             return colors[modelData] || "#4a00e0"

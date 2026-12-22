@@ -32,5 +32,6 @@
         <file>images/NetworkError460.png</file>
         <file>images/achievements/water.svg</file>
         <file>images/achievements/bg.svg</file>
+        <file>images/achievements/dune.svg</file>
     </qresource>
 </RCC>

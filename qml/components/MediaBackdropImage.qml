@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import nemishkor.MovieSailor 1.0
+import "backdropEffects"
 
 Item {
     id: root
@@ -39,6 +40,9 @@ Item {
                         return waterComponent
                     }
                 }
+                if ([1170608, 438631, 693134].indexOf(movie.id) !== -1) {
+                    return duneComponent
+                }
             } else {
                 if (typeof tv !== "undefined") {
                     if ([2675].indexOf(tv.id) !== -1) {
@@ -52,6 +56,13 @@ Item {
     Component {
         id: waterComponent
         BackdropWaterEffect {
+            sourceItem: backdropImage
+        }
+    }
+
+    Component {
+        id: duneComponent
+        DuneEffect {
             sourceItem: backdropImage
         }
     }

@@ -192,6 +192,7 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/components/VoteSliderLabel.qml \
     qml/components/VoteSliderPoint.qml \
     qml/components/YearDialog.qml \
+    qml/components/backdropEffects/DuneEffect.qml \
     qml/components/filters/CombineModeComboBox.qml \
     qml/components/filters/PeoplesValueButton.qml \
     qml/components/filters/PeoplesValueButtonTitle.qml \

@@ -12,6 +12,7 @@
 #include "src/viewmodels/countrieslistmodel.h"
 #include "src/viewmodels/languageslistmodel.h"
 #include "src/viewmodels/medialistmodel.h"
+#include "src/viewmodels/releasedateslistmodel.h"
 #include "src/listmodels/watchproviderslist.h"
 
 class Movie : public QObject
@@ -41,6 +42,7 @@ class Movie : public QObject
     Q_PROPERTY(CompaniesListModel* productionCompanies READ getProductionCompanies CONSTANT)
     Q_PROPERTY(CountriesListModel* productionCountries READ getProductionCountries CONSTANT)
     Q_PROPERTY(LanguagesListModel* spokenLanguages READ getSpokenLanguages CONSTANT)
+    Q_PROPERTY(ReleaseDatesListModel* releaseDates READ getReleaseDates CONSTANT)
     Q_PROPERTY(bool favorite READ getFavorite WRITE setFavorite NOTIFY favoriteChanged)
     Q_PROPERTY(bool watchlist READ getWatchlist WRITE setWatchlist NOTIFY watchlistChanged)
     Q_PROPERTY(int rating READ getRating WRITE setRating NOTIFY ratingChanged)
@@ -121,6 +123,8 @@ public:
 
     LanguagesListModel *getSpokenLanguages() const;
 
+    ReleaseDatesListModel *getReleaseDates() const;
+
     bool getFavorite() const;
     void setFavorite(bool newFavorite);
 
@@ -165,6 +169,7 @@ private:
     CompaniesListModel *productionCompanies;
     CountriesListModel *productionCountries;
     LanguagesListModel *spokenLanguages;
+    ReleaseDatesListModel *releaseDates;
     bool favorite;
     bool watchlist;
     int rating;

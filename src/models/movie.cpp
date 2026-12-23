@@ -10,6 +10,7 @@ Movie::Movie(QObject *parent) :
     productionCompanies(new CompaniesListModel(this)),
     productionCountries(new CountriesListModel(this)),
     spokenLanguages(new LanguagesListModel(this)),
+    releaseDates(new ReleaseDatesListModel(this)),
     favorite(false),
     watchlist(false),
     rating(0),
@@ -351,6 +352,11 @@ MediaListModel *Movie::getSimilar() const
 WatchProvidersList *Movie::getWatchProviders() const
 {
     return watchProviders;
+}
+
+ReleaseDatesListModel *Movie::getReleaseDates() const
+{
+    return releaseDates;
 }
 
 const QStringList &Movie::getKeywords() const

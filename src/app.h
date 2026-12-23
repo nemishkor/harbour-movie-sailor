@@ -58,7 +58,7 @@ class App : public QObject
     Q_PROPERTY(DiscoverMovieService* discoverMovieService READ getDiscoverMovieService CONSTANT)
     Q_PROPERTY(DiscoverTvService* discoverTvService READ getDiscoverTvService CONSTANT)
     Q_PROPERTY(HistoryService* historyService READ getHistoryService CONSTANT)
-    Q_PROPERTY(TvNetworksService * tvNetworksService READ getTvNetworksService CONSTANT)
+    Q_PROPERTY(TvNetworksService* tvNetworksService READ getTvNetworksService CONSTANT)
 
 public:
     App(QQmlContext *context);
@@ -121,6 +121,7 @@ private:
     TvNetworksService *tvNetworksService;
 
 private slots:
+    void updateCountryCode();
     void validateContentLanguage();
     void fillMovieDiscoveryFormWatchCountry();
     void updateCoverImageByMovie(Movie *movie);

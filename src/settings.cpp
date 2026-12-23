@@ -165,3 +165,16 @@ void Settings::setWatchRegionLabel(const QString &newWatchRegionLabel)
     settings->setValue("watchRegionLabel", watchRegionLabel);
 }
 
+const QString &Settings::getCountryCode() const
+{
+    return countryCode;
+}
+
+void Settings::setCountryCode(const QString &newCountryCode)
+{
+    if (countryCode == newCountryCode)
+        return;
+    countryCode = newCountryCode;
+    emit countryCodeChanged();
+}
+

@@ -70,6 +70,8 @@ SOURCES += src/harbour-movie-sailor.cpp \
     src/models/personlistitem.cpp \
     src/models/provider.cpp \
     src/models/providerlistitem.cpp \
+    src/models/releasedate.cpp \
+    src/models/releasedatelistitem.cpp \
     src/models/requestinfo.cpp \
     src/models/requesttoken.cpp \
     src/models/searchform.cpp \
@@ -117,6 +119,7 @@ SOURCES += src/harbour-movie-sailor.cpp \
     src/viewmodels/movieproviderslistmodel.cpp \
     src/viewmodels/networkslistmodel.cpp \
     src/viewmodels/personlistmodel.cpp \
+    src/viewmodels/releasedateslistmodel.cpp \
     src/viewmodels/searchpeoplelistmodel.cpp \
     src/viewmodels/searchpersonlistmodel.cpp \
     src/viewmodels/seasonslistmodel.cpp
@@ -177,6 +180,7 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/components/PersonListItem.qml \
     qml/components/RatingCircle.qml \
     qml/components/RatingModal.qml \
+    qml/components/ReleaseDatesList.qml \
     qml/components/RemovableListItem.qml \
     qml/components/SearchColumn.qml \
     qml/components/Spacer.qml \
@@ -300,6 +304,8 @@ HEADERS += \
     src/models/personlistitem.h \
     src/models/provider.h \
     src/models/providerlistitem.h \
+    src/models/releasedate.h \
+    src/models/releasedatelistitem.h \
     src/models/requestinfo.h \
     src/models/requesttoken.h \
     src/models/searchform.h \
@@ -350,6 +356,7 @@ HEADERS += \
     src/viewmodels/movieproviderslistmodel.h \
     src/viewmodels/networkslistmodel.h \
     src/viewmodels/personlistmodel.h \
+    src/viewmodels/releasedateslistmodel.h \
     src/viewmodels/searchpeoplelistmodel.h \
     src/viewmodels/searchpersonlistmodel.h \
     src/viewmodels/seasonslistmodel.h

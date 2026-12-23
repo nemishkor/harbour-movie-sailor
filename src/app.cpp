@@ -22,6 +22,9 @@ App::App(QQmlContext *context) :
     searchService(new SearchService(api, *historyService, *movieService, tvService, *personService, genresService.getModel(), this)),
     tvNetworksService(new TvNetworksService(api, *cache, this))
 {
+    settings->setCountryCode(system.getCountry());
+    connect(account, &Account::countryChanged, this, &App::updateCountryCode);
+
     connect(movieService, &MovieService::movieIsLoaded, this, &App::updateCoverImageByMovie);
     connect(&tvService, &TvService::tvIsLoaded, this, &App::updateCoverImageByTv);
     connect(personService, &PersonService::personIsLoaded, this, &App::updateCoverImageByPerson);
@@ -189,6 +192,15 @@ TvNetworksService *App::getTvNetworksService() const
 DiscoverMovieService *App::getDiscoverMovieService() const
 {
     return discoverMovieService;
+}
+
+void App::updateCountryCode()
+{
+    if (account->getCountry().isEmpty()) {
+        settings->setCountryCode(system.getCountry());
+    } else {
+        settings->setCountryCode(account->getCountry());
+    }
 }
 
 Achievements *App::getAchievements() const

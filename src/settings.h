@@ -63,9 +63,13 @@ public:
     const QString &getWatchRegionLabel() const;
     void setWatchRegionLabel(const QString &newWatchRegionLabel);
 
+    const QString &getCountryCode() const;
+    void setCountryCode(const QString &newCountryCode);
+
 private:
     QSettings *settings;
     QString language;
+    QString countryCode; // System's or account's. Is used by API and services
     QString sessionId;
     bool doNotShowRatingReminder;
     bool viewedMediaHistoryEnabled;
@@ -76,6 +80,8 @@ private:
     QString watchRegion;
     QString watchRegionLabel;
 
+    Q_PROPERTY(QString countryCode READ getCountryCode WRITE setCountryCode NOTIFY countryCodeChanged)
+
 signals:
     void languageChanged();
     void sessionIdChanged();
@@ -85,6 +91,7 @@ signals:
     void mediaSearchHistoryEnabledChanged();
     void justWatchCustomCountryCodeChanged();
     void mediaLayoutChanged();
+    void countryCodeChanged();
 };
 
 #endif // SETTINGS_H

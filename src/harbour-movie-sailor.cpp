@@ -40,6 +40,7 @@ int main(int argc, char *argv[])
     qmlRegisterUncreatableType<DiscoverMovieService>("nemishkor.MovieSailor", 1, 0, "DiscoverMovieService", "");
     qmlRegisterUncreatableType<PersonsListService>("nemishkor.MovieSailor", 1, 0, "PersonsListService", "");
     qmlRegisterUncreatableType<CompaniesService>("nemishkor.MovieSailor", 1, 0, "CompaniesService", "");
+    qmlRegisterUncreatableType<ReleaseDate>("nemishkor.MovieSailor", 1, 0, "ReleaseDate", "");
 
     qmlRegisterType<Movie>("nemishkor.MovieSailor", 1, 0, "Movie");
     qmlRegisterType<Tv>("nemishkor.MovieSailor", 1, 0, "Tv");

@@ -188,6 +188,8 @@ BasePage {
                 }
             }
 
+            ReleaseDatesList { model: movie.releaseDates }
+
             SectionHeader {
                 text: qsTr("Videos")
                 visible: movie.videos.count > 0

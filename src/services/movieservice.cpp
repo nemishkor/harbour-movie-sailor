@@ -266,8 +266,8 @@ void MovieService::apiRequestDone(const QByteArray &data)
                 if (watchProviders["results"].isObject()) {
                     const QJsonObject watchProvidersResults = watchProviders["results"].toObject();
                     QString countryCode;
-                    if (account != nullptr && account->getCountry().length() == 2) {
-                        countryCode = account->getCountry();
+                    if (settings->getCountryCode().length() == 2) {
+                        countryCode = settings->getCountryCode();
                     }
                     if (!settings->getJustWatchCustomCountryCode().isEmpty()) {
                         countryCode = settings->getJustWatchCustomCountryCode();
@@ -332,6 +332,38 @@ void MovieService::apiRequestDone(const QByteArray &data)
             }
         } else {
             qWarning() << "'watch/providers' is not an object";
+        }
+    }
+
+    qDebug() << "MovieService: set release dates";
+    if (obj.contains("release_dates") && obj["release_dates"].isObject()) {
+        const QJsonObject releaseDates = obj["release_dates"].toObject();
+        if (releaseDates.contains("results") && releaseDates["results"].isArray()) {
+            const QJsonArray releaseDatesResults = releaseDates["results"].toArray();
+            const QString &countryCode = settings->getCountryCode();
+            for (QJsonArray::const_iterator releaseDateResultIt = releaseDatesResults.constBegin(); releaseDateResultIt != releaseDatesResults.constEnd(); releaseDateResultIt++) {
+                QJsonObject releasetDateResult = releaseDateResultIt->toObject();
+                if (releasetDateResult["iso_3166_1"].toString() == countryCode) {
+                    QJsonArray releaseDateResultDates = releasetDateResult["release_dates"].toArray();
+                    for (QJsonArray::const_iterator releaseDateResultDatesIt = releaseDateResultDates.constBegin(); releaseDateResultDatesIt != releaseDateResultDates.constEnd(); releaseDateResultDatesIt++) {
+                        QJsonObject releaseDateResultDate = releaseDateResultDatesIt->toObject();
+                        QStringList descriptors;
+                        QJsonArray descriptorsList = releaseDateResultDate["descriptors"].toArray();
+                        for (QJsonArray::const_iterator descriptorsIt = descriptorsList.constBegin(); descriptorsIt != descriptorsList.constEnd(); descriptorsIt++) {
+                            descriptors.append((*descriptorsIt).toString());
+                        }
+                        model->getReleaseDates()->add(
+                            ReleaseDateListItem(
+                                releaseDateResultDate["certification"].toString(),
+                                releaseDateResultDate["release_date"].toString(),
+                                releaseDateResultDate["note"].toString(),
+                                ReleaseDate::Type::DIGITAL,
+                                descriptors)
+                        );
+                    }
+                    break;
+                }
+            }
         }
     }
 

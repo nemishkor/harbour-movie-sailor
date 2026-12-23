@@ -72,9 +72,9 @@ void Api::loadMovie(int id)
         appendToResponse.append(",account_states");
     }
 
-    if (account != nullptr && account->getCountry().length() == 2) {
-        // JustWatch API returns results for 2 letters country codes
-        appendToResponse.append(",watch/providers");
+    if (settings.getCountryCode().length() == 2) {
+        // JustWatch API returns results for 2 letters country codes ISO 3166-1
+        appendToResponse.append(",watch/providers,release_dates");
     }
 
     query.addQueryItem("append_to_response", appendToResponse);

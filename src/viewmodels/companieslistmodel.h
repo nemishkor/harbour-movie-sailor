@@ -22,7 +22,7 @@ protected:
         IdRole = Qt::UserRole + 1,
         LogoRole,
         NameRole,
-        CountryRole
+        CountryRole,
     };
     QList<Company> items;
     QHash<int, QByteArray> roleNames() const override;

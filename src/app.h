@@ -43,7 +43,6 @@
 class App : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(int menu READ getMenu WRITE setMenu NOTIFY menuChanged)
     Q_PROPERTY(QString coverPosterImage READ getCoverPosterImage WRITE setCoverPosterImage NOTIFY coverPosterImageChanged)
     Q_PROPERTY(QString coverProfileImage READ getCoverProfileImage WRITE setCoverProfileImage NOTIFY coverProfileImageChanged)
     Q_PROPERTY(Settings* settings READ getSettings CONSTANT)
@@ -66,10 +65,6 @@ public:
     Q_INVOKABLE void initializeCountries();
 
     Settings *getSettings() const;
-
-    int getMenu() const;
-    void setMenu(int newMenu);
-
     AccountService *getAccountService() const;
     Account *getAccount() const;
     Achievements *getAchievements() const;
@@ -92,7 +87,6 @@ public:
     DiscoverMovieService *getDiscoverMovieService() const;
 
 signals:
-    void menuChanged();
     void coverPosterImageChanged();
     void coverProfileImageChanged();
 

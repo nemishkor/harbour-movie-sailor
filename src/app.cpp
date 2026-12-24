@@ -2,7 +2,6 @@
 
 App::App(QQmlContext *context) :
     QObject(nullptr),
-    menu(0),
     cache(new FileCache(this)),
     account(new Account(this)),
     achievements(new Achievements(this)),
@@ -98,19 +97,6 @@ void App::initializeCountries()
 Settings *App::getSettings() const
 {
     return settings;
-}
-
-int App::getMenu() const
-{
-    return menu;
-}
-
-void App::setMenu(int newMenu)
-{
-    if (menu == newMenu)
-        return;
-    menu = newMenu;
-    emit menuChanged();
 }
 
 AccountService *App::getAccountService() const

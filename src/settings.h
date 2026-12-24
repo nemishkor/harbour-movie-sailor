@@ -20,6 +20,9 @@ class Settings : public QObject
     Q_PROPERTY(bool mediaSearchHistoryEnabled READ getMediaSearchHistoryEnabled WRITE setMediaSearchHistoryEnabled NOTIFY mediaSearchHistoryEnabledChanged)
     Q_PROPERTY(QString justWatchCustomCountryCode READ getJustWatchCustomCountryCode WRITE setJustWatchCustomCountryCode NOTIFY justWatchCustomCountryCodeChanged)
     Q_PROPERTY(MediaLayouts mediaLayout READ getMediaLayout WRITE setMediaLayout NOTIFY mediaLayoutChanged)
+    Q_PROPERTY(QString countryCode READ getCountryCode WRITE setCountryCode NOTIFY countryCodeChanged)
+    Q_PROPERTY(bool minimizeDockMenu READ getMinimizeDockMenu WRITE setMinimizeDockMenu NOTIFY minimizeDockMenuChanged)
+    Q_PROPERTY(bool minimizeDockToRight READ getMinimizeDockToRight WRITE setMinimizeDockToRight NOTIFY minimizeDockToRightChanged)
 
 public:
     Settings(System &system, QObject *parent);
@@ -66,6 +69,12 @@ public:
     const QString &getCountryCode() const;
     void setCountryCode(const QString &newCountryCode);
 
+    bool getMinimizeDockMenu() const;
+    void setMinimizeDockMenu(bool newMinimizeDockMenu);
+
+    bool getMinimizeDockToRight() const;
+    void setMinimizeDockToRight(bool newMinimizeDockToRight);
+
 private:
     QSettings *settings;
     QString language;
@@ -79,8 +88,8 @@ private:
     MediaLayouts mediaLayout;
     QString watchRegion;
     QString watchRegionLabel;
-
-    Q_PROPERTY(QString countryCode READ getCountryCode WRITE setCountryCode NOTIFY countryCodeChanged)
+    bool minimizeDockMenu;
+    bool minimizeDockToRight;
 
 signals:
     void languageChanged();
@@ -92,6 +101,8 @@ signals:
     void justWatchCustomCountryCodeChanged();
     void mediaLayoutChanged();
     void countryCodeChanged();
+    void minimizeDockMenuChanged();
+    void minimizeDockToRightChanged();
 };
 
 #endif // SETTINGS_H

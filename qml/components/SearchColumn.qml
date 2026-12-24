@@ -56,23 +56,23 @@ Column {
 
     ComboBox {
         label: qsTr("Media type")
-        currentIndex: root.service.form.type
+        currentIndex: App.searchService.form.type
         menu: ContextMenu {
             MenuItem {
                 text: qsTr("Movies, TV shows and people")
-                onClicked: root.service.form.type = 0
+                onClicked: App.searchService.form.type = 0
             }
             MenuItem {
                 text: qsTr("Movies")
-                onClicked: root.service.form.type = 1
+                onClicked: App.searchService.form.type = 1
             }
             MenuItem {
                 text: qsTr("TV shows")
-                onClicked: root.service.form.type = 2
+                onClicked: App.searchService.form.type = 2
             }
             MenuItem {
                 text: qsTr("People")
-                onClicked: root.service.form.type = 3
+                onClicked: App.searchService.form.type = 3
             }
         }
         onCurrentIndexChanged: {
@@ -85,18 +85,18 @@ Column {
         id: searchField
 
         Component.onCompleted: {
-            root.service.form.reset()
+            App.searchService.form.reset()
         }
 
         width: parent.width
         placeholderText: qsTr("Search")
-        onTextChanged: root.service.form.query = searchField.text
+        onTextChanged: App.searchService.form.query = searchField.text
         EnterKey.enabled: searchField.length > 0
         EnterKey.onClicked: pageStack.animatorPush(
                                 "../pages/SearchResultsPage.qml")
         onActiveFocusChanged: {
             if (activeFocus)
-                root.service.loadSearchHistory()
+                App.searchService.loadSearchHistory()
         }
     }
 
@@ -154,7 +154,7 @@ Column {
         TextField {
             id: primaryReleaseYear
 
-            visible: root.service.form.type === 1
+            visible: App.searchService.form.type === 1
             width: parent.width / 2
             inputMethodHints: Qt.ImhDigitsOnly
             validator: RegExpValidator {
@@ -162,14 +162,14 @@ Column {
             }
             label: qsTr("Primary release year")
             placeholderText: label
-            text: root.service.form.primaryReleaseYear
-            onTextChanged: root.service.form.primaryReleaseYear = primaryReleaseYear.text
+            text: App.searchService.form.primaryReleaseYear
+            onTextChanged: App.searchService.form.primaryReleaseYear = primaryReleaseYear.text
         }
 
         TextField {
             id: year
 
-            visible: root.service.form.type === 1
+            visible: App.searchService.form.type === 1
             width: parent.width / 2
             inputMethodHints: Qt.ImhDigitsOnly
             validator: RegExpValidator {
@@ -177,9 +177,9 @@ Column {
             }
             label: qsTr("Year")
             placeholderText: label
-            text: root.service.form.year
+            text: App.searchService.form.year
             onTextChanged: {
-                root.service.form.year = year.text
+                App.searchService.form.year = year.text
             }
         }
     }
@@ -190,7 +190,7 @@ Column {
         function openCountriesDialog() {
             App.initializeCountries(false)
             var params = {
-                "entityId": root.service.form.region,
+                "entityId": App.searchService.form.region,
                 "service": countriesService,
                 "model": countriesListModel,
                 "requestInfo": countriesRequestInfo,
@@ -201,13 +201,13 @@ Column {
 
             obj.pageCompleted.connect(function (page) {
                 page.accepted.connect(function () {
-                    root.service.form.region = page.entityId
+                    App.searchService.form.region = page.entityId
                     value = page.entityLabel
                 })
             })
         }
 
-        visible: root.service.form.type === 1
+        visible: App.searchService.form.type === 1
         label: qsTr("Region")
         value: qsTr("")
         onClicked: openCountriesDialog()
@@ -216,7 +216,7 @@ Column {
     TextField {
         id: firstAirDateYear
 
-        visible: root.service.form.type === 2
+        visible: App.searchService.form.type === 2
         width: parent.width
         inputMethodHints: Qt.ImhDigitsOnly
         validator: RegExpValidator {
@@ -224,9 +224,9 @@ Column {
         }
         label: qsTr("First air date year")
         placeholderText: label
-        text: root.service.form.firstAirDateYear
+        text: App.searchService.form.firstAirDateYear
         onTextChanged: {
-            root.service.form.firstAirDateYear = year.text
+            App.searchService.form.firstAirDateYear = year.text
         }
     }
 
@@ -234,7 +234,7 @@ Column {
         text: qsTr("Search")
         onClicked: pageStack.animatorPush("../pages/SearchResultsPage.qml")
         anchors.horizontalCenter: parent.horizontalCenter
-        enabled: root.service.form.query !== ""
+        enabled: App.searchService.form.query !== ""
     }
 
     Item {

@@ -214,8 +214,8 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/dialogs/SortingDialog.qml \
     qml/languages.js \
     qml/pages/AboutPage.qml \
+    qml/pages/Account.qml \
     qml/pages/AccountMediaListPage.qml \
-    qml/pages/AccountPage.qml \
     qml/pages/BasePage.qml \
     qml/pages/CastPage.qml \
     qml/pages/CrewPage.qml \
@@ -230,9 +230,9 @@ DISTFILES += qml/harbour-movie-sailor.qml \
     qml/pages/MoviePage.qml \
     qml/pages/PersonCreditsPage.qml \
     qml/pages/PersonPage.qml \
-    qml/pages/SearchPage.qml \
+    qml/pages/Search.qml \
     qml/pages/SearchResultsPage.qml \
-    qml/pages/SettingsPage.qml \
+    qml/pages/Settings.qml \
     qml/pages/TestPage.qml \
     qml/pages/TvPage.qml \
     qml/pages/VideoWebViewPage.qml \

@@ -6,10 +6,24 @@ ApplicationWindow {
     id: window
 
     initialPage: Component {
-        SearchPage { }
+        HomePage {
+            id: homePage
+            onSwipeProgressChanged: {
+                menu.swipeProgress = swipeProgress
+            }
+            Component.onCompleted: {
+                menu.topPage = homePage
+                menu.listViewComponent = homePage.listViewComponent
+            }
+        }
     }
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     allowedOrientations: defaultAllowedOrientations
 
-    Menu { visible: window.pageStack.panelSize == 0 }
+    Menu {
+        id: menu
+        z: 1
+        pageStack: window.pageStack
+        visible: window.pageStack.panelSize == 0
+    }
 }

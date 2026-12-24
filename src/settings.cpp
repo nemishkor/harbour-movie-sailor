@@ -20,6 +20,8 @@ Settings::Settings(System &system, QObject *parent) :
     mediaLayout = static_cast<MediaLayouts>(settings->value("mediaLayout", 0).toInt());
     watchRegion = settings->value("watchRegion", "").toString();
     watchRegionLabel = settings->value("watchRegionLabel", "").toString();
+    minimizeDockMenu = settings->value("minimizeDockMenu", true).toBool();
+    minimizeDockToRight = settings->value("minimizeDockToRight", true).toBool();
 }
 
 const QString &Settings::getLanguage() const
@@ -176,5 +178,33 @@ void Settings::setCountryCode(const QString &newCountryCode)
         return;
     countryCode = newCountryCode;
     emit countryCodeChanged();
+}
+
+bool Settings::getMinimizeDockMenu() const
+{
+    return minimizeDockMenu;
+}
+
+void Settings::setMinimizeDockMenu(bool newMinimizeDockMenu)
+{
+    if (minimizeDockMenu == newMinimizeDockMenu)
+        return;
+    minimizeDockMenu = newMinimizeDockMenu;
+    settings->setValue("minimizeDockMenu", minimizeDockMenu);
+    emit minimizeDockMenuChanged();
+}
+
+bool Settings::getMinimizeDockToRight() const
+{
+    return minimizeDockToRight;
+}
+
+void Settings::setMinimizeDockToRight(bool newMinimizeDockToRight)
+{
+    if (minimizeDockToRight == newMinimizeDockToRight)
+        return;
+    minimizeDockToRight = newMinimizeDockToRight;
+    settings->setValue("minimizeDockToRight", minimizeDockToRight);
+    emit minimizeDockToRightChanged();
 }
 
